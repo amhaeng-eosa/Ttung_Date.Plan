@@ -117,6 +117,23 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 .iconpick button[aria-pressed="true"]{border-color:var(--ink)}
 .iconpick img{width:52px;height:52px;border-radius:12px}
 .filebtn{align-self:flex-start;cursor:pointer}
+.gear{background:none;border:0;color:var(--ink);padding:6px;cursor:pointer;border-radius:10px;line-height:0}
+.gear:focus-visible,.sheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet-bar{position:sticky;top:0;background:var(--bg);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));z-index:1}
+.sheet-bar h2{margin:0;text-align:center;font-family:var(--display);font-weight:400;font-size:1.25rem}
+.sheet-back{font-size:2rem;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;padding:0 8px}
+.sheet-body{max-width:560px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.set-page{display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+.group{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.group>button,.group.static>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;background:none;border:0;border-top:1px solid var(--line);font:inherit;font-size:1rem;color:var(--ink);text-align:left;cursor:pointer}
+.group>button:first-child,.group.static>div:first-child{border-top:0}
+.group>button::after{content:"›";color:var(--muted);font-size:1.3rem;margin-left:4px}
+.group small{color:var(--muted);font-size:.85rem;margin-left:auto;text-align:right}
+.group.static>div{cursor:default}
+.set-page .brandbox{border:0;padding:0;background:none;margin:0}
+.set-page .sync-in-row{display:flex;gap:8px;flex-wrap:wrap}
 .share-banner{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:8px}
 .note{font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.ticket.pop{animation:pop .35s ease-out}}
@@ -125,7 +142,7 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 
 <div class="wrap">
   <header>
-    <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="btn ghost tiny" id="brand-open">앱 꾸미기</button></div>
+    <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="gear" id="settings-open" aria-label="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <section class="brandbox" id="brandbox" hidden>
       <div class="share-banner">이름/아이콘 변경은 홈 화면에서 앱을 지우고 <b>다시 설치</b>해야 적용돼요. 로그인해 두면 Safari에서도 같은 설정이 불러와져요.</div>
       <label class="flabel" for="cfg-name">앱 이름</label>
@@ -189,6 +206,33 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
     <input class="sharelink" id="share-link" readonly hidden aria-label="공유 링크">
     <p class="note">링크를 카톡으로 보내면, 상대가 열었을 때 내 찜이 상대 폰에 저장되고 둘 다 찜한 곳이 맨 위에 떠요. 상대도 같은 방법으로 보내 주면 서로 맞춰져요.</p>
   </section>
+</div>
+
+<div class="sheet" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="set-title">
+  <div class="sheet-bar"><button class="sheet-back" id="set-back" aria-label="뒤로">‹</button><h2 id="set-title">설정</h2><span></span></div>
+  <div class="sheet-body">
+    <div id="set-home" class="set-page">
+      <div class="group">
+        <button data-page="account"><span>내 계정</span><small id="sub-account"></small></button>
+        <button data-page="couple"><span>커플 연결</span><small id="sub-couple"></small></button>
+      </div>
+      <div class="group">
+        <button data-page="brand"><span>앱 이름/아이콘 변경</span><small id="sub-brand"></small></button>
+        <button data-page="share"><span>찜 목록 보내기</span><small></small></button>
+      </div>
+      <div class="group">
+        <button data-page="about"><span>앱 정보</span><small></small></button>
+      </div>
+    </div>
+    <div id="set-account" class="set-page" data-title="내 계정" hidden><p class="note" id="acc-info"></p></div>
+    <div id="set-couple" class="set-page" data-title="커플 연결" hidden><p class="note">둘이 같은 커플 코드로 연결하면 찜이 실시간으로 맞춰져요.</p></div>
+    <div id="set-brand" class="set-page" data-title="앱 이름/아이콘 변경" hidden></div>
+    <div id="set-share" class="set-page" data-title="찜 목록 보내기" hidden><p class="note">로그인 없이 링크로 내 찜을 보내는 방법이에요. 커플 연결을 했다면 자동으로 맞춰지니 안 보내도 돼요.</p></div>
+    <div id="set-about" class="set-page" data-title="앱 정보" hidden>
+      <div class="group static"><div><span>앱 이름</span><small id="about-name"></small></div><div><span>코스 수</span><small id="about-count"></small></div><div><span>핫플 확인일</span><small id="about-checked"></small></div><div><span>핫플 업데이트</span><small>매일 아침 8시쯤</small></div></div>
+      <p class="note">코스 비용과 운영 시간은 바뀔 수 있어요. 가기 전에 지도 링크로 한 번 확인해 주세요.</p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -482,8 +526,8 @@ b.setAttribute('aria-pressed',String(draftIcon===src));
 function bigVersion(src){// 104px 미리보기를 180px로 다시 그림
   const i=[...ICON_COLORS.map(c=>ticketIcon(...c,104)),...ICON_COLORS.slice(0,3).map(c=>letterIcon($('cfg-name').value,c[0],104))].indexOf(src);
   if(i<0)return src;return i<6?ticketIcon(...ICON_COLORS[i]):letterIcon($('cfg-name').value,ICON_COLORS[i-6][0])}
-$('brand-open').onclick=()=>{$('cfg-name').value=(brand&&brand.name)||'';draftIcon=null;renderIconPick();$('brandbox').hidden=false};
-$('brand-close').onclick=()=>{$('brandbox').hidden=true};
+const openBrand=()=>{$('cfg-name').value=(brand&&brand.name)||'';draftIcon=null;renderIconPick();$('brandbox').hidden=false};
+$('brand-close').hidden=true;
 $('cfg-name').oninput=()=>{const keepPhoto=draftIcon&&draftIcon.startsWith('data:image/jpeg');if(!keepPhoto)draftIcon=null;renderIconPick()};
 $('cfg-photo').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const img=new Image();const url=URL.createObjectURL(f);
   img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');const s=Math.min(img.width,img.height);
@@ -520,7 +564,7 @@ async function useCouple(code){
 }
 function initSync(){
   if(!window.firebase||!firebase.firestore)return;
-  firebase.initializeApp(FB_CONFIG);sync.db=firebase.firestore();show('sync',true);
+  firebase.initializeApp(FB_CONFIG);sync.db=firebase.firestore();
   $('g-login').onclick=async()=>{const pr=new firebase.auth.GoogleAuthProvider();
     try{await firebase.auth().signInWithPopup(pr)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){await firebase.auth().signInWithRedirect(pr)}else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){setStatus('로그인 실패: '+(e.code||e.message))}}};
   $('g-logout').onclick=()=>firebase.auth().signOut();
@@ -543,7 +587,32 @@ function initSync(){
       if(code){await useCouple(code)}else{show('sync-nocouple',true);setStatus('커플 코드를 만들거나 받은 코드를 입력하세요')}}catch(e){show('sync-nocouple',true);setStatus('')}
   });
 }
+// ── 설정 화면
+function moveInto(id,...nodes){const box=$(id);nodes.filter(Boolean).forEach(n=>box.appendChild(n))}
+moveInto('set-account',$('sync-out'),$('g-logout'));
+moveInto('set-couple',$('sync-status'),$('sync-nocouple'),$('sync-in'));
+moveInto('set-brand',$('brandbox'));$('brandbox').hidden=false;
+{const sb=document.querySelector('.sharebar'),sl=$('share-link'),nt=sl&&sl.nextElementSibling;moveInto('set-share',sb,sl,nt)}
+$('sync').remove();
+const fbOn=()=>!!(window.firebase&&firebase.apps&&firebase.apps.length);
+function refreshSubs(){
+  const u=typeof sync!=='undefined'&&sync.user;
+  $('sub-account').textContent=!fbOn()?'앱에서만 가능':u?(u.displayName||'로그인됨'):'로그인 안 됨';
+  $('sub-couple').textContent=!fbOn()?'앱에서만 가능':!u?'로그인 필요':sync.code?(partner.length||$('sync-status').textContent.includes('연결됨')?'연결됨':'상대 기다리는 중'):'연결 안 됨';
+  $('sub-brand').textContent=(brand&&brand.name)||'기본';
+  $('acc-info').textContent=!fbOn()?'로그인은 홈 화면 앱(github.io 주소)에서 할 수 있어요.':u?`${u.displayName||''} 계정으로 로그인돼 있어요. 찜·커플 연결·앱 이름/아이콘이 이 계정에 저장돼요.`:'Google로 로그인하면 찜, 커플 연결, 앱 이름/아이콘이 계정에 저장돼서 다른 기기나 Safari에서도 그대로 불러와져요.';
+  $('g-logout').hidden=!u;
+  if(!fbOn()){$('sync-out').hidden=true;$('sync-nocouple').hidden=true;$('sync-in').hidden=true;$('sync-status').textContent='커플 연결은 홈 화면 앱(github.io 주소)에서 할 수 있어요.'}
+  $('about-name').textContent=(brand&&brand.name)||'오늘의 데이트 뽑기';$('about-count').textContent=P.length+'개';$('about-checked').textContent=CHECKED;
+}
+function openPage(page){document.querySelectorAll('.set-page').forEach(e=>e.hidden=true);const el=$('set-'+page);el.hidden=false;
+  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();$('settings').scrollTop=0;$('settings').dataset.page=page}
+$('settings-open').onclick=()=>{$('settings').hidden=false;document.body.style.overflow='hidden';openPage('home')};
+$('set-back').onclick=()=>{if($('settings').dataset.page!=='home'){openPage('home')}else{$('settings').hidden=true;document.body.style.overflow=''}};
+document.querySelectorAll('#set-home [data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings').hidden)$('set-back').click()});
 initSync();
+if(window.firebase&&firebase.auth){firebase.auth().onAuthStateChanged(()=>setTimeout(refreshSubs,300))}
 </script>
 
 </body>
