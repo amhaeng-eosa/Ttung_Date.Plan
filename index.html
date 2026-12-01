@@ -93,6 +93,12 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 .savedlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .savedlist button{width:100%;text-align:left;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
 .savedlist small{color:var(--muted);white-space:nowrap}
+.savedlist .who{font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:6px;background:var(--chip);color:var(--ink)}
+.savedlist .who.both{background:var(--accent);color:var(--accent-ink)}
+.savedlist .who.them{border:1px solid var(--pine);background:transparent;color:var(--pine)}
+.sharebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sharelink{width:100%;box-sizing:border-box;font:inherit;font-size:.8rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin-top:8px}
+.share-banner{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:8px}
 .note{font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.ticket.pop{animation:pop .35s ease-out}}
 @keyframes pop{from{transform:translateY(6px) rotate(-.6deg)}to{transform:none}}
@@ -130,8 +136,15 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 
   <section class="saved">
     <h2>찜한 플랜</h2>
+    <div class="share-banner" id="share-banner" hidden></div>
     <ul class="savedlist" id="saved"></ul>
     <p class="note" id="saved-note">마음에 드는 플랜은 찜해 두세요. 찜 목록은 이 기기의 브라우저에만 저장돼요.</p>
+    <div class="sharebar">
+      <button class="btn ghost" id="share-btn">내 찜 목록 보내기</button>
+      <button class="btn ghost" id="partner-clear" hidden>받은 찜 지우기</button>
+    </div>
+    <input class="sharelink" id="share-link" readonly hidden aria-label="공유 링크">
+    <p class="note">링크를 카톡으로 보내면, 상대가 열었을 때 내 찜이 상대 폰에 저장되고 둘 다 찜한 곳이 맨 위에 떠요. 상대도 같은 방법으로 보내 주면 서로 맞춰져요.</p>
   </section>
 </div>
 
@@ -328,7 +341,7 @@ function renderPlan(x){
     <div class="no">DATE TICKET No.${String(i+1).padStart(3,'0')} · ${CATNAME[x.c]}</div>
     <h2 class="ttl">${esc(x.t)}</h2>
     <p class="pitch">${esc(x.p)}</p>
-    <div class="meta"><span class="tag">${esc(x.r)}</span><span class="tag">${esc(x.d)}</span><span class="tag">${seasons}</span><span class="tag cost">2인 ${won(x.b)}</span>${x.src?'<span class="tag hot">요즘 핫함</span>':''}</div>
+    <div class="meta"><span class="tag">${esc(x.r)}</span><span class="tag">${esc(x.d)}</span><span class="tag">${seasons}</span><span class="tag cost">2인 ${won(x.b)}</span>${x.src?'<span class="tag hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="tag hot">상대도 찜</span>':''}</div>
     ${x.per?`<div class="per">기간 한정 · ${esc(x.per)}</div>`:''}
     <div class="move">${moveLine(x)}</div>
   </div>
@@ -346,12 +359,37 @@ function renderPlan(x){
   $('save-btn').onclick=()=>{saved=saved.includes(x.t)?saved.filter(s=>s!==x.t):[x.t,...saved];save('dateplan.saved',saved);renderPlan(x);renderSaved()};
   $('again-btn').onclick=draw;
 }
+const APP_URL='https://amhaeng-eosa.github.io/Ttung_Date.Plan/';
+const pid=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
+let partner=load('dateplan.partner',[]);
+function readShare(){
+  const m=(location.hash||'').match(/^#share=([0-9a-z.]+)$/);if(!m)return;
+  const ids=m[1].split('.').filter(Boolean);
+  const titles=P.filter(x=>ids.includes(pid(x.t))).map(x=>x.t);
+  partner=titles;save('dateplan.partner',partner);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  const both=titles.filter(t=>saved.includes(t)).length;
+  const bn=$('share-banner');bn.hidden=false;
+  bn.textContent=`상대가 보낸 찜 ${titles.length}개를 받았어요.`+(both?` 그중 ${both}개는 나도 찜한 곳이에요!`:'');
+}
+async function shareMine(){
+  const url=APP_URL+'#share='+saved.map(pid).join('.');
+  const text=`내가 찜한 데이트 ${saved.length}개야. 열어 보면 둘 다 찜한 곳이 맨 위에 떠!`;
+  if(navigator.share){try{await navigator.share({title:'데이트 찜 목록',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const inp=$('share-link');inp.hidden=false;inp.value=url;
+  try{await navigator.clipboard.writeText(url);$('share-btn').textContent='링크 복사됨, 카톡에 붙여넣기'}catch(e){inp.focus();inp.select();$('share-btn').textContent='아래 링크를 복사해 보내세요'}
+}
 function renderSaved(){
   const ul=$('saved');ul.innerHTML='';
-  const list=saved.map(n=>P.find(x=>x.t===n)).filter(Boolean);
+  const all=[...saved,...partner.filter(t=>!saved.includes(t))];
+  const rank=t=>saved.includes(t)&&partner.includes(t)?0:saved.includes(t)?1:2;
+  const list=all.sort((a,b)=>rank(a)-rank(b)).map(n=>P.find(x=>x.t===n)).filter(Boolean);
   $('saved-note').hidden=list.length>0;
+  $('share-btn').disabled=!saved.length;
+  $('partner-clear').hidden=!partner.length;
   list.forEach(x=>{const li=document.createElement('li');const b=document.createElement('button');
-    b.innerHTML=`<span>${esc(x.t)}</span><small>${esc(x.r)} · ${won(x.b)}</small>`;
+    const r=rank(x.t),who=r===0?'<span class="who both">둘 다</span>':r===1?'<span class="who">나</span>':'<span class="who them">상대</span>';
+    b.innerHTML=`<span>${partner.length?who:''}${esc(x.t)}</span><small>${esc(x.r)} · ${won(x.b)}</small>`;
     b.onclick=()=>{st.cur=x;renderPlan(x);$('ticket').scrollIntoView({behavior:'smooth',block:'start'})};li.appendChild(b);ul.appendChild(li)});
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -366,7 +404,9 @@ function draw(){
   const iv=setInterval(()=>{const r=p[Math.floor(Math.random()*p.length)];const el=t.querySelector('.ttl');if(el)el.textContent=r.t;if(++n>9){clearInterval(iv);finish()}},60);
 }
 $('draw').onclick=draw;
-renderFilters();renderSaved();draw();
+$('share-btn').onclick=shareMine;
+$('partner-clear').onclick=()=>{partner=[];save('dateplan.partner',partner);$('share-banner').hidden=true;renderSaved()};
+readShare();renderFilters();renderSaved();draw();
 </script>
 
 </body>
