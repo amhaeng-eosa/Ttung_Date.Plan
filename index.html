@@ -127,6 +127,7 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
   <header>
     <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="btn ghost tiny" id="brand-open">앱 꾸미기</button></div>
     <section class="brandbox" id="brandbox" hidden>
+      <div class="share-banner">이름/아이콘 변경은 홈 화면에서 앱을 지우고 <b>다시 설치</b>해야 적용돼요. 로그인해 두면 Safari에서도 같은 설정이 불러와져요.</div>
       <label class="flabel" for="cfg-name">앱 이름</label>
       <input id="cfg-name" class="sharelink" maxlength="12" placeholder="예: 뚱플랜">
       <span class="flabel">아이콘</span>
@@ -134,7 +135,7 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
       <label class="btn ghost tiny filebtn" for="cfg-photo">내 사진으로 만들기</label>
       <input type="file" id="cfg-photo" accept="image/*" hidden>
       <div class="actions"><button class="btn draw small" id="brand-save">저장</button><button class="btn ghost" id="brand-close">닫기</button></div>
-      <p class="note" id="brand-note">홈 화면 아이콘과 이름은 "홈 화면에 추가"를 누르는 순간 정해져요. 바꾼 뒤에는 홈 화면의 기존 아이콘을 지우고, <b>Safari</b>에서 이 페이지를 열어 다시 추가하세요. 홈 화면 앱과 Safari는 설정을 따로 저장하니, Safari에서 꾸민 뒤 추가하는 게 가장 확실해요.</p>
+      <p class="note" id="brand-note">다시 설치하는 법: ① 홈 화면 아이콘을 길게 눌러 삭제 ② Safari에서 앱 주소를 열고 같은 Google 계정으로 로그인 ③ 바뀐 아이콘이 보이면 공유 → 홈 화면에 추가</p>
     </section>
     <h1>오늘 우리 뭐 하지?</h1>
     <p>조건만 고르고 버튼을 누르면 데이트 코스를 하나 뽑아 드려요.</p>
@@ -488,8 +489,10 @@ $('cfg-photo').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)retu
   img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');const s=Math.min(img.width,img.height);
     g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,180,180);draftIcon=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);renderIconPick()};img.src=url};
 $('brand-save').onclick=()=>{const name=$('cfg-name').value.trim();const icon=draftIcon?bigVersion(draftIcon):((brand&&brand.icon)||null);
-  brand={name,icon};save('dateplan.brand',brand);applyBrand();$('brandbox').hidden=true;
-  $('brand-note').textContent='저장했어요. 홈 화면 아이콘을 바꾸려면 기존 아이콘을 지우고 Safari에서 다시 "홈 화면에 추가" 하세요.';$('brandbox').hidden=false};
+  brand={name,icon};save('dateplan.brand',brand);applyBrand();
+  const cloud=typeof sync!=='undefined'&&sync.user&&sync.db;
+  if(cloud){sync.db.doc(`users/${sync.user.uid}`).set({brand},{merge:true}).catch(()=>{})}
+  $('brand-note').textContent=(cloud?'저장했어요. 계정에도 저장돼서 Safari에서 로그인하면 그대로 불러와져요. ':'저장했어요. 로그인하지 않으면 이 화면에만 저장돼요. ')+'이제 홈 화면 아이콘을 지우고 Safari에서 다시 "홈 화면에 추가" 하세요.'};
 applyBrand();
 // ── 둘이 같이 쓰기 (Firebase, 앱 버전에서만 로드됨)
 const FB_CONFIG={apiKey:"AIzaSyAlPMNYeo37h6HesqqZodF0LboC81cr5AQ",authDomain:"ttung-date-plan.firebaseapp.com",projectId:"ttung-date-plan",storageBucket:"ttung-date-plan.firebasestorage.app",messagingSenderId:"746498442079",appId:"1:746498442079:web:5b165b3102513455236cea"};
@@ -509,7 +512,7 @@ function listen(){
   },()=>setStatus('연결이 끊겼어요. 새로고침해 주세요'));
 }
 async function useCouple(code){
-  sync.code=code;await sync.db.doc(`users/${sync.user.uid}`).set({couple:code});
+  sync.code=code;await sync.db.doc(`users/${sync.user.uid}`).set({couple:code},{merge:true});
   $('c-show').textContent=code;show('sync-nocouple',false);show('sync-in',true);
   // 내 기존 찜을 합쳐서 올림
   try{const mine=await sync.db.doc(`couples/${code}/saves/${sync.user.uid}`).get();if(mine.exists){const t=mine.data().titles||[];saved=[...new Set([...saved,...t])];save('dateplan.saved',saved);renderSaved()}}catch(e){}
@@ -534,6 +537,9 @@ function initSync(){
     if(!u){setStatus('로그인하면 둘의 찜이 실시간으로 맞춰져요');return}
     setStatus(`${u.displayName||'로그인됨'}`);
     try{const d=await sync.db.doc(`users/${u.uid}`).get();const code=d.exists&&d.data().couple;
+      const rb=d.exists&&d.data().brand;
+      if(rb&&(rb.name||rb.icon)){brand=rb;save('dateplan.brand',brand);applyBrand()}
+      else if(brand){sync.db.doc(`users/${u.uid}`).set({brand},{merge:true}).catch(()=>{})}
       if(code){await useCouple(code)}else{show('sync-nocouple',true);setStatus('커플 코드를 만들거나 받은 코드를 입력하세요')}}catch(e){show('sync-nocouple',true);setStatus('')}
   });
 }
