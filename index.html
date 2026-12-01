@@ -107,6 +107,16 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 .joinrow{display:flex;gap:8px;margin-top:8px}.joinrow .sharelink{margin:0;flex:1;min-width:0;text-transform:uppercase}
 .codebox{font-size:.95rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.codebox b{font-family:var(--display);font-size:1.3rem;letter-spacing:.12em;color:var(--accent)}
 .btn.tiny{padding:5px 10px;font-size:.8rem}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brand img{width:40px;height:40px;border-radius:10px;flex:none;background:var(--chip)}
+.brand span{font-family:var(--display);font-size:1.15rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brandbox{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px;margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.brandbox .sharelink{margin:0}
+.iconpick{display:flex;flex-wrap:wrap;gap:8px}
+.iconpick button{padding:0;border:2px solid transparent;border-radius:14px;background:none;cursor:pointer;line-height:0}
+.iconpick button[aria-pressed="true"]{border-color:var(--ink)}
+.iconpick img{width:52px;height:52px;border-radius:12px}
+.filebtn{align-self:flex-start;cursor:pointer}
 .share-banner{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:8px}
 .note{font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.ticket.pop{animation:pop .35s ease-out}}
@@ -115,6 +125,17 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 
 <div class="wrap">
   <header>
+    <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="btn ghost tiny" id="brand-open">앱 꾸미기</button></div>
+    <section class="brandbox" id="brandbox" hidden>
+      <label class="flabel" for="cfg-name">앱 이름</label>
+      <input id="cfg-name" class="sharelink" maxlength="12" placeholder="예: 뚱플랜">
+      <span class="flabel">아이콘</span>
+      <div class="iconpick" id="iconpick"></div>
+      <label class="btn ghost tiny filebtn" for="cfg-photo">내 사진으로 만들기</label>
+      <input type="file" id="cfg-photo" accept="image/*" hidden>
+      <div class="actions"><button class="btn draw small" id="brand-save">저장</button><button class="btn ghost" id="brand-close">닫기</button></div>
+      <p class="note" id="brand-note">홈 화면 아이콘과 이름은 "홈 화면에 추가"를 누르는 순간 정해져요. 바꾼 뒤에는 홈 화면의 기존 아이콘을 지우고, <b>Safari</b>에서 이 페이지를 열어 다시 추가하세요. 홈 화면 앱과 Safari는 설정을 따로 저장하니, Safari에서 꾸민 뒤 추가하는 게 가장 확실해요.</p>
+    </section>
     <h1>오늘 우리 뭐 하지?</h1>
     <p>조건만 고르고 버튼을 누르면 데이트 코스를 하나 뽑아 드려요.</p>
   </header>
@@ -428,6 +449,48 @@ $('draw').onclick=draw;
 $('share-btn').onclick=shareMine;
 $('partner-clear').onclick=()=>{partner=[];save('dateplan.partner',partner);$('share-banner').hidden=true;renderSaved()};
 readShare();renderFilters();renderSaved();draw();
+// ── 앱 꾸미기 (이름·아이콘, 이 기기에 저장)
+const ICON_COLORS=[['#C8385A','#2F6B5E'],['#2F6B5E','#C8385A'],['#2B3A67','#F2B134'],['#E8743B','#2B3A67'],['#1F1A22','#F0677F'],['#F2A7B8','#C8385A']];
+function ticketIcon(bg,dot,size=180){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),S=size;
+  g.fillStyle=bg;g.fillRect(0,0,S,S);const w=S*.62,h=S*.40,x0=(S-w)/2,y0=(S-h)/2-S*.02,r=S*.05;
+  g.fillStyle='#fff';g.beginPath();g.roundRect(x0,y0,w,h,r);g.fill();g.fillStyle=bg;
+  for(const cx of[x0,x0+w]){g.beginPath();g.arc(cx,y0+h/2,r,0,7);g.fill()}
+  const px=x0+w*.66;for(let i=0;i<6;i++){g.beginPath();g.arc(px,y0+h*.12+i*h*.15,S*.008,0,7);g.fill()}
+  const hx=x0+w*.33,hy=y0+h*.48,hs=S*.1;g.beginPath();g.arc(hx-hs*.47,hy-hs*.27,hs*.52,0,7);g.arc(hx+hs*.47,hy-hs*.27,hs*.52,0,7);g.fill();
+  g.beginPath();g.moveTo(hx-hs*.93,hy-hs*.05);g.lineTo(hx+hs*.93,hy-hs*.05);g.lineTo(hx,hy+hs*1.05);g.closePath();g.fill();
+  g.fillStyle=dot;g.beginPath();g.arc(x0+w*.83,y0+h*.5,S*.035,0,7);g.fill();return c.toDataURL('image/png')}
+function letterIcon(name,bg,size=180){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');
+  g.fillStyle=bg;g.fillRect(0,0,size,size);g.fillStyle='#fff';g.font=`${size*.5}px "Do Hyeon","Apple SD Gothic Neo",sans-serif`;g.textAlign='center';g.textBaseline='middle';
+  g.fillText((name||'데').trim().charAt(0),size/2,size*.54);return c.toDataURL('image/png')}
+let brand=load('dateplan.brand',null);let draftIcon=null;
+function setLink(rel,href){let l=document.querySelector(`link[rel="${rel}"]`);if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l)}l.href=href}
+function applyBrand(){
+  const name=(brand&&brand.name)||'오늘의 데이트 뽑기',icon=(brand&&brand.icon)||ticketIcon(...ICON_COLORS[0]);
+  $('app-name').textContent=name;$('app-icon').src=icon;document.title=name;
+  let m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(!m){m=document.createElement('meta');m.name='apple-mobile-web-app-title';document.head.appendChild(m)}m.content=name;
+  setLink('apple-touch-icon',icon);setLink('icon',icon);
+  if(document.querySelector('link[rel="manifest"]')){try{const man={name,short_name:name,start_url:location.origin+location.pathname,scope:location.origin+location.pathname,display:'standalone',background_color:'#F7F3F1',theme_color:'#C8385A',lang:'ko',icons:[{src:icon,sizes:'180x180',type:'image/png'}]};
+    setLink('manifest',URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})))}catch(e){}}
+}
+function renderIconPick(){const box=$('iconpick');box.innerHTML='';const nm=$('cfg-name').value;
+  const opts=[...ICON_COLORS.map(c=>ticketIcon(...c,104)),...ICON_COLORS.slice(0,3).map(c=>letterIcon(nm,c[0],104))];
+  if(draftIcon&&draftIcon.startsWith('data:image/jpeg'))opts.unshift(draftIcon);
+  opts.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`아이콘 ${i+1}`);
+b.setAttribute('aria-pressed',String(draftIcon===src));
+    b.innerHTML=`<img src="${src}" alt="">`;b.onclick=()=>{draftIcon=src;renderIconPick()};box.appendChild(b)})}
+function bigVersion(src){// 104px 미리보기를 180px로 다시 그림
+  const i=[...ICON_COLORS.map(c=>ticketIcon(...c,104)),...ICON_COLORS.slice(0,3).map(c=>letterIcon($('cfg-name').value,c[0],104))].indexOf(src);
+  if(i<0)return src;return i<6?ticketIcon(...ICON_COLORS[i]):letterIcon($('cfg-name').value,ICON_COLORS[i-6][0])}
+$('brand-open').onclick=()=>{$('cfg-name').value=(brand&&brand.name)||'';draftIcon=null;renderIconPick();$('brandbox').hidden=false};
+$('brand-close').onclick=()=>{$('brandbox').hidden=true};
+$('cfg-name').oninput=()=>{const keepPhoto=draftIcon&&draftIcon.startsWith('data:image/jpeg');if(!keepPhoto)draftIcon=null;renderIconPick()};
+$('cfg-photo').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const img=new Image();const url=URL.createObjectURL(f);
+  img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');const s=Math.min(img.width,img.height);
+    g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,180,180);draftIcon=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);renderIconPick()};img.src=url};
+$('brand-save').onclick=()=>{const name=$('cfg-name').value.trim();const icon=draftIcon?bigVersion(draftIcon):((brand&&brand.icon)||null);
+  brand={name,icon};save('dateplan.brand',brand);applyBrand();$('brandbox').hidden=true;
+  $('brand-note').textContent='저장했어요. 홈 화면 아이콘을 바꾸려면 기존 아이콘을 지우고 Safari에서 다시 "홈 화면에 추가" 하세요.';$('brandbox').hidden=false};
+applyBrand();
 // ── 둘이 같이 쓰기 (Firebase, 앱 버전에서만 로드됨)
 const FB_CONFIG={apiKey:"AIzaSyAlPMNYeo37h6HesqqZodF0LboC81cr5AQ",authDomain:"ttung-date-plan.firebaseapp.com",projectId:"ttung-date-plan",storageBucket:"ttung-date-plan.firebasestorage.app",messagingSenderId:"746498442079",appId:"1:746498442079:web:5b165b3102513455236cea"};
 const sync={db:null,user:null,code:null,unsub:null};
