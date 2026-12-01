@@ -72,6 +72,10 @@ header p{margin:6px 0 0;color:var(--muted)}
 .steps li{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline}
 .steps .when{font-size:.8rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
 .steps .what{min-width:0}
+.steps li.day{display:block;font-family:var(--display);font-size:1.05rem;padding-top:6px;border-top:1px solid var(--line);margin-top:2px}
+.steps li.day:first-child{border-top:0;padding-top:0;margin-top:0}
+.extra{display:flex;flex-direction:column;gap:6px}
+.extra .flabel{margin:0}
 .tip{font-size:.88rem;border-left:3px solid var(--pine);padding:2px 0 2px 10px}
 .tag.hot{background:var(--accent);color:var(--accent-ink)}
 .per{margin-top:10px;font-size:.84rem;font-weight:800;color:var(--accent)}
@@ -111,6 +115,7 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
     <div class="frow"><span class="flabel">편도 이동은 최대</span><div class="chips" id="f-time"></div></div>
     <div class="frow"><span class="flabel">종류</span><div class="chips" id="f-cat"></div></div>
     <div class="frow"><span class="flabel">예산 (2인)</span><div class="chips" id="f-budget"></div></div>
+    <div class="frow"><span class="flabel">기간</span><div class="chips" id="f-len"></div></div>
     <div class="frow"><span class="flabel">지역</span><div class="chips" id="f-region"></div></div>
     <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
     <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
@@ -252,7 +257,9 @@ const TRNAME={car:'차로',train:'차+기차로',transit:'차+전철/기차로',
 const m=new Date().getMonth()+1;
 const NOW=m>=3&&m<=5?'sp':m>=6&&m<=8?'su':m>=9&&m<=11?'fa':'wi';
 
-const st={from:'h',time:0,cat:'all',budget:0,region:'all',season:false,hot:false,cur:null};
+const st={from:'h',time:0,cat:'all',budget:0,region:'all',len:'all',season:false,hot:false,cur:null};
+const LENS=[['all','전체'],['short','반나절·저녁'],['day','하루'],['1n','1박2일'],['2n','2박3일 이상']];
+const lenOf=d=>d==='반나절'||d==='저녁'?'short':d==='하루'?'day':d==='1박2일'?'1n':'2n';
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let saved=load('dateplan.saved',[]);
@@ -264,7 +271,7 @@ const won=b=>`약 ${b}만원`;
 const dur=min=>min<60?`${min}분`:min%60?`${Math.floor(min/60)}시간 ${min%60}분`:`${min/60}시간`;
 
 // 해외는 공항까지 시간이라 이동시간 필터에서 제외
-function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src))}
+function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len))}
 function regions(){const set=[];P.forEach(x=>{if((st.cat==='all'||x.c===st.cat)&&!set.includes(x.r))set.push(x.r)});return set}
 
 function chips(el,items,val,on){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',String(v===val));b.onclick=()=>on(v);el.appendChild(b)})}
@@ -274,12 +281,13 @@ function renderFilters(){
   chips($('f-time'),TIMES,st.time,v=>{st.time=v;changed()});
   chips($('f-cat'),CATS,st.cat,v=>{st.cat=v;changed()});
   chips($('f-budget'),BUDGETS,st.budget,v=>{st.budget=v;changed()});
+  chips($('f-len'),LENS,st.len,v=>{st.len=v;changed()});
   chips($('f-region'),[['all','전체'],...rs.map(r=>[r,r])],st.region,v=>{st.region=v;changed()});
   $('f-season').checked=st.season;$('f-hot').checked=st.hot;
   $('season-label').textContent=`지금 계절(${SEASONNAME[NOW]})에 어울리는 것만`;
   $('count').textContent=`조건에 맞는 플랜 ${pool().length}개`;
 }
-function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot});renderFilters();if(st.cur)renderPlan(st.cur)}
+function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot,len:st.len});renderFilters();if(st.cur)renderPlan(st.cur)}
 $('f-season').onchange=e=>{st.season=e.target.checked;changed()};
 $('f-hot').onchange=e=>{st.hot=e.target.checked;changed()};
 
@@ -288,6 +296,20 @@ function links(x){
     const map=x.c==='abr'?`https://www.google.com/maps/search/${e}`:`https://map.naver.com/p/search/${e}`;
     return `<a href="${map}" target="_blank" rel="noopener">지도: ${esc(q)}</a>`}).join('')+
     `<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(x.t+' 데이트 후기')}" target="_blank" rel="noopener">블로그 후기 보기</a>`;
+}
+function extras(x){
+  const abr=x.c==='abr', places=x.q.slice(0,2);
+  const food=places.map(q=>{const u=abr?`https://www.google.com/maps/search/${encodeURIComponent('restaurants near '+q)}`:`https://map.naver.com/p/search/${encodeURIComponent(q+' 맛집')}`;
+    return `<a href="${u}" target="_blank" rel="noopener">${esc(q)} 근처 맛집</a>`}).join('');
+  const cafe=abr?'':`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 카페')}" target="_blank" rel="noopener">근처 카페</a>`;
+  const stay=lenOf(x.d)==='1n'||lenOf(x.d)==='2n'?(abr?`<a href="https://www.google.com/maps/search/${encodeURIComponent('hotels near '+x.q[0])}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`:`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 숙소')}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`):'';
+  return `<div class="extra"><span class="flabel">근처 맛집${stay?' · 숙소':''}</span><div class="links">${food}${cafe}${stay}</div></div>`;
+}
+function stepsHtml(x){
+  let last='';
+  return x.st.map(([w,s])=>{const m=w.match(/^(\d+(?:~\d+)?일)(?:\s+(.*))?$/);let head='';
+    if(m){if(m[1]!==last){last=m[1];head=`<li class="day">${esc(m[1].replace('일','일차'))}</li>`}w=m[2]||'종일'}
+    return head+`<li><span class="when">${esc(w)}</span><span class="what">${esc(s)}</span></li>`}).join('');
 }
 function moveLine(x){
   if(x.tr==='air'){
@@ -311,9 +333,10 @@ function renderPlan(x){
     <div class="move">${moveLine(x)}</div>
   </div>
   <div class="body">
-    <ol class="steps">${x.st.map(([w,s])=>`<li><span class="when">${esc(w)}</span><span class="what">${esc(s)}</span></li>`).join('')}</ol>
+    <ol class="steps">${stepsHtml(x)}</ol>
     <div class="tip">${esc(x.tip)}</div>
     ${x.src?`<div class="src">출처: <a href="${SRC[x.src][1]}" target="_blank" rel="noopener">${esc(SRC[x.src][0])}</a> (${SRC[x.src][2]}) · 확인 ${CHECKED}</div>`:''}
+    ${extras(x)}
     <div class="links">${links(x)}</div>
     <div class="actions">
       <button class="btn ghost" id="save-btn" aria-pressed="${isSaved}">${isSaved?'찜했어요':'찜하기'}</button>
