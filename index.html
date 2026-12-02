@@ -184,6 +184,7 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .eyebrow{display:flex;gap:6px;flex-wrap:wrap}
 .pill{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
 .pill.hot{background:var(--soft);color:var(--accent)}
+.pill.new{background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:.04em}
 .ticket h2.ttl{font-family:var(--body);font-weight:700;font-size:1.6rem;line-height:1.25;letter-spacing:-.02em;margin:0}
 .ticket .pitch{margin:0}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
@@ -282,6 +283,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     <div class="frow"><span class="flabel">지역</span><div class="chips" id="f-region"></div></div>
     <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
     <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
+    <label class="toggle" for="f-fresh"><input type="checkbox" id="f-fresh"> <span id="fresh-label">새로 추가된 코스만 (최근 7일)</span></label>
   </div>
   <button class="fdone" id="fdone"></button>
   </div></div>
@@ -371,7 +373,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 // c: act 액티비티 / dom 국내여행 / abr 해외여행 · b: 2인 예상 비용(만원, 기름값 포함)
 // h: 화성에서 편도 분 · n: 천안에서 편도 분 · tr: car 차 / train 차+기차 / air 공항까지
 // s: 어울리는 계절 (all 또는 sp su fa wi)
-// src: 요즘 핫한 곳 출처 키 (SRC) · per: 기간 한정 행사 기간 · ind:1 실내 위주(비 와도 OK)
+// src: 요즘 핫한 곳 출처 키 (SRC) · per: 기간 한정 행사 기간 · ind:1 실내 위주(비 와도 OK) · add: 추가한 날(7일간 NEW 표시)
 const CHECKED='2026-12-02';
 const SRC={
   ktogm:['한국관광공사 행사정보: 광화문 마켓·서울빛초롱축제','https://www.stolantern.com/','2026-11-12'],
@@ -485,18 +487,18 @@ const P=[
 {c:'abr',t:'괌 4박5일',r:'미주·대양주',h:70,n:100,tr:'air',d:'4박5일',b:215,s:'all',p:'비행 4시간대의 휴양 전용 섬.',st:[['1일','투몬비치 호텔'],['2일','사랑의 절벽 → 쇼핑'],['3일','스노클링'],['4일','선셋 디너 크루즈'],['5일','귀국']],tip:'미국령이라 입국 조건(ESTA 등)을 미리 확인하세요.',v:'v49',q:['Two Lovers Point Guam','Tumon Bay']},
 {c:'abr',t:'파리 6박8일',r:'유럽',h:70,n:100,tr:'air',d:'6박8일',b:590,s:'sp su fa',p:'에펠탑 반짝임을 잔디밭에서 보는 밤.',st:[['1~2일','루브르 → 샹젤리제 → 개선문'],['3일','몽마르트르'],['4일','베르사유 궁전'],['5일','오르세 → 센강 유람선'],['6일','샤요궁 에펠탑 야경']],tip:'일주일 넘게 인천공항에 주차하면 비싸요. 리무진버스도 비교해 보세요.',v:'v50',q:['Louvre Museum','Montmartre','Palace of Versailles']},
 {c:'abr',t:'스위스 알프스 7박9일',r:'유럽',h:70,n:100,tr:'air',d:'7박9일',b:690,s:'su wi',p:'융프라우와 마테호른, 기차 창밖이 엽서.',st:[['1~2일','취리히 → 루체른'],['3~4일','인터라켄: 융프라우요흐'],['5~6일','체르마트: 고르너그라트'],['7일','몽트뢰']],tip:'스위스 트래블패스와 반액카드를 동선으로 비교하세요.',v:'v51',q:['Jungfraujoch','Gornergrat','Chapel Bridge Lucerne']},
-{c:'act',t:'석촌호수 밤 산책과 방이맛골',r:'서울',h:85,n:95,tr:'transit',d:'저녁',b:6,s:'all',p:'호수 한 바퀴 돌고, 3분 거리 먹자골목에서 저녁.',st:[['17:30','잠실역 3번 출구, 석촌호수 서호'],['18:00','석촌호수교 아래 산책로 → 동호'],['19:00','방이맛골에서 저녁'],['20:30','송파관광정보센터 앞 야경 보고 귀가']],tip:'잠실역에서 걸어서 5분 정도예요. 롯데월드타워 불빛이 호수에 비치는 해 진 뒤가 예뻐요.',q:['석촌호수','방이맛골'],v:'n1'},
-{c:'act',t:'낙산성곽길 노을과 이화동',r:'서울',h:85,n:80,tr:'transit',d:'저녁',b:4,s:'sp su fa',p:'성곽 따라 걸으며 서울 노을과 야경, 내려와서 골목 카페.',st:[['16:30','1호선 동대문역 9번 출구'],['17:00','낙산성곽길 오르기'],['17:40','낙산공원에서 노을'],['18:30','이화동 골목 카페·저녁'],['20:00','혜화역에서 귀가']],tip:'입장료 없이 걸을 수 있어요. 오르막이 있으니 편한 신발 필수.',q:['낙산공원','이화동 벽화마을'],v:'n2'},
-{c:'act',t:'노들섬 노을과 한강 산책',r:'서울',h:80,n:80,tr:'transit',d:'저녁',b:4,s:'all',p:'새로 단장한 노들섬 수변 공간에서 한강 노을.',st:[['16:00','노량진역 또는 용산역에서 버스'],['16:30','노들섬 수변문화공간 구경'],['17:20','한강 노을'],['18:30','노량진수산시장 저녁']],tip:'실내 공간은 월요일 휴관, 11~2월은 화~일 10~20시예요. 바깥 공간은 24시간 열려 있어요.',q:['노들섬','노량진수산시장'],v:'n3'},
-{c:'act',t:'롯데월드타워 서울스카이 야경',ind:1,r:'서울',h:85,n:95,tr:'transit',d:'저녁',b:10,s:'all',p:'500m 위 전망대에서 서울 야경, 내려와서 석촌호수.',st:[['17:30','잠실역 도착'],['18:00','서울스카이 입장 (해 질 무렵)'],['19:30','롯데월드몰 저녁'],['20:30','석촌호수 한 바퀴']],tip:'일~목 22시, 금·토 23시까지예요. 입장권 가격은 안내마다 2만9천~3만1천원으로 달라서 예매 전에 확인하세요.',q:['서울스카이','롯데월드몰'],v:'n4'},
-{c:'act',t:'국립중앙박물관 수요일 밤',ind:1,r:'서울',h:80,n:85,tr:'transit',d:'저녁',b:3,s:'all',p:'수·토는 밤 9시까지. 상설전은 무료라 부담 없는 실내 데이트.',st:[['17:30','이촌역 도착'],['18:00','사유의 방 반가사유상'],['19:00','상설전 한 바퀴'],['20:30','거울못 야경 보고 이촌동 저녁']],tip:'수·토 21시까지(입장 20:30까지)예요. 2027년 유료화가 논의 중이라 무료일 때 가 보세요.',q:['국립중앙박물관','이촌동 맛집'],v:'n5'},
-{c:'act',t:'서울식물원 겨울 온실 전시',ind:1,r:'서울',h:70,n:90,tr:'transit',d:'반나절',b:4,s:'all',src:'sbp',per:'겨울 전시 ~2027.1.31',p:'한겨울에도 따뜻한 대형 온실과 호수 산책.',st:[['11:00','마곡나루역 도착'],['11:30','온실 겨울 전시 "겨울과 식물사이" (열대관·지중해관 크리스마스 정원)'],['12:30','식물문화센터 씨앗도서관 전시 (무료, 12.1~2.28)'],['13:00','마곡 점심'],['14:30','호수원·습지원 산책 (무료 구역)']],tip:'온실 전시는 성인 5천원이고 바깥 정원은 무료예요. 온실은 월요일 휴관(2025년 4월 안내 기준).',q:['서울식물원','마곡나루역 맛집'],v:'n6'},
-{c:'act',t:'남산서울타워 야경',r:'서울',h:80,n:85,tr:'transit',d:'저녁',b:8,s:'all',p:'케이블카나 남산 둘레길로 올라가서 서울 야경.',st:[['17:00','명동역 도착'],['17:30','남산 케이블카 or 걸어서'],['18:30','N서울타워 전망대'],['20:00','명동 저녁']],tip:'평일 22:30, 주말 23시까지예요. 전망대 어른 2만1천원은 2024년 기사 기준이라 가기 전에 확인하세요.',q:['N서울타워','남산 케이블카'],v:'n7'},
-{c:'act',t:'서울광장 스케이트장 SEOUL ON ICE',r:'서울',h:85,n:70,tr:'transit',d:'저녁',b:4,s:'wi',src:'yg12',per:'2026.12.18~2027.2.9',p:'1천원에 1시간, 시청 앞 야외 링크에서 손잡고 스케이트.',st:[['17:30','1호선 시청역 5번 출구'],['18:00','스케이트 1시간 (스케이트화·헬멧 대여 포함)'],['19:30','을지로·무교동 저녁'],['21:00','청계천 따라 산책 후 귀가']],tip:'일~목 21:30, 금·토는 밤 12:30까지 열고 12/24·12/31은 새벽 1시까지예요. 1회 1시간 1,000원.',q:['서울광장 스케이트장','을지로 맛집']},
-{c:'act',t:'서울시립미술관 린 허쉬만 리슨 전시',ind:1,r:'서울',h:85,n:70,tr:'transit',d:'반나절',b:4,s:'wi',src:'pg496',per:'2026.10.21~2027.2.21',p:'무료 전시 보고 덕수궁 돌담길 걷기.',st:[['14:00','시청역 도착'],['14:20','서울시립미술관 서소문본관 전시 (무료)'],['15:00','오후 3시 도슨트 (화~일)'],['16:30','덕수궁 돌담길 산책'],['18:00','정동·서소문 저녁']],tip:'월요일 휴관. 11~2월은 화~목 20시, 금 21시, 주말 18시까지예요.',q:['서울시립미술관 서소문본관','덕수궁 돌담길']},
-{c:'act',t:'예술의전당 스페인 미술 500년',ind:1,r:'서울',h:75,n:85,tr:'transit',d:'반나절',b:9,s:'wi',src:'pg468',per:'2026.9.22~2027.1.20',p:'500년 스페인 회화를 보고 서초 저녁.',st:[['14:00','남부터미널역 도착'],['14:20','한가람디자인미술관 전시'],['16:30','예술의전당 광장·카페'],['18:00','서초동 저녁']],tip:'월요일 휴관, 10~19시(입장 18시 마감). 성인 2만3천원.',q:['예술의전당 한가람디자인미술관','남부터미널역 맛집']},
-{c:'act',t:'아모레퍼시픽미술관 솔 르윗 전시',ind:1,r:'서울',h:80,n:70,tr:'transit',d:'반나절',b:8,s:'wi',src:'pg468',per:'2026.9.1~2027.2.28',p:'건물부터 예쁜 용산 미술관에서 선과 구조의 전시.',st:[['13:30','신용산역 도착'],['14:00','아모레퍼시픽미술관 전시 (온라인 예약)'],['15:30','용리단길 카페'],['18:00','용산 저녁']],tip:'온라인 사전 예약 필수, 월요일 휴관. 성인 1만8천원.',q:['아모레퍼시픽미술관','용리단길']},
-{c:'act',t:'성수 짱구는 못말려 전시',ind:1,r:'서울',h:90,n:90,tr:'transit',d:'반나절',b:9,s:'wi',src:'pg468',per:'2026.10.17~2027.1.24',p:'짱구 세계관 체험 전시 보고 성수 카페 투어.',st:[['13:00','성수역 도착'],['13:30','짱구는 못말려 놀자! 시공간 대모험'],['15:30','성수 카페'],['17:30','성수 저녁']],tip:'11~20시(입장 19시 마감), 일반 2만3천원. 예매는 공식 인스타 프로필 링크로.',q:['성수 짱구는 못말려 전시','성수동 카페거리']}
+{c:'act',t:'석촌호수 밤 산책과 방이맛골',add:'2026-12-02',r:'서울',h:85,n:95,tr:'transit',d:'저녁',b:6,s:'all',p:'호수 한 바퀴 돌고, 3분 거리 먹자골목에서 저녁.',st:[['17:30','잠실역 3번 출구, 석촌호수 서호'],['18:00','석촌호수교 아래 산책로 → 동호'],['19:00','방이맛골에서 저녁'],['20:30','송파관광정보센터 앞 야경 보고 귀가']],tip:'잠실역에서 걸어서 5분 정도예요. 롯데월드타워 불빛이 호수에 비치는 해 진 뒤가 예뻐요.',q:['석촌호수','방이맛골'],v:'n1'},
+{c:'act',t:'낙산성곽길 노을과 이화동',add:'2026-12-02',r:'서울',h:85,n:80,tr:'transit',d:'저녁',b:4,s:'sp su fa',p:'성곽 따라 걸으며 서울 노을과 야경, 내려와서 골목 카페.',st:[['16:30','1호선 동대문역 9번 출구'],['17:00','낙산성곽길 오르기'],['17:40','낙산공원에서 노을'],['18:30','이화동 골목 카페·저녁'],['20:00','혜화역에서 귀가']],tip:'입장료 없이 걸을 수 있어요. 오르막이 있으니 편한 신발 필수.',q:['낙산공원','이화동 벽화마을'],v:'n2'},
+{c:'act',t:'노들섬 노을과 한강 산책',add:'2026-12-02',r:'서울',h:80,n:80,tr:'transit',d:'저녁',b:4,s:'all',p:'새로 단장한 노들섬 수변 공간에서 한강 노을.',st:[['16:00','노량진역 또는 용산역에서 버스'],['16:30','노들섬 수변문화공간 구경'],['17:20','한강 노을'],['18:30','노량진수산시장 저녁']],tip:'실내 공간은 월요일 휴관, 11~2월은 화~일 10~20시예요. 바깥 공간은 24시간 열려 있어요.',q:['노들섬','노량진수산시장'],v:'n3'},
+{c:'act',t:'롯데월드타워 서울스카이 야경',add:'2026-12-02',ind:1,r:'서울',h:85,n:95,tr:'transit',d:'저녁',b:10,s:'all',p:'500m 위 전망대에서 서울 야경, 내려와서 석촌호수.',st:[['17:30','잠실역 도착'],['18:00','서울스카이 입장 (해 질 무렵)'],['19:30','롯데월드몰 저녁'],['20:30','석촌호수 한 바퀴']],tip:'일~목 22시, 금·토 23시까지예요. 입장권 가격은 안내마다 2만9천~3만1천원으로 달라서 예매 전에 확인하세요.',q:['서울스카이','롯데월드몰'],v:'n4'},
+{c:'act',t:'국립중앙박물관 수요일 밤',add:'2026-12-02',ind:1,r:'서울',h:80,n:85,tr:'transit',d:'저녁',b:3,s:'all',p:'수·토는 밤 9시까지. 상설전은 무료라 부담 없는 실내 데이트.',st:[['17:30','이촌역 도착'],['18:00','사유의 방 반가사유상'],['19:00','상설전 한 바퀴'],['20:30','거울못 야경 보고 이촌동 저녁']],tip:'수·토 21시까지(입장 20:30까지)예요. 2027년 유료화가 논의 중이라 무료일 때 가 보세요.',q:['국립중앙박물관','이촌동 맛집'],v:'n5'},
+{c:'act',t:'서울식물원 겨울 온실 전시',add:'2026-12-02',ind:1,r:'서울',h:70,n:90,tr:'transit',d:'반나절',b:4,s:'all',src:'sbp',per:'겨울 전시 ~2027.1.31',p:'한겨울에도 따뜻한 대형 온실과 호수 산책.',st:[['11:00','마곡나루역 도착'],['11:30','온실 겨울 전시 "겨울과 식물사이" (열대관·지중해관 크리스마스 정원)'],['12:30','식물문화센터 씨앗도서관 전시 (무료, 12.1~2.28)'],['13:00','마곡 점심'],['14:30','호수원·습지원 산책 (무료 구역)']],tip:'온실 전시는 성인 5천원이고 바깥 정원은 무료예요. 온실은 월요일 휴관(2025년 4월 안내 기준).',q:['서울식물원','마곡나루역 맛집'],v:'n6'},
+{c:'act',t:'남산서울타워 야경',add:'2026-12-02',r:'서울',h:80,n:85,tr:'transit',d:'저녁',b:8,s:'all',p:'케이블카나 남산 둘레길로 올라가서 서울 야경.',st:[['17:00','명동역 도착'],['17:30','남산 케이블카 or 걸어서'],['18:30','N서울타워 전망대'],['20:00','명동 저녁']],tip:'평일 22:30, 주말 23시까지예요. 전망대 어른 2만1천원은 2024년 기사 기준이라 가기 전에 확인하세요.',q:['N서울타워','남산 케이블카'],v:'n7'},
+{c:'act',t:'서울광장 스케이트장 SEOUL ON ICE',add:'2026-12-02',r:'서울',h:85,n:70,tr:'transit',d:'저녁',b:4,s:'wi',src:'yg12',per:'2026.12.18~2027.2.9',p:'1천원에 1시간, 시청 앞 야외 링크에서 손잡고 스케이트.',st:[['17:30','1호선 시청역 5번 출구'],['18:00','스케이트 1시간 (스케이트화·헬멧 대여 포함)'],['19:30','을지로·무교동 저녁'],['21:00','청계천 따라 산책 후 귀가']],tip:'일~목 21:30, 금·토는 밤 12:30까지 열고 12/24·12/31은 새벽 1시까지예요. 1회 1시간 1,000원.',q:['서울광장 스케이트장','을지로 맛집']},
+{c:'act',t:'서울시립미술관 린 허쉬만 리슨 전시',add:'2026-12-02',ind:1,r:'서울',h:85,n:70,tr:'transit',d:'반나절',b:4,s:'wi',src:'pg496',per:'2026.10.21~2027.2.21',p:'무료 전시 보고 덕수궁 돌담길 걷기.',st:[['14:00','시청역 도착'],['14:20','서울시립미술관 서소문본관 전시 (무료)'],['15:00','오후 3시 도슨트 (화~일)'],['16:30','덕수궁 돌담길 산책'],['18:00','정동·서소문 저녁']],tip:'월요일 휴관. 11~2월은 화~목 20시, 금 21시, 주말 18시까지예요.',q:['서울시립미술관 서소문본관','덕수궁 돌담길']},
+{c:'act',t:'예술의전당 스페인 미술 500년',add:'2026-12-02',ind:1,r:'서울',h:75,n:85,tr:'transit',d:'반나절',b:9,s:'wi',src:'pg468',per:'2026.9.22~2027.1.20',p:'500년 스페인 회화를 보고 서초 저녁.',st:[['14:00','남부터미널역 도착'],['14:20','한가람디자인미술관 전시'],['16:30','예술의전당 광장·카페'],['18:00','서초동 저녁']],tip:'월요일 휴관, 10~19시(입장 18시 마감). 성인 2만3천원.',q:['예술의전당 한가람디자인미술관','남부터미널역 맛집']},
+{c:'act',t:'아모레퍼시픽미술관 솔 르윗 전시',add:'2026-12-02',ind:1,r:'서울',h:80,n:70,tr:'transit',d:'반나절',b:8,s:'wi',src:'pg468',per:'2026.9.1~2027.2.28',p:'건물부터 예쁜 용산 미술관에서 선과 구조의 전시.',st:[['13:30','신용산역 도착'],['14:00','아모레퍼시픽미술관 전시 (온라인 예약)'],['15:30','용리단길 카페'],['18:00','용산 저녁']],tip:'온라인 사전 예약 필수, 월요일 휴관. 성인 1만8천원.',q:['아모레퍼시픽미술관','용리단길']},
+{c:'act',t:'성수 짱구는 못말려 전시',add:'2026-12-02',ind:1,r:'서울',h:90,n:90,tr:'transit',d:'반나절',b:9,s:'wi',src:'pg468',per:'2026.10.17~2027.1.24',p:'짱구 세계관 체험 전시 보고 성수 카페 투어.',st:[['13:00','성수역 도착'],['13:30','짱구는 못말려 놀자! 시공간 대모험'],['15:30','성수 카페'],['17:30','성수 저녁']],tip:'11~20시(입장 19시 마감), 일반 2만3천원. 예매는 공식 인스타 프로필 링크로.',q:['성수 짱구는 못말려 전시','성수동 카페거리']}
 ];
 
 const FROM=[['h','화성'],['n','천안']];
@@ -534,7 +536,7 @@ function rainOut(x){if(st.when==null)return false;const w=wxOf(x,st.when);return
 function loadWx(){if(!/^https?:/.test(location.protocol)||!/(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))return;
   fetch('data/weather.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.regions)return;WX=d;renderFilters();if(st.cur)renderPlan(st.cur)}).catch(()=>{})}
 // 해외는 공항까지 시간이라 이동시간 필터에서 제외
-function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x))}
+function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x)&&(!st.fresh||isNew(x)))}
 function regions(){const set=[];P.forEach(x=>{if((st.cat==='all'||x.c===st.cat)&&!set.includes(x.r))set.push(x.r)});return set}
 
 function chips(el,items,val,on){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',String(v===val));b.onclick=()=>on(v);el.appendChild(b)})}
@@ -549,18 +551,19 @@ function renderFilters(){
   if(WX){chips($('f-when'),[[null,'상관없음'],...[0,1,2,3].filter(o=>Object.values(WX.regions).some(r=>r.days[dayKey(o)])).map(o=>[o,dayLabel(o)])],st.when,v=>{st.when=v;changed()});
     $('when-note').textContent=st.when==null?'날짜를 고르면 비·눈 예보가 있는 지역은 실내 코스만 나와요.':'비·눈 예보가 있는 지역은 실내 코스만 보여 줘요. 기상청 '+WX.fetched.slice(5,16)+' 기준.'}
   chips($('f-region'),[['all','전체'],...rs.map(r=>[r,r])],st.region,v=>{st.region=v;changed()});
-  $('f-season').checked=st.season;$('f-hot').checked=st.hot;
+  $('f-season').checked=st.season;$('f-hot').checked=st.hot;$('f-fresh').checked=!!st.fresh;$('fresh-label').textContent=`새로 추가된 코스만 (최근 7일 · ${P.filter(isNew).length}개)`;
   $('season-label').textContent=`지금 계절(${SEASONNAME[NOW]})에 어울리는 것만`;
   const n=pool().length;$('count').textContent=n+'개';$('fdone').textContent=n?`코스 ${n}개 보기`:'조건에 맞는 코스가 없어요';
   const sum=[st.from==='h'?'화성 출발':'천안 출발'];
   const pick=(arr,v,suf='')=>{const o=arr.find(a=>String(a[0])===String(v));return o?o[1]+suf:String(v)};
   if(st.time)sum.push(pick(TIMES,st.time,' 이내'));if(st.cat!=='all')sum.push(pick(CATS,st.cat));if(st.budget)sum.push(pick(BUDGETS,st.budget));
-  if(st.len!=='all')sum.push(pick(LENS,st.len));if(st.region!=='all')sum.push(st.region);if(st.season)sum.push(SEASONNAME[NOW]);if(st.hot)sum.push('핫플');if(WX&&st.when!=null)sum.push(dayLabel(st.when));
+  if(st.len!=='all')sum.push(pick(LENS,st.len));if(st.region!=='all')sum.push(st.region);if(st.season)sum.push(SEASONNAME[NOW]);if(st.hot)sum.push('핫플');if(st.fresh)sum.push('NEW');if(WX&&st.when!=null)sum.push(dayLabel(st.when));
   $('fsum-text').textContent=sum.join(' · ');
 }
-function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot,len:st.len,when:st.when});renderFilters();if(st.cur)renderPlan(st.cur)}
+function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot,len:st.len,when:st.when,fresh:st.fresh});renderFilters();if(st.cur)renderPlan(st.cur)}
 $('f-season').onchange=e=>{st.season=e.target.checked;changed()};
 $('f-hot').onchange=e=>{st.hot=e.target.checked;changed()};
+$('f-fresh').onchange=e=>{st.fresh=e.target.checked;changed()};
 
 function links(x){
   return x.q.map(q=>{const e=encodeURIComponent(q);
@@ -615,6 +618,8 @@ function renderHidden(){const box=$('hidden-list');if(!box)return;
   $('sub-hidden').textContent=(hidden.length+theirs.length)?(hidden.length+theirs.length)+'개':'';
   box.innerHTML=[...mine,...theirs].map(([t,m])=>`<li><span>${esc(t)}<small>${m?'내가 숨김':'상대가 숨김'}</small></span>${m?`<button class="btn ghost tiny" data-t="${esc(t)}">다시 보기</button>`:''}</li>`).join('')||'<li class="note">숨긴 코스가 없어요. 카드에서 눈 아이콘을 누르면 그 코스는 다시 안 나와요.</li>';
   box.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>setHidden(hidden.filter(t=>t!==b.dataset.t)))}
+const NEWDAYS=7;
+const isNew=x=>!!x.add&&(Date.parse(dayKey(0))-Date.parse(x.add))/864e5<NEWDAYS;
 let detailOpen=false;
 function renderPlan(x){
   const t=$('ticket');
@@ -622,7 +627,7 @@ function renderPlan(x){
   const isSaved=saved.includes(x.t);
   const seasons=x.s==='all'?'사계절':x.s.split(' ').map(s=>SEASONNAME[s]).join('·');
   const mv=x.tr==='air'?dur(Math.min(x.h,x.n)):dur(x[st.from]);
-  t.innerHTML=`<div class="eyebrow"><span class="pill">${CATNAME[x.c]}</span><span class="pill">${esc(x.r)}</span><span class="pill">${seasons}</span>${x.ind?'<span class="pill">실내</span>':''}${x.src?'<span class="pill hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="pill hot">상대도 찜</span>':''}</div>
+  t.innerHTML=`<div class="eyebrow">${isNew(x)?'<span class="pill new">NEW</span>':''}<span class="pill">${CATNAME[x.c]}</span><span class="pill">${esc(x.r)}</span><span class="pill">${seasons}</span>${x.ind?'<span class="pill">실내</span>':''}${x.src?'<span class="pill hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="pill hot">상대도 찜</span>':''}</div>
     <h2 class="ttl">${esc(x.t)}</h2>
     <p class="pitch">${esc(x.p)}</p>
     <dl class="facts"><div><dt>${x.tr==='air'?'공항까지':'편도 이동'}</dt><dd>${mv}</dd></div><div><dt>2인 비용</dt><dd>${x.b}만원</dd></div><div><dt>기간</dt><dd>${esc(x.d)}</dd></div></dl>
