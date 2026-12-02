@@ -208,7 +208,21 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .src{font-size:.75rem}
 .wx{margin:0;font-size:.8rem;color:var(--muted)}
 .wx b{color:var(--ink);font-weight:600}
-.wx.wet b{color:var(--accent)}
+.wx b.w{color:var(--accent)}
+.heart.nope{width:44px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:400px;justify-content:space-between;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:45;max-width:calc(100% - 40px);box-sizing:border-box;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:.85rem;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.toast button{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;padding:0}
+.hlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px var(--line) inset;overflow:hidden}
+.hlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.hlist li:first-child{border-top:0}
+.hlist li span{display:flex;flex-direction:column;min-width:0}
+.hlist small{color:var(--muted);font-size:.75rem}
+.eat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.eat li{background:var(--bg);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.eat li>a{color:var(--ink);text-decoration:none}
+.eat small{color:var(--muted);font-size:.78rem}
+.eat .maps{display:flex;gap:10px;font-size:.75rem}
+.eat .maps a{color:var(--accent);text-decoration:none}
 .hint{text-align:center;font-size:.75rem;color:var(--muted);margin:0}
 .empty{padding:10px 0}
 .cta{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;padding:0 max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));pointer-events:none;z-index:25}
@@ -302,6 +316,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
   </section>
   <section class="view" id="v-log" hidden><h2 class="vtitle">기록</h2><div class="emptybox"><b>다녀온 데이트가 여기 쌓여요</b>코스에서 "다녀왔어요"를 누르면 날짜, 사진, 한 줄 메모를 남기는 기능을 곧 만들 거예요.</div></section>
 </div>
+<div class="toast" id="toast" role="status" hidden></div>
 <div class="cta" id="cta"><button class="btn draw" id="draw">다른 코스 뽑기</button></div>
 <div class="tabs"><nav>
   <button data-tab="home" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M15 6v12" stroke-dasharray="2 2"/></svg>뽑기</button>
@@ -316,6 +331,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     <div id="set-home" class="set-page">
       <div class="group">
         <button data-page="anniv"><span>우리 기념일</span><small id="sub-anniv"></small></button>
+        <button data-page="hidden"><span>숨긴 코스</span><small id="sub-hidden"></small></button>
       </div>
       <div class="group">
         <button data-page="account"><span>내 계정</span><small id="sub-account"></small></button>
@@ -335,6 +351,10 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
       <div class="actions"><button class="btn draw small" id="anniv-save">저장</button><button class="btn ghost" id="anniv-clear">지우기</button></div>
       <p class="note" id="anniv-note"></p>
       <div class="group static" id="anniv-list"></div>
+    </div>
+    <div id="set-hidden" class="set-page" data-title="숨긴 코스" hidden>
+      <p class="note">별로라고 한 코스는 뽑기에 다시 안 나와요. 커플 연결을 했다면 상대가 숨긴 코스도 같이 빠져요.</p>
+      <ul class="hlist" id="hidden-list"></ul>
     </div>
     <div id="set-account" class="set-page" data-title="내 계정" hidden><p class="note" id="acc-info"></p></div>
     <div id="set-couple" class="set-page" data-title="커플 연결" hidden><p class="note">둘이 같은 커플 코드로 연결하면 찜이 실시간으로 맞춰져요.</p></div>
@@ -367,6 +387,7 @@ const SRC={
   pg468:['팝가 10월 서울 전시회 추천','https://popga.co.kr/content/magazine/468','2026-10-13'],
   sbp:['서울시 서울식물원 겨울 전시','https://mediahub.seoul.go.kr/archives/2020083','2026-11-17']
 };
+const EAT={"광화문 크리스마스 마켓과 빛초롱":{"near":"갤럭시 신세계백화점 본점","items":[{"n":"금성관나주곰탕","a":"서울특별시 중구 남대문로 29","d":198,"menu":"나주곰탕","rest":"","id":"2653000","m":"20250731"},{"n":"더 스팟 패뷸러스","a":"서울특별시 중구 명동2길 22 (명동2가)","d":218,"menu":"마카롱","rest":"연중무휴","id":"2786072","m":"20250924"},{"n":"다동 황소막창","a":"서울특별시 중구 남대문로 60-5 (명동2가)","d":227,"menu":"소막창","rest":"매주 일요일","id":"2824948","m":"20251127"}]},"서울라이트 DDP 미디어파사드":{"near":"광장시장","items":[{"n":"순희네빈대떡","a":"서울특별시 종로구 종로32길 5 (종로5가)","d":103,"menu":"녹두빈대떡","rest":"매주 화요일","id":"1998192","m":"20250311"},{"n":"모녀김밥","a":"서울특별시 종로구 동호로 403-23","d":118,"menu":"마약김밥","rest":"설·추석 연휴","id":"1998333","m":"20251210"},{"n":"빠우","a":"서울특별시 중구 을지로 157 (산림동)","d":505,"menu":"빠우도나스","rest":"매주 일요일 / 설·추석 연휴","id":"2789346","m":"20251023"}]},"더현대 크리스마스 빌리지":{"near":"골든듀 현대백화점 더현대 서울","items":[{"n":"성하","a":"서울특별시 영등포구 국제금융로6길 30","d":438,"menu":"성하정식","rest":"매주 토요일~일요일","id":"2663476","m":"20250822"}]},"잠실 롯데 크리스마스 마켓":{"near":"석촌호수","items":[{"n":"군산오징어 본점","a":"서울특별시 송파구 삼학사로 101","d":244,"menu":"오징어 불고기","rest":"연중무휴","id":"2778425","m":"20251204"},{"n":"오모리찌개 잠실본점","a":"서울특별시 송파구 송파대로 471","d":456,"menu":"오모리찌개","rest":"연중무휴","id":"2839458","m":"20250911"},{"n":"돈족골","a":"서울특별시 송파구 삼학사로 66 (석촌동)","d":546,"menu":"소금구이","rest":"연중무휴","id":"2844953","m":"20250924"}]},"뚝섬 로맨틱한강 크리스마스":{"near":"뚝섬한강공원","items":[{"n":"송림식당","a":"서울특별시 광진구 자양번영로 79","d":860,"menu":"돼지불고기백반","rest":"연중무휴","id":"2373384","m":"20251118"}]},"코엑스 별마당 크리스마스":{"near":"별마당도서관","items":[{"n":"시골진지상","a":"서울특별시 강남구 삼성로 535 (삼성동)","d":457,"menu":"계절 모듬전","rest":"연중무휴","id":"2870472","m":"20250707"},{"n":"연화산","a":"서울특별시 강남구 테헤란로92길 11","d":533,"menu":"불고기짬뽕","rest":"매주 일요일","id":"2542167","m":"20250315"},{"n":"아메리칸테이블","a":"서울특별시 강남구 영동대로112길 66 (삼성동)","d":747,"menu":"스테이크 샐러드","rest":"연중무휴","id":"2869452","m":"20250707"}]},"영등포 타임스퀘어 마켓 + 한강":{"near":"선유도공원","items":[{"n":"또순이네집","a":"서울특별시 영등포구 선유로47길 16 (양평동4가)","d":938,"menu":"된장찌개","rest":"연중무휴","id":"2836227","m":"20250806"}]},"동해 묵호 항구 산책":{"near":"동해 논골담길","items":[{"n":"오부자냄비물회","a":"강원특별자치도 동해시 일출로 151 (묵호진동)","d":574,"menu":"스페셜냄비물회","rest":"연중무휴","id":"2781701","m":"20250709"}]},"태안 만리포와 수목원":{"near":"만리포해수욕장","items":[{"n":"진짜전라도 횟집","a":"충청남도 태안군 만리포2길 144-1","d":129,"menu":"모듬회","rest":"연중무휴","id":"2810804","m":"20251103"},{"n":"피노카페","a":"충청남도 태안군 소원면 만리포2길 184","d":504,"menu":"태안슈페너","rest":"매주 월요일","id":"2766794","m":"20250117"}]},"물향기수목원 피크닉":{"near":"물향기수목원","items":[{"n":"오산별빛터널바베큐","a":"경기도 오산시 경기대로632번길 90 (내삼미동)","d":1932,"menu":"삼겹살","rest":"연중무휴","id":"2752963","m":"20250703"}]},"독립기념관 단풍나무숲길":{"near":"천안 병천순대거리","items":[{"n":"충남집순대","a":"충청남도 천안시 동남구 병천면 충절로 1748","d":184,"menu":"순대","rest":"연중무휴","id":"1014021","m":"20250306"},{"n":"아우내엄나무순대","a":"충청남도 천안시 동남구 병천면 아우내순대길 1","d":281,"menu":"얼큰순대국밥","rest":"매주 화요일","id":"699571","m":"20250314"}]},"각원사와 태조산":{"near":"각원사","items":[{"n":"들꽃","a":"충청남도 천안시 동남구 호서대길 110 은소반","d":1480,"menu":"한상차림 (A/B/C 코스)","rest":"연중무휴","id":"821089","m":"20250311"}]},"수원 화성 성곽 야경":{"near":"방화수류정(동북각루)","items":[{"n":"명성돼지갈비","a":"경기도 수원시 장안구 팔달로271번길 16-16 (영화동)","d":391,"menu":"돼지갈비","rest":"연중무휴","id":"2835369","m":"20250526"},{"n":"모나미 카레","a":"경기도 수원시 팔달구 화서문로17번길 52 (장안동)","d":545,"menu":"","rest":"연중무휴","id":"3358922","m":"20250801"},{"n":"카페메이븐","a":"경기도 수원시 팔달구 창룡대로74번길 15","d":546,"menu":"메이븐 라자냐","rest":"연중무휴","id":"2765417","m":"20250115"}]},"안성팜랜드 꽃밭":{"near":"안성팜랜드","items":[{"n":"아메리카나 안성점","a":"경기도 안성시 공도읍 정봉길 49","d":1723,"menu":"양키치즈버거","rest":"연중무휴","id":"2836892","m":"20250617"}]},"에버랜드 하루":{"near":"에버랜드","items":[{"n":"삼미당막국수","a":"경기도 용인시 처인구 포곡읍 석성로 886","d":1950,"menu":"막국수","rest":"매주 일요일","id":"2739403","m":"20250718"}]},"서울 미술관과 삼청동":{"near":"익선동 한옥거리","items":[{"n":"인사동찻집","a":"서울특별시 종로구 인사동길 33-1 (관훈동)","d":382,"menu":"단팥죽","rest":"연중무휴","id":"1063403","m":"20250311"},{"n":"개성만두 궁","a":"서울특별시 종로구 인사동10길 11-3 (관훈동)","d":398,"menu":"고기만두전골","rest":"연중무휴","id":"398373","m":"20250311"},{"n":"인사동 옥정","a":"서울특별시 종로구 인사동12길 18 (관훈동)","d":445,"menu":"옥정한정식코스","rest":"연중무휴","id":"562471","m":"20250311"}]},"한강 자전거와 피크닉":{"near":"반포한강공원","items":[{"n":"서래본갈비","a":"서울특별시 서초구 사평대로 126 (반포동)","d":1004,"menu":"한우생갈비","rest":"연중무휴","id":"2745569","m":"20251023"},{"n":"볼라레","a":"서울특별시 서초구 사평대로20길 8 성훈빌딩","d":1018,"menu":"마르게리따 피자","rest":"연중무휴","id":"2855877","m":"20250919"},{"n":"밴건디스테이크하우스","a":"서울특별시 서초구 사평대로22길 5 (반포동)","d":1022,"menu":"포터하우스","rest":"설·추석 연휴","id":"2763749","m":"20250924"}]},"해미읍성과 간월암":{"near":"서산 해미읍성","items":[{"n":"추억의집밥","a":"충청남도 서산시 읍성마을4길 16","d":332,"menu":"서산더미불고기","rest":"매주 월요일","id":"2845540","m":"20250717"}]},"안면도 노을 오션뷰 1박":{"near":"꽃지해수욕장","items":[{"n":"방포수산","a":"충청남도 태안군 안면읍 방포항길 64","d":349,"menu":"활어회","rest":"연중무휴","id":"135801","m":"20251120"},{"n":"풍년회센타","a":"충청남도 태안군 안면읍 방포항길 24","d":592,"menu":"모둠조개","rest":"연중무휴","id":"2782897","m":"20250717"},{"n":"물새집","a":"충청남도 태안군 안면읍 방포1길 29-1","d":840,"menu":"물새집스페셜","rest":"연중무휴","id":"1935655","m":"20251119"}]},"군산 시간여행과 선유도":{"near":"군산선유도유람선","items":[{"n":"남도밥상","a":"전북특별자치도 군산시 옥도면 선유북길 79","d":243,"menu":"군산박대구이정식","rest":"연중무휴","id":"2891300","m":"20251023"}]},"전주 한옥마을 1박":{"near":"꼼꼼하게 둘러보는 전주 한옥마을과 주변 명소들","items":[{"n":"오원집","a":"전북특별자치도 전주시 완산구 공북로 82 (태평동)","d":1546,"menu":"연탄불 돼지구이","rest":"연중무휴","id":"2778467","m":"20251224"}]},"담양 대나무숲":{"near":"죽녹원","items":[{"n":"소바집 본점","a":"전남광주통합특별시 담양군 객사2길 11-24  ","d":513,"menu":"마른모밀","rest":"매주 월요일","id":"2833168","m":"20260630"},{"n":"담양밤부리","a":"전남광주통합특별시 담양군 죽향문화로 403  ","d":677,"menu":"죽녹원 죽염라떼","rest":"연중무휴","id":"2833131","m":"20260630"}]},"여수 밤바다":{"near":"여수 해상케이블카","items":[{"n":"바다식탁","a":"전남광주통합특별시 여수시 중앙5길 5 (중앙동)","d":842,"menu":"바다파스타","rest":"연중무휴","id":"2742077","m":"20260630"}]},"경주 야경과 황리단길":{"near":"경주 황리단길","items":[{"n":"도솔마을","a":"경상북도 경주시 손효자길 8-13 (황남동)","d":125,"menu":"수리산정식","rest":"매주 화요일~수요일","id":"2736687","m":"20250728"},{"n":"카페 마르쉐","a":"경상북도 경주시 첨성로81번길 22-7","d":316,"menu":"마틸다 케이크","rest":"연중무휴","id":"2840787","m":"20250116"},{"n":"소옥","a":"경상북도 경주시 포석로1050번길 29 (황남동)","d":392,"menu":"소갈비찜","rest":"연중무휴","id":"2736670","m":"20250827"}]},"통영 섬과 케이블카":{"near":"동피랑마을","items":[{"n":"원조 밀물식당","a":"경상남도 통영시 중앙시장1길 8-42","d":227,"menu":"멍게비빔밥","rest":"연중무휴","id":"622088","m":"20250319"},{"n":"삼문당커피로스터","a":"경상남도 통영시 중앙로 168","d":332,"menu":"아메리카노","rest":"매주 월요일","id":"2574721","m":"20250912"},{"n":"대추나무","a":"경상남도 통영시 항남1길 15-7","d":490,"menu":"다찌","rest":"비정기 휴무 (전화 문의)","id":"2782781","m":"20250106"}]},"강릉 바다와 커피":{"near":"경포호(철새도래지)","items":[{"n":"빛고을식당","a":"강원특별자치도 강릉시 창해로 473 (강문동)","d":979,"menu":"빛고을 정식","rest":"","id":"3547941","m":"20251023"}]},"제주 동쪽 2박3일":{"near":"성산일출봉 [유네스코 세계자연유산]","items":[{"n":"경미네집","a":"제주특별자치도 서귀포시 성산읍 일출로 259","d":795,"menu":"해물라면","rest":"매월 마지막 화요일","id":"2758836","m":"20251104"}]},"제주 서쪽 2박3일":{"near":"협재해수욕장","items":[{"n":"협재 수우동","a":"제주특별자치도 제주시 한림읍 협재1길 11","d":412,"menu":"자작냉우동","rest":"매주 화요일 / 수요일","id":"2792543","m":"20250905"},{"n":"협재해녀의집","a":"제주특별자치도 제주시 한림읍 협재3길 19","d":693,"menu":"모듬해산물","rest":"매주 월요일","id":"2758859","m":"20251105"},{"n":"비마이게스트","a":"제주특별자치도 제주시 한림읍 한림로 406","d":716,"menu":"제주 애플망고빙수","rest":"연중무휴","id":"2838079","m":"20250530"}]},"석촌호수 밤 산책과 방이맛골":{"near":"석촌호수","items":[{"n":"군산오징어 본점","a":"서울특별시 송파구 삼학사로 101","d":244,"menu":"오징어 불고기","rest":"연중무휴","id":"2778425","m":"20251204"},{"n":"오모리찌개 잠실본점","a":"서울특별시 송파구 송파대로 471","d":456,"menu":"오모리찌개","rest":"연중무휴","id":"2839458","m":"20250911"},{"n":"돈족골","a":"서울특별시 송파구 삼학사로 66 (석촌동)","d":546,"menu":"소금구이","rest":"연중무휴","id":"2844953","m":"20250924"}]},"낙산성곽길 노을과 이화동":{"near":"낙산공원","items":[{"n":"개뿔","a":"서울특별시 종로구 낙산성곽서1길 26 (이화동)","d":289,"menu":"아메리카노","rest":"연중무휴","id":"2848108","m":"20250924"},{"n":"금문","a":"서울특별시 종로구 창경궁로 269-1 (혜화동)","d":756,"menu":"전가복","rest":"매주 수요일","id":"2789192","m":"20251023"},{"n":"명문막국수","a":"서울특별시 성북구 창경궁로 319 (성북동1가)","d":870,"menu":"메밀물막국수","rest":"연중무휴","id":"2495458","m":"20251215"}]},"노들섬 노을과 한강 산책":{"near":"노들섬","items":[{"n":"더한강","a":"서울특별시 동작구 노량진로32길 29-6","d":595,"menu":"더한강크림라떼","rest":"연중무휴","id":"2834955","m":"20250902"},{"n":"이촌동면옥","a":"서울특별시 용산구 이촌로54길 17","d":911,"menu":"갈비탕 / 이촌동국밥","rest":"연중무휴","id":"2837921","m":"20250313"}]},"롯데월드타워 서울스카이 야경":{"near":"롯데월드타워 서울스카이","items":[{"n":"바이킹스워프 롯데월드몰점","a":"서울특별시 송파구 올림픽로 300 롯데월드타워앤드롯데월드몰","d":244,"menu":"성인 이용 가격","rest":"연중무휴","id":"2839397","m":"20250911"},{"n":"오모리찌개 잠실본점","a":"서울특별시 송파구 송파대로 471","d":516,"menu":"오모리찌개","rest":"연중무휴","id":"2839458","m":"20250911"},{"n":"부부횟집","a":"서울특별시 송파구 오금로18길 4 I.D.C빌딩","d":778,"menu":"가진항 물회","rest":"연중무휴","id":"2839975","m":"20250912"}]},"국립중앙박물관 수요일 밤":{"near":"국립중앙박물관","items":[{"n":"이촌동면옥","a":"서울특별시 용산구 이촌로54길 17","d":1025,"menu":"갈비탕 / 이촌동국밥","rest":"연중무휴","id":"2837921","m":"20250313"},{"n":"고두리 용산점","a":"서울특별시 용산구 한강대로39길 10","d":1430,"menu":"버섯두부전골","rest":"연중무휴","id":"2823949","m":"20251211"},{"n":"기와","a":"서울특별시 용산구 한강대로21나길 40 (한강로3가)","d":1526,"menu":"코스모스 코스","rest":"연중무휴","id":"2029960","m":"20251231"}]},"서울식물원 겨울 온실 전시":{"near":"서울식물원","items":[{"n":"고성막국수","a":"서울특별시 강서구 방화대로49길 6-7","d":1990,"menu":"동치미막국수","rest":"매주 일요일","id":"2371881","m":"20250319"}]},"남산서울타워 야경":{"near":"2026 N서울타워 글로벌 나이트워크","items":[{"n":"은호식당","a":"서울특별시 중구 남대문시장4길 28-4 (남창동)","d":478,"menu":"꼬리토막","rest":"연중무휴","id":"1964978","m":"20250319"},{"n":"후암편백","a":"서울특별시 용산구 후암로 57-1","d":488,"menu":"이베리코 편백찜","rest":"매주 토요일","id":"2808041","m":"20251203"},{"n":"금성관나주곰탕","a":"서울특별시 중구 남대문로 29","d":713,"menu":"나주곰탕","rest":"","id":"2653000","m":"20250731"}]},"서울광장 스케이트장 SEOUL ON ICE":{"near":"서울광장 스케이트장","items":[{"n":"낙동강","a":"서울특별시 중구 을지로1길 34 (다동)","d":266,"menu":"한우등심","rest":"매주 일요일","id":"2788760","m":"20251023"},{"n":"바캉스커피","a":"서울특별시 중구 남대문로9길 12 (다동)","d":311,"menu":"바캉스라떼","rest":"매주 일요일 / 설·추석 당일","id":"2794736","m":"20251023"},{"n":"삼성 빨간양념 숯불구이","a":"서울특별시 중구 남대문로1길 39","d":318,"menu":"생고기 주물럭","rest":"연중무휴","id":"398342","m":"20251117"}]},"서울시립미술관 린 허쉬만 리슨 전시":{"near":"서울시립미술관 서소문본관","items":[{"n":"삼성 빨간양념 숯불구이","a":"서울특별시 중구 남대문로1길 39","d":346,"menu":"생고기 주물럭","rest":"연중무휴","id":"398342","m":"20251117"},{"n":"금성관나주곰탕","a":"서울특별시 중구 남대문로 29","d":544,"menu":"나주곰탕","rest":"","id":"2653000","m":"20250731"},{"n":"오양회참치","a":"서울특별시 중구 세종대로21길 49 (태평로1가)","d":549,"menu":"참다랑어회","rest":"매주 일요일","id":"1966366","m":"20251118"}]},"아모레퍼시픽미술관 솔 르윗 전시":{"near":"아모레퍼시픽미술관","items":[{"n":"고두리 용산점","a":"서울특별시 용산구 한강대로39길 10","d":231,"menu":"버섯두부전골","rest":"연중무휴","id":"2823949","m":"20251211"},{"n":"장독대김치찜김치찌개_용산점","a":"서울특별시 용산구 한강대로23길 55 (한강로3가)","d":366,"menu":"흑돼지 김치찌개정식, 목살김치찜정식, 김치스팸부대찌개정식","rest":"연중무휴","id":"3446973","m":"20250730"},{"n":"기와","a":"서울특별시 용산구 한강대로21나길 40 (한강로3가)","d":425,"menu":"코스모스 코스","rest":"연중무휴","id":"2029960","m":"20251231"}]},"성수 짱구는 못말려 전시":{"near":"성수동 카페거리","items":[{"n":"성수노루","a":"서울특별시 성동구 아차산로 110 (성수동2가)","d":121,"menu":"한우모듬","rest":"﻿설·추석 당일","id":"2899749","m":"20251230"},{"n":"소문난성수감자탕 별관","a":"서울특별시 성동구 연무장7길 4 해피드림","d":176,"menu":"감자탕","rest":"연중무휴","id":"2837198","m":"20250903"},{"n":"어니언 성수","a":"서울특별시 성동구 아차산로9길 8 (성수동2가)","d":227,"menu":"아메리카노","rest":"연중무휴","id":"2835889","m":"20251023"}]}};const EATCHECK='2026-12-02';
 const VCHECK='2026-12-02';
 const VER={"v1": ["한국관광공사 정보: 궁평유원지", "https://www.ktriptips.com/kor/tourspot/2757397", ""], "v2": ["여기유: 서해랑 제부도 해상케이블카", "https://xn--ok0b236bp0a.com/place/25745", "2025-09"], "v3": ["맘맘: 융건릉 관람 안내", "https://mom-mom.net/travel/places/6535e6ef4215ea832dda5983", ""], "v4": ["뉴스와: 물향기수목원 운영시간", "https://news-wa.com/article/travel/tour-korea/2026/11/04/20261104500045", "2026-11-04"], "v5": ["한국관광공사 정보: 송탄 관광특구", "https://www.ktriptips.com/kor/tourspot/127946", ""], "v6": ["한국관광공사 정보: 평택호 관광단지", "https://info.koreacharts.com/tour/127562/contents.html", ""], "v7": ["한국관광공사 정보: 독립기념관 단풍나무숲길", "https://www.ktriptips.com/kor/culture/2769784", ""], "v8": ["여기유: 각원사", "https://xn--ok0b236bp0a.com/place/11586", ""], "v9": ["뉴스와: 아산 곡교천 산책로", "https://news-wa.com/article/travel/tour-korea/2026/11/02/20261102500009", "2026-11-02"], "v10": ["한국관광공사 정보: 지중해마을", "https://www.ktriptips.com/eng/tourspot/3104086", ""], "v11": ["한국관광공사 정보: 파라다이스 스파도고", "https://www.ktriptips.com/kor/tourspot/631934", ""], "v12": ["한국관광공사 정보: 아라리오 조각광장", "https://www.ktriptips.com/kor/culture/3351184", ""], "v13": ["한국관광공사 정보: 방화수류정", "https://www.ktriptips.com/kor/tourspot/2613658", ""], "v14": ["한국관광공사 정보: 안성팜랜드", "https://www.ktriptips.com/kor/tourspot/2463653", "2026-09-23"], "v15": ["한국관광공사 정보: 에버랜드", "https://www.ktriptips.com/kor/tourspot/127797", "2026-09-09"], "v16": ["유가크루: 2026/27 스키장 개장일", "https://www.yugacrew.com/crewletter/ski-opening-2026", "2026-11-15"], "v17": ["한국관광공사 정보: 국립현대미술관 서울", "https://www.ktriptips.com/kor/culture/1934593", "2025-04-02"], "v18": ["한강공원: 반포 달빛무지개분수", "https://hangang.seoul.go.kr/www/contents/856.do?mid=505", "2026-09-14"], "v19": ["한국관광공사 정보: 왜목마을", "https://www.ktriptips.com/kor/tourspot/129064", ""], "v20": ["한국관광공사 정보: 삽교호놀이동산", "https://www.ktriptips.com/kor/tourspot/2718545", "2026-10-30"], "v21": ["한국관광공사 정보: 예당호 출렁다리", "https://www.ktriptips.com/eng/tourspot/2657269", ""], "v22": ["한국관광공사 정보: 간월도마을", "https://www.ktriptips.com/kor/tourspot/129045", ""], "v23": ["한국관광공사 정보: 짚트랙 코리아", "https://www.ktriptips.com/eng/leisure/3038787", "2024-04-01"], "v24": ["한국관광공사 정보: 꽃지해안공원", "https://www.ktriptips.com/kor/tourspot/129600", "2025-07-31"], "v25": ["한국관광공사 정보: 청주 상당산성", "https://www.ktriptips.com/eng/tourspot/796893", ""], "v26": ["한국관광공사 정보: 만천하 스카이워크", "https://www.ktriptips.com/kor/tourspot/2519536", ""], "v27": ["한국관광공사 코스: 전주 한옥마을", "https://www.ktriptips.com/kor/course/1874106", ""], "v28": ["한국관광공사 정보: 죽녹원", "https://www.ktriptips.com/eng/tourspot/815386", ""], "v29": ["한국관광공사 정보: 여수 낭만포차", "https://www.ktriptips.com/eng/tourspot/2657472", ""], "v30": ["한국관광공사 정보: 순천만습지", "https://www.ktriptips.com/eng/tourspot/681459", ""], "v31": ["한국관광공사 정보: 동궁과 월지", "https://www.ktriptips.com/eng/tourspot/264367", ""], "v32": ["한국관광공사 정보: 해운대 블루라인파크", "https://www.ktriptips.com/kor/tourspot/2672393", ""], "v33": ["한국관광공사 정보: 통영케이블카", "https://www.ktriptips.com/eng/tourspot/1875170", "2026-11-11"], "v34": ["한국관광공사 정보: 남해 독일마을", "https://www.ktriptips.com/eng/tourspot/1941105", ""], "v35": ["한국관광공사 코스: 강릉 해안도로", "https://www.ktriptips.com/kor/course/2717126", ""], "v36": ["한국관광공사 정보: 설악산 케이블카", "https://www.ktriptips.com/eng/tourspot/658343", ""], "v37": ["한국관광공사 정보: 서피비치", "https://www.ktriptips.com/kor/leisure/2501905", ""], "v38": ["한국관광공사 정보: 성산일출봉", "https://www.ktriptips.com/eng/tourspot/264207", ""], "v39": ["한국관광공사 정보: 협재해수욕장", "https://www.ktriptips.com/kor/tourspot/127490", ""], "v40": ["오사카관광국: 도톤보리", "https://osaka-info.jp/en/spot/dotonbori", ""], "v41": ["일본정부관광국: 후쿠오카", "https://www.japan.travel/en/spot/2171/", ""], "v42": ["일본정부관광국: 시부야", "https://www.japan.travel/en/japan-magazine/dive_into_the_vibrant_heart_of_shibuya", ""], "v43": ["홋카이도관광: 오타루 운하", "https://www.visit-hokkaido.jp/en/spot/detail_10040.html", ""], "v44": ["타이베이시 관광: 명소 안내", "https://www.travel.taipei/en/attraction/details/1692", ""], "v45": ["홍콩관광청: 심포니 오브 라이트", "https://www.discoverhongkong.com/uk/explore/attractions/a-symphony-of-lights.html", ""], "v46": ["베트남항공: 다낭 명소", "https://www.vietnamairlines.com/vn/en/plan-book/travel/travel-guide/attractions-in-da-nang-vietnam", ""], "v47": ["태국 정부: 왓아룬", "https://thailand.go.th/event-detail/-a-sensation-in-bangkok-wear-traditional-thai-outfits-and-visit-wat-arun-following-the-series-king-the-land", ""], "v48": ["론리플래닛: 우붓", "https://www.lonelyplanet.com/a/nar/de85e2a0-fb0f-46af-938a-a9e1505e80dd/1323404", ""], "v49": ["괌정부관광청 블로그", "https://www.visitguam.com/blog/post/2174/", ""], "v50": ["에펠탑 공식: 조명 시간", "https://www.toureiffel.paris/en/news/visit/what-time-does-eiffel-tower-light-and-sparkle", ""], "v51": ["스위스관광청: 융프라우요흐", "https://www.myswitzerland.com/en/destinations/jungfraujoch/", ""], "n1": ["서울시 내 손안에 서울: 석촌호수 밤 산책", "https://mediahub.seoul.go.kr/archives/2019155", "2026-08-27"], "n2": ["서울시 내 손안에 서울: 낙산성곽길", "https://mediahub.seoul.go.kr/archives/2019197", "2026-08-31"], "n3": ["서울시 내 손안에 서울: 노들섬 수변문화공간", "https://mediahub.seoul.go.kr/archives/2019465", "2026-09-23"], "n4": ["한국관광공사 정보: 서울스카이", "https://www.ktriptips.com/kor/tourspot/2492348", "2026-11-24"], "n5": ["KB 씽크: 국립중앙박물관 유료화 전 방문", "https://kbthink.com/life/card/free-museum-guide.html", "2026-05-13"], "n6": ["서울시 내 손안에 서울: 서울식물원", "https://mediahub.seoul.go.kr/archives/2013812", "2025-04-01"], "n7": ["서울시 내 손안에 서울: 남산서울타워", "https://mediahub.seoul.go.kr/archives/2012815", "2024-11-28"]};
 const P=[
@@ -494,6 +515,8 @@ const lenOf=d=>d==='반나절'||d==='저녁'?'short':d==='하루'?'day':d==='1�
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let saved=load('dateplan.saved',[]);
+let hidden=load('dateplan.hidden',[]),partnerHidden=load('dateplan.partnerHidden',[]);
+const isHidden=x=>hidden.includes(x.t)||partnerHidden.includes(x.t);
 Object.assign(st,load('dateplan.filters2',{}));st.cur=null;
 
 const $=id=>document.getElementById(id);
@@ -511,7 +534,7 @@ function rainOut(x){if(st.when==null)return false;const w=wxOf(x,st.when);return
 function loadWx(){if(!/^https?:/.test(location.protocol)||!/(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))return;
   fetch('data/weather.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.regions)return;WX=d;renderFilters();if(st.cur)renderPlan(st.cur)}).catch(()=>{})}
 // 해외는 공항까지 시간이라 이동시간 필터에서 제외
-function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x))}
+function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x))}
 function regions(){const set=[];P.forEach(x=>{if((st.cat==='all'||x.c===st.cat)&&!set.includes(x.r))set.push(x.r)});return set}
 
 function chips(el,items,val,on){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',String(v===val));b.onclick=()=>on(v);el.appendChild(b)})}
@@ -551,7 +574,10 @@ function extras(x){
     return `<a href="${u}" target="_blank" rel="noopener">${esc(q)} 근처 맛집</a>`}).join('');
   const cafe=abr?'':`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 카페')}" target="_blank" rel="noopener">근처 카페</a>`;
   const stay=lenOf(x.d)==='1n'||lenOf(x.d)==='2n'?(abr?`<a href="https://www.google.com/maps/search/${encodeURIComponent('hotels near '+x.q[0])}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`:`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 숙소')}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`):'';
-  return `<div class="extra"><span class="flabel">근처 맛집${stay?' · 숙소':''}</span><div class="links">${food}${cafe}${stay}</div></div>`;
+  const e=!abr&&EAT[x.t];
+  const eat=e?`<div class="extra"><span class="flabel">근처 추천 맛집</span><ul class="eat">${e.items.map(i=>{const gu=(i.a.split(' ')[1]||'');
+    return `<li><a href="https://map.naver.com/p/search/${encodeURIComponent(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&('휴무 '+i.rest),i.d?(i.d<1000?i.d+'m':(i.d/1000).toFixed(1)+'km'):''].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="https://map.naver.com/p/search/${encodeURIComponent(i.n+' '+gu)}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/link/search/${encodeURIComponent(i.n+' '+gu)}" target="_blank" rel="noopener">카카오맵</a></span></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
+  return `${eat}<div class="extra"><span class="flabel">${e?'더 찾아보기':'근처 맛집'}${stay?' · 숙소':''}</span><div class="links">${food}${cafe}${stay}</div></div>`;
 }
 function stepsHtml(x){
   let last='';
@@ -570,9 +596,20 @@ function moveLine(x){
 function wxLine(x){if(!WX||x.c==='abr')return'';
   const offs=st.when!=null?[st.when]:[0,1,2];const parts=[];let city='',wet=false;
   offs.forEach(o=>{const w=wxOf(x,o);if(!w)return;city=w.city;if(w.wet)wet=true;
-    parts.push(`${o===st.when?dayLabel(o):['오늘','내일','모레'][o]} <b>${esc(w.text)}${w.pop>=30?' '+w.pop+'%':''}</b>${st.when!=null?` · ${w.tmin}~${w.tmax}°`:''}`)});
+    parts.push(`${o===st.when?dayLabel(o):['오늘','내일','모레'][o]} <b${w.wet?' class="w"':''}>${esc(w.text)}${w.pop>=30?' '+w.pop+'%':''}</b>${st.when!=null?` · ${w.tmin}~${w.tmax}°`:''}`)});
   if(!parts.length)return'';
   return `<p class="wx${wet?' wet':''}">${esc(city)} 날씨 · ${parts.join(' · ')}${wet&&x.ind?' · 실내라 괜찮아요':''}</p>`}
+let undoTimer=null;
+function toast(html,undo){const el=$('toast');el.innerHTML=html+(undo?' <button id="toast-undo">되돌리기</button>':'');el.hidden=false;
+  clearTimeout(undoTimer);if(undo)$('toast-undo').onclick=()=>{undo();el.hidden=true};undoTimer=setTimeout(()=>el.hidden=true,4000)}
+function setHidden(list){hidden=list;save('dateplan.hidden',hidden);if(typeof pushMine==='function')pushMine();renderFilters();renderHidden()}
+function hideCourse(x){if(!hidden.includes(x.t))setHidden([x.t,...hidden]);draw();
+  toast(`"${esc(x.t)}" 다시 안 나와요`,()=>{setHidden(hidden.filter(t=>t!==x.t));st.cur=x;renderPlan(x)})}
+function renderHidden(){const box=$('hidden-list');if(!box)return;
+  const mine=hidden.map(t=>[t,1]),theirs=partnerHidden.filter(t=>!hidden.includes(t)).map(t=>[t,0]);
+  $('sub-hidden').textContent=(hidden.length+theirs.length)?(hidden.length+theirs.length)+'개':'';
+  box.innerHTML=[...mine,...theirs].map(([t,m])=>`<li><span>${esc(t)}<small>${m?'내가 숨김':'상대가 숨김'}</small></span>${m?`<button class="btn ghost tiny" data-t="${esc(t)}">다시 보기</button>`:''}</li>`).join('')||'<li class="note">숨긴 코스가 없어요. 카드에서 눈 아이콘을 누르면 그 코스는 다시 안 나와요.</li>';
+  box.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>setHidden(hidden.filter(t=>t!==b.dataset.t)))}
 let detailOpen=false;
 function renderPlan(x){
   const t=$('ticket');
@@ -586,7 +623,7 @@ function renderPlan(x){
     <dl class="facts"><div><dt>${x.tr==='air'?'공항까지':'편도 이동'}</dt><dd>${mv}</dd></div><div><dt>2인 비용</dt><dd>${x.b}만원</dd></div><div><dt>기간</dt><dd>${esc(x.d)}</dd></div></dl>
     ${x.per?`<div class="per">기간 한정 · ${esc(x.per)}</div>`:''}
     ${wxLine(x)}
-    <div class="cardrow"><button class="more" id="more-btn" aria-expanded="${detailOpen}">${detailOpen?'접기':'일정과 팁 보기'}</button><button class="heart" id="save-btn" aria-pressed="${isSaved}" aria-label="${isSaved?'찜 취소':'찜하기'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+    <div class="cardrow"><button class="more" id="more-btn" aria-expanded="${detailOpen}">${detailOpen?'접기':'일정과 팁 보기'}</button><button class="heart nope" id="hide-btn" aria-label="별로예요, 다시 안 보기" title="별로예요"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4.1M6.6 6.6C4.4 8 2.8 10.2 2 12c1 2.5 5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button class="heart" id="save-btn" aria-pressed="${isSaved}" aria-label="${isSaved?'찜 취소':'찜하기'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
     <div class="detail" ${detailOpen?'':'hidden'}>
       <div class="move">${moveLine(x)}</div>
       <ol class="steps">${stepsHtml(x)}</ol>
@@ -599,6 +636,7 @@ function renderPlan(x){
       <div class="src">비용은 2인 대략치예요. 운영 시간과 가격은 가기 전에 근거 링크에서 한 번 더 확인하세요.</div>
     </div>`;
   $('more-btn').onclick=()=>{detailOpen=!detailOpen;renderPlan(x)};
+  $('hide-btn').onclick=()=>hideCourse(x);
   $('save-btn').onclick=()=>{const was=saved.includes(x.t);saved=was?saved.filter(s=>s!==x.t):[x.t,...saved];save('dateplan.saved',saved);renderPlan(x);renderSaved();if(!was)$('save-btn').classList.add('pop');if(typeof pushMine==='function')pushMine()};
 }
 const APP_URL='https://amhaeng-eosa.github.io/Ttung_Date.Plan/';
@@ -719,12 +757,13 @@ function show(id,on){$(id).hidden=!on}
 function setStatus(t){$('sync-status').textContent=t}
 function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint32Array(8));for(const x of r)c+=a[x%a.length];return c}
 async function pushMine(){if(!sync.db||!sync.code||!sync.user)return;
-  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
+  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,hidden,name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
 function listen(){
   if(sync.unsub)sync.unsub();
   sync.unsub=sync.db.collection(`couples/${sync.code}/saves`).onSnapshot(snap=>{
     const other=snap.docs.find(d=>d.id!==sync.user.uid);
     partner=other?(other.data().titles||[]):[];save('dateplan.partner',partner);
+    partnerHidden=other?(other.data().hidden||[]):[];save('dateplan.partnerHidden',partnerHidden);renderFilters();renderHidden();
     {let best=null;snap.docs.forEach(d=>{const a=d.data();if(a.annivAt&&(!best||a.annivAt>best.annivAt))best=a});
      if(best&&(best.anniv||null)!==anniv){anniv=best.anniv||null;save('dateplan.anniv',anniv);renderAnniv()}}
     setStatus(other?`${other.data().name||'상대'}님과 연결됨`:'상대가 코드를 입력하면 연결돼요');
@@ -735,7 +774,7 @@ async function useCouple(code){
   sync.code=code;await sync.db.doc(`users/${sync.user.uid}`).set({couple:code},{merge:true});
   $('c-show').textContent=code;show('sync-nocouple',false);show('sync-in',true);
   // 내 기존 찜을 합쳐서 올림
-  try{const mine=await sync.db.doc(`couples/${code}/saves/${sync.user.uid}`).get();if(mine.exists){const t=mine.data().titles||[];saved=[...new Set([...saved,...t])];save('dateplan.saved',saved);renderSaved()}}catch(e){}
+  try{const mine=await sync.db.doc(`couples/${code}/saves/${sync.user.uid}`).get();if(mine.exists){const t=mine.data().titles||[];saved=[...new Set([...saved,...t])];save('dateplan.saved',saved);renderSaved();hidden=[...new Set([...hidden,...(mine.data().hidden||[])])];save('dateplan.hidden',hidden)}}catch(e){}
   await pushMine();listen();
 }
 function initSync(){
@@ -800,7 +839,7 @@ moveInto('set-brand',$('brandbox'));$('brandbox').hidden=false;
 $('sync').remove();
 const fbOn=()=>!!(window.firebase&&firebase.apps&&firebase.apps.length);
 function refreshSubs(){
-  renderAnniv();
+  renderAnniv();renderHidden();
   const u=typeof sync!=='undefined'&&sync.user;
   $('sub-account').textContent=!fbOn()?'앱에서만 가능':u?(u.displayName||'로그인됨'):'로그인 안 됨';
   $('sub-couple').textContent=!fbOn()?'앱에서만 가능':!u?'로그인 필요':sync.code?(partner.length||$('sync-status').textContent.includes('연결됨')?'연결됨':'상대 기다리는 중'):'연결 안 됨';
@@ -811,7 +850,7 @@ function refreshSubs(){
   $('about-name').textContent=(brand&&brand.name)||'오늘의 데이트 뽑기';$('about-count').textContent=P.length+'개';$('about-checked').textContent=CHECKED;
 }
 function openPage(page){document.querySelectorAll('.set-page').forEach(e=>e.hidden=true);const el=$('set-'+page);el.hidden=false;
-  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();$('settings').scrollTop=0;$('settings').dataset.page=page}
+  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();if(page==='hidden')renderHidden();$('settings').scrollTop=0;$('settings').dataset.page=page}
 $('settings-open').onclick=()=>tab('set');
 $('set-back').onclick=()=>{if($('settings').dataset.page!=='home'){openPage('home')}else{tab('home')}};
 document.querySelectorAll('#set-home [data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
