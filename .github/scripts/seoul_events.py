@@ -25,7 +25,7 @@ first = page(1, 1000)
 total = int(first["list_total_count"])
 rows = list(first["row"])
 a = 1001
-while a <= total and a <= 10000:
+while a <= total and a <= 50000:
     rows += page(a, a + 999)["row"]
     a += 1000
 
