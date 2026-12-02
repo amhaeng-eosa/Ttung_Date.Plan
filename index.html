@@ -283,7 +283,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     <div class="frow"><span class="flabel">지역</span><div class="chips" id="f-region"></div></div>
     <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
     <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
-    <label class="toggle" for="f-fresh"><input type="checkbox" id="f-fresh"> <span id="fresh-label">새로 추가된 코스만 (최근 7일)</span></label>
+    <label class="toggle" for="f-fresh"><input type="checkbox" id="f-fresh"> <span id="fresh-label">오늘 새로 추가된 코스만</span></label>
   </div>
   <button class="fdone" id="fdone"></button>
   </div></div>
@@ -519,7 +519,7 @@ const lenOf=d=>d==='반나절'||d==='저녁'?'short':d==='하루'?'day':d==='1�
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let saved=load('dateplan.saved',[]);
-let hidden=load('dateplan.hidden',[]),partnerHidden=load('dateplan.partnerHidden',[]);
+let seen=load('dateplan.seen',[]);let hidden=load('dateplan.hidden',[]),partnerHidden=load('dateplan.partnerHidden',[]);
 const isHidden=x=>hidden.includes(x.t)||partnerHidden.includes(x.t);
 Object.assign(st,load('dateplan.filters2',{}));st.cur=null;
 
@@ -553,7 +553,7 @@ function renderFilters(){
   if(WX){chips($('f-when'),[[null,'상관없음'],...[0,1,2,3].filter(o=>Object.values(WX.regions).some(r=>r.days[dayKey(o)])).map(o=>[o,dayLabel(o)])],st.when,v=>{st.when=v;changed()});
     $('when-note').textContent=st.when==null?'날짜를 고르면 비·눈 예보가 있는 지역은 실내 코스만 나와요.':'비·눈 예보가 있는 지역은 실내 코스만 보여 줘요. 기상청 '+WX.fetched.slice(5,16)+' 기준.'}
   chips($('f-region'),[['all','전체'],...rs.map(r=>[r,r])],st.region,v=>{st.region=v;changed()});
-  $('f-season').checked=st.season;$('f-hot').checked=st.hot;$('f-fresh').checked=!!st.fresh;$('fresh-label').textContent=`새로 추가된 코스만 (최근 7일 · ${P.filter(isNew).length}개)`;
+  $('f-season').checked=st.season;$('f-hot').checked=st.hot;$('f-fresh').checked=!!st.fresh;$('fresh-label').textContent=`오늘 새로 추가된 코스만 (${P.filter(isNew).length}개)`;
   $('season-label').textContent=`지금 계절(${SEASONNAME[NOW]})에 어울리는 것만`;
   const n=pool().length;$('count').textContent=n+'개';$('fdone').textContent=n?`코스 ${n}개 보기`:'조건에 맞는 코스가 없어요';
   const sum=[st.from==='h'?'화성 출발':'천안 출발'];
@@ -620,7 +620,7 @@ function renderHidden(){const box=$('hidden-list');if(!box)return;
   $('sub-hidden').textContent=(hidden.length+theirs.length)?(hidden.length+theirs.length)+'개':'';
   box.innerHTML=[...mine,...theirs].map(([t,m])=>`<li><span>${esc(t)}<small>${m?'내가 숨김':'상대가 숨김'}</small></span>${m?`<button class="btn ghost tiny" data-t="${esc(t)}">다시 보기</button>`:''}</li>`).join('')||'<li class="note">숨긴 코스가 없어요. 카드에서 눈 아이콘을 누르면 그 코스는 다시 안 나와요.</li>';
   box.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>setHidden(hidden.filter(t=>t!==b.dataset.t)))}
-const NEWDAYS=7;
+const NEWDAYS=1;
 const isNew=x=>!!x.add&&(Date.parse(dayKey(0))-Date.parse(x.add))/864e5<NEWDAYS;
 let detailOpen=false;
 function renderPlan(x){
@@ -688,8 +688,11 @@ function renderSaved(){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(){
   const p=pool();if(!p.length){st.cur=null;renderPlan(null);return}
-  const choices=p.length>1&&st.cur?p.filter(x=>x!==st.cur):p;
-  const pick=choices[Math.floor(Math.random()*choices.length)];
+  // 한 바퀴 다 볼 때까지 이미 본 코스는 다시 안 뽑음 (조건 안 코스를 다 보면 그 조건만 초기화)
+  let fresh=p.filter(x=>!seen.includes(x.t)&&x!==st.cur);
+  if(!fresh.length){const ts=new Set(p.map(x=>x.t));seen=seen.filter(t=>!ts.has(t));fresh=p.length>1&&st.cur?p.filter(x=>x!==st.cur):p}
+  const pick=fresh[Math.floor(Math.random()*fresh.length)];
+  seen=[...seen.filter(t=>t!==pick.t),pick.t];save('dateplan.seen',seen);
   const t=$('ticket');detailOpen=false;
   if(reduce||!st.cur){st.cur=pick;renderPlan(pick);return}
   t.classList.add('out');
