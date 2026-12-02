@@ -1,0 +1,26 @@
+name: Seoul events
+
+on:
+  schedule:
+    - cron: '20 22 * * *'   # 매일 07:20 KST (아침 업데이트 전)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Seoul cultural events
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+        run: python3 .github/scripts/seoul_events.py
+      - name: Commit if changed
+        run: |
+          git add data/seoul-events.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -m "Seoul events $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push
