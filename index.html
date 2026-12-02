@@ -126,6 +126,10 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 .sheet-body{max-width:560px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .set-page{display:flex;flex-direction:column;gap:14px}
 [hidden]{display:none!important}
+.dday{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%;box-sizing:border-box;margin:-4px 0 14px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.dday b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--accent)}
+.dday span{color:var(--muted);font-size:.85rem}
+.set-page input[type=date]{margin:0;font-size:1rem;padding:10px}
 .group{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .group>button,.group.static>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;background:none;border:0;border-top:1px solid var(--line);font:inherit;font-size:1rem;color:var(--ink);text-align:left;cursor:pointer}
 .group>button:first-child,.group.static>div:first-child{border-top:0}
@@ -143,6 +147,7 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 <div class="wrap">
   <header>
     <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="gear" id="settings-open" aria-label="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <button class="dday" id="dday" hidden></button>
     <section class="brandbox" id="brandbox" hidden>
       <div class="share-banner">이름/아이콘 변경은 홈 화면에서 앱을 지우고 <b>다시 설치</b>해야 적용돼요. 로그인해 두면 Safari에서도 같은 설정이 불러와져요.</div>
       <label class="flabel" for="cfg-name">앱 이름</label>
@@ -208,6 +213,9 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
   <div class="sheet-body">
     <div id="set-home" class="set-page">
       <div class="group">
+        <button data-page="anniv"><span>우리 기념일</span><small id="sub-anniv"></small></button>
+      </div>
+      <div class="group">
         <button data-page="account"><span>내 계정</span><small id="sub-account"></small></button>
         <button data-page="couple"><span>커플 연결</span><small id="sub-couple"></small></button>
       </div>
@@ -218,6 +226,13 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
       <div class="group">
         <button data-page="about"><span>앱 정보</span><small></small></button>
       </div>
+    </div>
+    <div id="set-anniv" class="set-page" data-title="우리 기념일" hidden>
+      <label class="flabel" for="anniv-date">사귄 날 (1일째)</label>
+      <input type="date" id="anniv-date" class="sharelink">
+      <div class="actions"><button class="btn draw small" id="anniv-save">저장</button><button class="btn ghost" id="anniv-clear">지우기</button></div>
+      <p class="note" id="anniv-note"></p>
+      <div class="group static" id="anniv-list"></div>
     </div>
     <div id="set-account" class="set-page" data-title="내 계정" hidden><p class="note" id="acc-info"></p></div>
     <div id="set-couple" class="set-page" data-title="커플 연결" hidden><p class="note">둘이 같은 커플 코드로 연결하면 찜이 실시간으로 맞춰져요.</p></div>
@@ -561,12 +576,14 @@ function show(id,on){$(id).hidden=!on}
 function setStatus(t){$('sync-status').textContent=t}
 function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint32Array(8));for(const x of r)c+=a[x%a.length];return c}
 async function pushMine(){if(!sync.db||!sync.code||!sync.user)return;
-  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
+  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
 function listen(){
   if(sync.unsub)sync.unsub();
   sync.unsub=sync.db.collection(`couples/${sync.code}/saves`).onSnapshot(snap=>{
     const other=snap.docs.find(d=>d.id!==sync.user.uid);
     partner=other?(other.data().titles||[]):[];save('dateplan.partner',partner);
+    {let best=null;snap.docs.forEach(d=>{const a=d.data();if(a.annivAt&&(!best||a.annivAt>best.annivAt))best=a});
+     if(best&&(best.anniv||null)!==anniv){anniv=best.anniv||null;save('dateplan.anniv',anniv);renderAnniv()}}
     setStatus(other?`${other.data().name||'상대'}님과 연결됨`:'상대가 코드를 입력하면 연결돼요');
     renderSaved();if(st.cur)renderPlan(st.cur);
   },()=>setStatus('연결이 끊겼어요. 새로고침해 주세요'));
@@ -597,12 +614,40 @@ function initSync(){
     if(!u){setStatus('로그인하면 둘의 찜이 실시간으로 맞춰져요');return}
     setStatus(`${u.displayName||'로그인됨'}`);
     try{const d=await sync.db.doc(`users/${u.uid}`).get();const code=d.exists&&d.data().couple;
-      const rb=d.exists&&d.data().brand;
+      const rb=d.exists&&d.data().brand;const ra=d.exists&&d.data().anniv;
+      if(ra&&!anniv){anniv=ra;save('dateplan.anniv',anniv);renderAnniv()}else if(anniv&&!ra){sync.db.doc(`users/${u.uid}`).set({anniv},{merge:true}).catch(()=>{})}
       if(rb&&(rb.name||rb.icon)){brand=rb;save('dateplan.brand',brand);applyBrand()}
       else if(brand){sync.db.doc(`users/${u.uid}`).set({brand},{merge:true}).catch(()=>{})}
       if(code){await useCouple(code)}else{show('sync-nocouple',true);setStatus('커플 코드를 만들거나 받은 코드를 입력하세요')}}catch(e){show('sync-nocouple',true);setStatus('')}
   });
 }
+// ── 우리 기념일 (D-day)
+let anniv=load('dateplan.anniv',null);
+const DAY=864e5;
+function kstToday(){const n=new Date(Date.now()+9*36e5);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())}
+function ymd(t){const d=new Date(t);return `${d.getUTCFullYear()}.${d.getUTCMonth()+1}.${d.getUTCDate()}`}
+const WD='일월화수목금토';
+function milestones(){if(!anniv)return[];const [y,m,d]=anniv.split('-').map(Number);const start=Date.UTC(y,m-1,d),today=kstToday();const out=[];
+  for(let k=100;k<=10000;k+=100){const t=start+(k-1)*DAY;if(t>=today)out.push({name:k+'일',t})}
+  for(let k=1;k<=30;k++){const t=Date.UTC(y+k,m-1,d);if(t>=today)out.push({name:k+'주년',t})}
+  return out.sort((a,b)=>a.t-b.t).slice(0,6)}
+function dayCount(){if(!anniv)return 0;const [y,m,d]=anniv.split('-').map(Number);return Math.floor((kstToday()-Date.UTC(y,m-1,d))/DAY)+1}
+function renderAnniv(){const n=dayCount(),el=$('dday');
+  if(!anniv||n<1){el.hidden=true}else{const nx=milestones()[0];const left=nx?Math.round((nx.t-kstToday())/DAY):0;
+    el.innerHTML=`<b>${n.toLocaleString()}일째</b><span>${nx?(left===0?`오늘이 ${nx.name}이에요`:`${nx.name}까지 ${left}일`):''}</span>`;el.hidden=false}
+  if($('sub-anniv'))$('sub-anniv').textContent=anniv&&n>=1?n+'일째':'설정 안 됨';
+  if($('anniv-date'))$('anniv-date').value=anniv||'';
+  const list=$('anniv-list');if(list){const ms=milestones();list.hidden=!ms.length;list.innerHTML=ms.map(x=>{const left=Math.round((x.t-kstToday())/DAY);return `<div><span>${x.name}</span><small>${ymd(x.t)} (${WD[new Date(x.t).getUTCDay()]}) · ${left===0?'오늘':'D-'+left}</small></div>`}).join('')}
+  if($('anniv-note'))$('anniv-note').textContent=typeof sync!=='undefined'&&sync.code?'커플 연결이 돼 있어서 상대 화면에도 같은 날짜가 보여요.':'커플 연결을 하면 상대 화면에도 같은 날짜가 보여요.';
+}
+async function saveAnniv(v){anniv=v;save('dateplan.anniv',v);renderAnniv();
+  if(typeof sync==='undefined'||!sync.db||!sync.user)return;const val=v||firebase.firestore.FieldValue.delete();
+  try{await sync.db.doc(`users/${sync.user.uid}`).set({anniv:val},{merge:true});
+    if(sync.code)await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({anniv:v||'',annivAt:Date.now()},{merge:true})}catch(e){}}
+$('anniv-save').onclick=()=>{const v=$('anniv-date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const [y,m,d]=v.split('-').map(Number);if(Date.UTC(y,m-1,d)>kstToday()){$('anniv-note').textContent='오늘 이후 날짜는 넣을 수 없어요.';return}saveAnniv(v)};
+$('anniv-clear').onclick=()=>saveAnniv(null);
+$('dday').onclick=()=>{$('settings').hidden=false;document.body.style.overflow='hidden';openPage('anniv')};
+renderAnniv();
 // ── 설정 화면
 function moveInto(id,...nodes){const box=$(id);nodes.filter(Boolean).forEach(n=>box.appendChild(n))}
 moveInto('set-account',$('sync-out'),$('g-logout'));
@@ -612,6 +657,7 @@ moveInto('set-brand',$('brandbox'));$('brandbox').hidden=false;
 $('sync').remove();
 const fbOn=()=>!!(window.firebase&&firebase.apps&&firebase.apps.length);
 function refreshSubs(){
+  renderAnniv();
   const u=typeof sync!=='undefined'&&sync.user;
   $('sub-account').textContent=!fbOn()?'앱에서만 가능':u?(u.displayName||'로그인됨'):'로그인 안 됨';
   $('sub-couple').textContent=!fbOn()?'앱에서만 가능':!u?'로그인 필요':sync.code?(partner.length||$('sync-status').textContent.includes('연결됨')?'연결됨':'상대 기다리는 중'):'연결 안 됨';
@@ -622,7 +668,7 @@ function refreshSubs(){
   $('about-name').textContent=(brand&&brand.name)||'오늘의 데이트 뽑기';$('about-count').textContent=P.length+'개';$('about-checked').textContent=CHECKED;
 }
 function openPage(page){document.querySelectorAll('.set-page').forEach(e=>e.hidden=true);const el=$('set-'+page);el.hidden=false;
-  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();$('settings').scrollTop=0;$('settings').dataset.page=page}
+  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();$('settings').scrollTop=0;$('settings').dataset.page=page}
 $('settings-open').onclick=()=>{$('settings').hidden=false;document.body.style.overflow='hidden';openPage('home')};
 $('set-back').onclick=()=>{if($('settings').dataset.page!=='home'){openPage('home')}else{$('settings').hidden=true;document.body.style.overflow=''}};
 document.querySelectorAll('#set-home [data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
