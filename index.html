@@ -265,6 +265,15 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 .eat-act{display:flex;gap:8px;flex-wrap:wrap}
 .eat-act button{flex:1;min-width:120px}
 .eat-note{color:var(--muted);font-size:.8rem;margin:12px 0 0}
+.seg.sub{margin:0 0 12px}.seg.sub button{font-size:.85rem;padding:7px 10px}
+.eat-hot{display:block;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:.88rem}
+.hot-list{display:grid;gap:10px}
+.hot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
+.hot h3{margin:0 0 2px;font-size:1.05rem}.hot .f{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+.hot .b{font-size:.88rem;margin:0 0 10px}.hot .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hot .row a.go{padding:8px 12px;border-radius:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:.85rem}
+.hot .src{color:var(--muted);font-size:.75rem}.hot .src a{color:inherit}
+.hot .tag{font-size:.7rem;padding:2px 7px;border-radius:999px;background:var(--chip);margin-left:6px;vertical-align:middle}
 </style>
 
 <div class="wrap">
@@ -285,6 +294,9 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
   </header>
   <div class="seg" role="group" aria-label="모드"><button id="mode-do" aria-pressed="true">뭐 할까</button><button id="mode-eat" aria-pressed="false">뭐 먹지</button></div>
   <div id="eat-view" hidden>
+    <div class="seg sub" role="group" aria-label="뭐 먹지 보기"><button id="eat-sub-menu" aria-pressed="true">메뉴 뽑기</button><button id="eat-sub-hot" aria-pressed="false">요즘 핫한 곳</button></div>
+    <div id="eat-hotview" hidden><div class="hot-list" id="hot-list"></div><p class="eat-note">기사로 확인한 곳만 넣어요. 확인일이 오래되면 다시 확인하거나 빼요.</p></div>
+    <div id="eat-menuview">
     <div class="eat-areas" id="eat-areas"></div>
     <div class="eatbox" aria-live="polite">
       <div class="eat-cat" id="eat-cat"></div>
@@ -292,7 +304,9 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
       <p class="eat-alt" id="eat-alt"></p>
       <div class="eat-links" id="eat-links"></div>
       <div class="eat-act"><button class="btn ghost" id="eat-no">이건 싫어 (오늘 빼기)</button><button class="btn ghost" id="eat-ok">이걸로 결정!</button></div>
+      <a class="eat-hot" id="eat-hot" hidden></a>
       <p class="eat-note" id="eat-note"></p>
+    </div>
     </div>
   </div>
   <div id="do-view">
@@ -796,6 +810,23 @@ const MENUS=[['한식','된장·김치찌개 백반'],['한식','국밥'],['한�
 ['해산물','회'],['해산물','조개구이'],['해산물','해물찜·아구찜'],['해산물','대게·킹크랩'],
 ['국물','샤브샤브'],['국물','부대찌개'],['국물','훠궈'],
 ['술 한잔','치킨'],['술 한잔','전·막걸리'],['술 한잔','포차 안주']];
+// 요즘 핫한 곳: 기사(출처)로 확인한 곳만. near=집 근처(경기 남부·천안)에서 갈 만한 지점
+const HOT=[
+{n:'탕화쿵푸 마라탕',f:'마라탕·마라샹궈 프랜차이즈',m:['마라탕·마라샹궈'],b:'동네마다 있음 (오산시청점·오산역점 등)',q:'탕화쿵푸',near:1,s:['푸드투데이 기사','https://www.foodtoday.or.kr/news/article.html?no=203192','2026-03-16'],add:'2026-12-03'},
+{n:'용가회전훠궈',f:'회전 레일에서 골라 먹는 1인 훠궈',m:['훠궈'],b:'천안점 (동남구 먹거리10길) · 안산점',u:'http://place.map.kakao.com/1684715769',near:1,s:['위드바이어 기사','https://www.withbuyer.com/news/articleView.html?idxno=34062','2026-12-02'],add:'2026-12-03'},
+{n:'운멜로',f:'이탈리안, 수원 지역 맛집으로 타임빌라스 입점',m:['파스타'],b:'타임빌라스 수원점 · 영통 4호점',u:'http://place.map.kakao.com/65933479',near:1,s:['EBN 기사','https://www.ebn.co.kr/news/articleView.html?idxno=1648570','2025-01-14'],add:'2026-12-03'},
+{n:'포타마',f:'하와이식 오니기리 (한국 한정 메뉴도 있음)',m:['규동·덮밥','김밥·라볶이'],b:'현대백화점 판교점 · 롯데월드몰',u:'http://place.map.kakao.com/816439226',s:['푸드뉴스 기사','https://www.foodnews.news/news/article.html?no=1644765','2026-11-11'],add:'2026-12-03'},
+{n:'치폴레',f:'미국 멕시칸 부리토·볼, 한국 1호점',m:['멕시칸·타코'],b:'서울 강남역 (강남점) · 신세계 강남점',u:'http://place.map.kakao.com/386297236',s:['한경 매거진 기사','https://magazine.hankyung.com/business/article/202609017052b','2026-09-02'],add:'2026-12-03'},
+{n:'하이디라오',f:'서비스로 유명한 중국 훠궈',m:['훠궈'],b:'서울 서초점 · 코엑스점 · 영등포점 등',u:'http://place.map.kakao.com/1372079546',s:['위드바이어 기사','https://www.withbuyer.com/news/articleView.html?idxno=34062','2026-12-02'],add:'2026-12-03'},
+{n:'고고카레',f:'일본 가나자와식 카레, 12월 8일 명동 오픈',m:['돈카츠'],b:'서울 명동점 (퇴계로)',u:'http://place.map.kakao.com/1684656276',from:'2026-12-08',s:['아시아투데이 기사','https://www.asiatoday.co.kr/kn/view.php?key=20261127010010808','2026-11-27'],add:'2026-12-03'},
+{n:'하이하이숯불꼬치',f:'중국식 숯불 꼬치',m:['양꼬치'],b:'서울 명동 1호점',u:'http://place.map.kakao.com/201615773',s:['푸드투데이 기사','https://www.foodtoday.or.kr/news/article.html?no=203192','2026-03-16'],add:'2026-12-03'},
+{n:'모헤지',f:'일본식 주점',m:['이자카야'],b:'서울 종로3가',u:'http://place.map.kakao.com/1784034404',s:['아시아경제 기사','https://www.asiae.co.kr/article/2026080714592384540','2026-08-07'],add:'2026-12-03'}];
+const hotUrl=h=>h.u||('https://map.kakao.com/link/search/'+encodeURIComponent(h.q||h.n));
+let eatSub=load('dateplan.eatSub','menu');
+function renderHot(){const t=todayK();
+  $('hot-list').innerHTML=HOT.slice().sort((a,b)=>(b.near||0)-(a.near||0)).map(h=>`<article class="hot"><h3>${esc(h.n)}${h.add===t?'<span class="tag">NEW</span>':''}${h.near?'<span class="tag">가까움</span>':''}${h.from&&h.from>t?`<span class="tag">${esc(h.from.slice(5).replace('-','/'))} 오픈</span>`:''}</h3><p class="f">${esc(h.f)}</p><p class="b">${esc(h.b)}</p><div class="row"><a class="go" href="${esc(hotUrl(h))}" target="_blank" rel="noopener">카카오맵</a><span class="src">출처 <a href="${esc(h.s[1])}" target="_blank" rel="noopener">${esc(h.s[0])}</a> · ${esc(h.s[2])}</span></div></article>`).join('')}
+function setEatSub(v){eatSub=v;save('dateplan.eatSub',v);$('eat-sub-menu').setAttribute('aria-pressed',v==='menu');$('eat-sub-hot').setAttribute('aria-pressed',v==='hot');
+  $('eat-menuview').hidden=v!=='menu';$('eat-hotview').hidden=v!=='hot';if(v==='hot')renderHot();else renderEat()}
 const EAT_AREAS=['지금 근처','동탄','수원 행궁동','광교','오산','병점','천안 불당동','평택'];
 let eatMode=load('dateplan.mode','do'),eatArea=load('dateplan.eatArea','지금 근처'),eatCur=null;
 let eatNo=load('dateplan.eatNo',{d:'',l:[]}),eatAte=load('dateplan.eatAte',[]);
@@ -816,22 +847,28 @@ function eatLinks(){if(!eatCur)return'';const m=eatCur[1].split('·')[0];
 function renderEat(){
   $('eat-areas').innerHTML=EAT_AREAS.map(a=>`<button aria-pressed="${a===eatArea}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
   $('eat-areas').querySelectorAll('button').forEach(b=>b.onclick=()=>{eatArea=b.dataset.a;save('dateplan.eatArea',eatArea);renderEat()});
-  if(!eatCur)eatCur=eatPool()[Math.floor(Math.random()*eatPool().length)];
+  if(!eatCur)eatCur=eatPick(eatPool());
   $('eat-cat').textContent=eatCur[0];$('eat-menu').textContent=eatCur[1];
   const sib=MENUS.filter(m=>m[0]===eatCur[0]&&m!==eatCur).map(m=>m[1]).slice(0,3);
   $('eat-alt').textContent=sib.length?'같은 종류: '+sib.join(', '):'';
   $('eat-links').innerHTML=eatLinks();
+  const hm=HOT.filter(h=>h.m.includes(eatCur[1])).sort((a,b)=>(b.near||0)-(a.near||0))[0],he=$('eat-hot');
+  if(hm){he.hidden=false;he.href=hotUrl(hm);he.target='_blank';he.rel='noopener';he.textContent=`요즘 핫한 곳: ${hm.n} · ${hm.b}`}else he.hidden=true;
   const lb=$('eat-locate');if(lb)lb.onclick=e=>{e.preventDefault();if(!navigator.geolocation){$('eat-note').textContent='이 기기에선 위치를 쓸 수 없어요. 동네를 골라 주세요.';return}
     $('eat-note').textContent='위치 확인 중…';navigator.geolocation.getCurrentPosition(p=>{eatPos=[p.coords.latitude,p.coords.longitude];$('eat-note').textContent='';renderEat()},()=>{$('eat-note').textContent='위치 권한이 없어서 동네를 골라 주세요.'},{timeout:8000,maximumAge:600000})};
   const n=eatNo.d===todayK()?eatNo.l.length:0;
   if(!$('eat-note').textContent||/오늘 뺀|최근 먹은/.test($('eat-note').textContent))$('eat-note').textContent=(n?`오늘 뺀 메뉴 ${n}개. `:'')+'결정한 메뉴는 3일 동안 안 나와요.'}
-function eatDraw(){const p=eatPool();eatCur=p[Math.floor(Math.random()*p.length)];renderEat()}
+function eatPick(p){const cnt={};eatAte.forEach(a=>{const m=MENUS.find(x=>x[1]===a.m);if(m)cnt[m[0]]=(cnt[m[0]]||0)+1});
+  const w=p.map(m=>1+Math.min(cnt[m[0]]||0,3)*.4);let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}return p[p.length-1]}
+function eatDraw(){eatCur=eatPick(eatPool());renderEat()}
 $('eat-no').onclick=()=>{if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);eatDraw()};
 $('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 맛있게 드세요. 지도 버튼으로 가게를 골라 보세요.`};
 function setMode(m){eatMode=m;save('dateplan.mode',m);$('mode-do').setAttribute('aria-pressed',m==='do');$('mode-eat').setAttribute('aria-pressed',m==='eat');
-  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'메뉴 다시 뽑기':'다른 코스 뽑기';if(m==='eat')renderEat()}
+  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'메뉴 다시 뽑기':'다른 코스 뽑기';if(m==='eat')setEatSub(eatSub)}
 $('mode-do').onclick=()=>setMode('do');$('mode-eat').onclick=()=>setMode('eat');
-function drawAny(){if(eatMode==='eat')eatDraw();else draw()}
+$('eat-sub-menu').onclick=()=>setEatSub('menu');$('eat-sub-hot').onclick=()=>setEatSub('hot');
+function drawAny(){if(eatMode==='eat'){if(eatSub!=='menu')setEatSub('menu');eatDraw()}else draw()}
 $('draw').onclick=drawAny;
 $('share-btn').onclick=shareMine;
 $('partner-clear').onclick=()=>{partner=[];save('dateplan.partner',partner);$('share-banner').hidden=true;renderSaved()};
