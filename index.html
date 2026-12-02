@@ -22,7 +22,7 @@
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one narrow column. Filters as chip rows, then a ticket stub that holds the drawn plan, then saved list. */
 :root{
@@ -142,12 +142,101 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 .note{font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.ticket.pop{animation:pop .35s ease-out}}
 @keyframes pop{from{transform:translateY(6px) rotate(-.6deg)}to{transform:none}}
+
+/* ── 2026-12 리디자인: 한 화면 한 가지 일. 위 D-day, 가운데 코스 카드, 아래 뽑기 버튼과 탭바 */
+:root{--bg:#F4F1F2;--paper:#FFFFFF;--ink:#211A1E;--muted:#857980;--line:#E7E0E3;--accent:#D23C5F;--accent-ink:#FFFFFF;--chip:#F4F1F2;--soft:#FBE9EE;--pine:#857980;
+  --shadow:0 1px 2px rgba(60,20,35,.05),0 10px 30px rgba(60,20,35,.08);
+  --display:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--body:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151113;--paper:#201A1D;--ink:#F4ECEF;--muted:#A3959C;--line:#332A2E;--accent:#F0647F;--accent-ink:#1A0E12;--chip:#151113;--soft:#3A2028;--pine:#A3959C;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151113;--paper:#201A1D;--ink:#F4ECEF;--muted:#A3959C;--line:#332A2E;--accent:#F0647F;--accent-ink:#1A0E12;--chip:#151113;--soft:#3A2028;--pine:#A3959C;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:8px calc(160px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:440px;gap:0}
+.view{display:flex;flex-direction:column;gap:14px}
+.brand{margin:6px 0 0;padding:8px 0}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand span#app-name{font-family:var(--body);font-weight:700;font-size:1.05rem}
+.gear{display:none}
+.dday{all:unset;display:flex;align-items:baseline;gap:6px;cursor:pointer;flex:none}
+.dday[hidden]{display:none!important}
+.dday b{font-family:var(--body);font-weight:700;font-size:1rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.dday span{font-size:.75rem;color:var(--muted)}
+.fsum{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;background:var(--paper);border:0;border-radius:14px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line) inset}
+.fsum svg{flex:none;color:var(--muted)}
+.fsum span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+.fsum small{color:var(--muted);font-size:.8rem;flex:none;font-variant-numeric:tabular-nums}
+.fscrim{position:fixed;inset:0;background:rgba(20,10,15,.35);z-index:40;opacity:0;transition:opacity .2s}
+.fscrim.on{opacity:1}
+.fsheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:86%;overflow-y:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:10px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));transform:translateY(100%);transition:transform .25s ease;box-sizing:border-box}
+.fsheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.fsheet-in{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.fsheet h3{margin:0;font-size:1.15rem}
+.filters{gap:16px}
+.flabel{font-weight:600;letter-spacing:.04em}
+.chip{border:0;background:var(--bg);padding:8px 13px;font-size:.86rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.toggle{justify-content:space-between;flex-direction:row-reverse;font-size:.92rem}
+.toggle input{width:22px;height:22px}
+.fdone{position:sticky;bottom:0;box-shadow:0 -12px 16px var(--paper);height:52px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.ticket{border:0;border-radius:24px;box-shadow:var(--shadow);overflow:visible;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;transition:transform .25s ease,opacity .25s ease;touch-action:pan-y}
+.ticket.out{opacity:0;transform:translateX(-40px) rotate(-3deg)}
+.ticket.in{opacity:0;transform:translateX(40px) rotate(3deg)}
+.eyebrow{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.pill.hot{background:var(--soft);color:var(--accent)}
+.ticket h2.ttl{font-family:var(--body);font-weight:700;font-size:1.6rem;line-height:1.25;letter-spacing:-.02em;margin:0}
+.ticket .pitch{margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.facts div{background:var(--bg);border-radius:14px;padding:10px 10px 9px;min-width:0}
+.facts dt{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+.facts dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticket .move{margin:0;font-size:.8rem;color:var(--muted)}
+.ticket .move b{color:var(--ink)}
+.per{margin:0;font-size:.8rem;font-weight:600}
+.cardrow{display:flex;gap:8px;align-items:center}
+.more{flex:1;background:none;border:0;padding:8px 0;font:inherit;font-size:.88rem;color:var(--muted);text-align:left;cursor:pointer}
+.heart{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none}
+.heart[aria-pressed="true"]{background:var(--soft);color:var(--accent)}
+.heart.pop svg{animation:hpop .35s ease-out}
+@keyframes hpop{40%{transform:scale(1.35)}}
+.detail{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:14px}
+.steps li{grid-template-columns:64px 1fr}
+.steps .when{font-weight:600;font-size:.82rem}
+.steps li.day{font-family:var(--body);font-weight:700;font-size:.78rem;color:var(--muted);letter-spacing:.06em;border-top:0;padding-top:4px}
+.tip{border:0;background:var(--bg);border-radius:14px;padding:12px 14px}
+.links a{border:0;background:var(--bg);border-radius:99px;padding:6px 11px;font-size:.8rem}
+.src{font-size:.75rem}
+.hint{text-align:center;font-size:.75rem;color:var(--muted);margin:0}
+.empty{padding:10px 0}
+.cta{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;padding:0 max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));pointer-events:none;z-index:25}
+.cta .draw{pointer-events:auto;flex:none;width:100%;max-width:400px;min-width:0;height:56px;padding:0;border-radius:18px;font-family:var(--body);font-weight:700;font-size:1.05rem;box-shadow:0 8px 24px rgba(210,60,95,.35)}
+.cta .draw:active{transform:scale(.98)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px max(12px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.tabs nav{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{background:none;border:0;font:inherit;font-size:.68rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.tabs button[aria-current="page"]{color:var(--ink);font-weight:600}
+.tabs button[aria-current="page"] svg{color:var(--accent)}
+section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;margin:14px 0 0}
+.savedlist{gap:0;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line) inset}
+.savedlist li+li button{border-top:1px solid var(--line)}
+.savedlist button{border:0;border-radius:0;padding:14px 16px;align-items:center}
+.savedlist .who{border-radius:99px;padding:2px 8px;font-weight:700}
+.savedlist .who.both{background:var(--soft);color:var(--accent)}
+.emptybox{background:var(--paper);border-radius:20px;padding:28px 22px;text-align:center;color:var(--muted);box-shadow:0 0 0 1px var(--line) inset}
+.emptybox b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+.sheet{z-index:30;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.sheet-bar h2{font-family:var(--body);font-weight:700;font-size:1.1rem}
+.sheet[data-page="home"] .sheet-back{visibility:hidden}
+.group{border:0;box-shadow:0 0 0 1px var(--line) inset;border-radius:18px}
+.btn.draw.small{font-family:var(--body);font-weight:700;font-size:1rem}
+.codebox b{font-family:var(--body);font-weight:700}
+@media (prefers-reduced-motion:reduce){.ticket,.fsheet,.fscrim{transition:none}.heart.pop svg{animation:none}}
 </style>
 
 <div class="wrap">
+<section class="view" id="v-home">
   <header>
-    <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="gear" id="settings-open" aria-label="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-    <button class="dday" id="dday" hidden></button>
+    <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="dday" id="dday" hidden></button><button class="gear" id="settings-open" aria-label="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <section class="brandbox" id="brandbox" hidden>
       <div class="share-banner">이름/아이콘 변경은 홈 화면에서 앱을 지우고 <b>다시 설치</b>해야 적용돼요. 로그인해 두면 Safari에서도 같은 설정이 불러와져요.</div>
       <label class="flabel" for="cfg-name">앱 이름</label>
@@ -159,11 +248,13 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
       <div class="actions"><button class="btn draw small" id="brand-save">저장</button><button class="btn ghost" id="brand-close">닫기</button></div>
       <p class="note" id="brand-note">다시 설치하는 법: ① 홈 화면 아이콘을 길게 눌러 삭제 ② Safari에서 앱 주소를 열고 같은 Google 계정으로 로그인 ③ 바뀐 아이콘이 보이면 공유 → 홈 화면에 추가</p>
     </section>
-    <h1>오늘 우리 뭐 하지?</h1>
-    <p>조건만 고르고 버튼을 누르면 데이트 코스를 하나 뽑아 드려요.</p>
   </header>
+  <button class="fsum" id="open-filter" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="fsum-text"></span><small id="count"></small></button>
 
 
+  <div class="fscrim" id="fscrim" hidden></div>
+  <div class="fsheet" id="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsheet-t" hidden><div class="grab"></div><div class="fsheet-in">
+  <h3 id="fsheet-t">어떤 데이트가 좋아요?</h3>
   <div class="filters">
     <div class="frow"><span class="flabel">어디서 출발해요?</span><div class="chips" id="f-from"></div></div>
     <div class="frow"><span class="flabel">편도 이동은 최대</span><div class="chips" id="f-time"></div></div>
@@ -174,16 +265,15 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
     <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
     <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
   </div>
-
-  <div class="drawbar">
-    <button class="btn draw" id="draw">플랜 뽑기</button>
-    <span class="count" id="count"></span>
-  </div>
+  <button class="fdone" id="fdone"></button>
+  </div></div>
 
   <article class="ticket" id="ticket" aria-live="polite"></article>
+  <p class="hint">카드를 옆으로 밀면 다른 코스가 나와요</p>
+</section>
 
-  <section class="saved">
-    <h2>찜한 플랜</h2>
+  <section class="saved view" id="v-saved" hidden>
+    <h2>찜</h2>
     <div class="sync" id="sync" hidden>
       <div class="sync-head"><b>둘이 같이 쓰기</b> <span id="sync-status" class="note"></span></div>
       <div id="sync-out"><button class="btn draw small" id="g-login">Google로 로그인</button></div>
@@ -206,7 +296,15 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
     <input class="sharelink" id="share-link" readonly hidden aria-label="공유 링크">
     <p class="note">링크를 카톡으로 보내면, 상대가 열었을 때 내 찜이 상대 폰에 저장되고 둘 다 찜한 곳이 맨 위에 떠요. 상대도 같은 방법으로 보내 주면 서로 맞춰져요.</p>
   </section>
+  <section class="view" id="v-log" hidden><h2 class="vtitle">기록</h2><div class="emptybox"><b>다녀온 데이트가 여기 쌓여요</b>코스에서 "다녀왔어요"를 누르면 날짜, 사진, 한 줄 메모를 남기는 기능을 곧 만들 거예요.</div></section>
 </div>
+<div class="cta" id="cta"><button class="btn draw" id="draw">다른 코스 뽑기</button></div>
+<div class="tabs"><nav>
+  <button data-tab="home" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M15 6v12" stroke-dasharray="2 2"/></svg>뽑기</button>
+  <button data-tab="saved"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>찜</button>
+  <button data-tab="log"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>기록</button>
+  <button data-tab="set"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button>
+</nav></div>
 
 <div class="sheet" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="set-title">
   <div class="sheet-bar"><button class="sheet-back" id="set-back" aria-label="뒤로">‹</button><h2 id="set-title">설정</h2><span></span></div>
@@ -413,7 +511,12 @@ function renderFilters(){
   chips($('f-region'),[['all','전체'],...rs.map(r=>[r,r])],st.region,v=>{st.region=v;changed()});
   $('f-season').checked=st.season;$('f-hot').checked=st.hot;
   $('season-label').textContent=`지금 계절(${SEASONNAME[NOW]})에 어울리는 것만`;
-  $('count').textContent=`조건에 맞는 플랜 ${pool().length}개`;
+  const n=pool().length;$('count').textContent=n+'개';$('fdone').textContent=n?`코스 ${n}개 보기`:'조건에 맞는 코스가 없어요';
+  const sum=[st.from==='h'?'화성 출발':'천안 출발'];
+  const pick=(arr,v,suf='')=>{const o=arr.find(a=>String(a[0])===String(v));return o?o[1]+suf:String(v)};
+  if(st.time)sum.push(pick(TIMES,st.time,' 이내'));if(st.cat!=='all')sum.push(pick(CATS,st.cat));if(st.budget)sum.push(pick(BUDGETS,st.budget));
+  if(st.len!=='all')sum.push(pick(LENS,st.len));if(st.region!=='all')sum.push(st.region);if(st.season)sum.push(SEASONNAME[NOW]);if(st.hot)sum.push('핫플');
+  $('fsum-text').textContent=sum.join(' · ');
 }
 function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot,len:st.len});renderFilters();if(st.cur)renderPlan(st.cur)}
 $('f-season').onchange=e=>{st.season=e.target.checked;changed()};
@@ -447,35 +550,32 @@ function moveLine(x){
   const me=st.from==='h'?['화성',x.h,'천안',x.n]:['천안',x.n,'화성',x.h];
   return `<span>${me[0]}에서 ${TRNAME[x.tr]} 편도 <b>${dur(me[1])}</b></span><span style="color:var(--muted)">${me[2]}에서는 약 ${dur(me[3])}</span>`;
 }
+let detailOpen=false;
 function renderPlan(x){
   const t=$('ticket');
-  if(!x){t.innerHTML=`<div class="empty">조건에 맞는 플랜이 없어요.<br>이동시간이나 예산을 넓혀 보세요.</div>`;return}
-  const i=P.indexOf(x),isSaved=saved.includes(x.t);
+  if(!x){t.innerHTML=`<div class="empty"><h2 class="ttl">조건에 맞는 코스가 없어요</h2><p class="pitch">위 조건을 눌러 이동 시간이나 예산을 넓혀 보세요.</p></div>`;return}
+  const isSaved=saved.includes(x.t);
   const seasons=x.s==='all'?'사계절':x.s.split(' ').map(s=>SEASONNAME[s]).join('·');
-  t.innerHTML=`<div class="stub">
-    <div class="no">DATE TICKET No.${String(i+1).padStart(3,'0')} · ${CATNAME[x.c]}</div>
+  const mv=x.tr==='air'?dur(Math.min(x.h,x.n)):dur(x[st.from]);
+  t.innerHTML=`<div class="eyebrow"><span class="pill">${CATNAME[x.c]}</span><span class="pill">${esc(x.r)}</span><span class="pill">${seasons}</span>${x.src?'<span class="pill hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="pill hot">상대도 찜</span>':''}</div>
     <h2 class="ttl">${esc(x.t)}</h2>
     <p class="pitch">${esc(x.p)}</p>
-    <div class="meta"><span class="tag">${esc(x.r)}</span><span class="tag">${esc(x.d)}</span><span class="tag">${seasons}</span><span class="tag cost">2인 ${won(x.b)}</span>${x.src?'<span class="tag hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="tag hot">상대도 찜</span>':''}</div>
+    <dl class="facts"><div><dt>${x.tr==='air'?'공항까지':'편도 이동'}</dt><dd>${mv}</dd></div><div><dt>2인 비용</dt><dd>${x.b}만원</dd></div><div><dt>기간</dt><dd>${esc(x.d)}</dd></div></dl>
     ${x.per?`<div class="per">기간 한정 · ${esc(x.per)}</div>`:''}
-    <div class="move">${moveLine(x)}</div>
-  </div>
-  <div class="body">
-    <ol class="steps">${stepsHtml(x)}</ol>
-    <div class="tip">${esc(x.tip)}</div>
-    ${x.src?`<div class="src">출처: <a href="${SRC[x.src][1]}" target="_blank" rel="noopener">${esc(SRC[x.src][0])}</a> (${SRC[x.src][2]}) · 확인 ${CHECKED}</div>`:''}
-    ${x.v&&VER[x.v]?`<div class="src">근거: <a href="${VER[x.v][1]}" target="_blank" rel="noopener">${esc(VER[x.v][0])}</a>${VER[x.v][2]?' ('+VER[x.v][2]+')':''} · 확인 ${VCHECK}</div>`:''}
-    ${x.g?'<div class="src">특정 가게가 아니라 지도에서 골라 가는 활동이에요.</div>':''}
-    <div class="src">비용은 2인 대략치예요. 운영 시간과 가격은 가기 전에 근거 링크에서 한 번 더 확인하세요.</div>
-    ${extras(x)}
-    <div class="links">${links(x)}</div>
-    <div class="actions">
-      <button class="btn ghost" id="save-btn" aria-pressed="${isSaved}">${isSaved?'찜했어요':'찜하기'}</button>
-      <button class="btn ghost" id="again-btn">이건 패스, 다시 뽑기</button>
-    </div>
-  </div>`;
-  $('save-btn').onclick=()=>{saved=saved.includes(x.t)?saved.filter(s=>s!==x.t):[x.t,...saved];save('dateplan.saved',saved);renderPlan(x);renderSaved();if(typeof pushMine==='function')pushMine()};
-  $('again-btn').onclick=draw;
+    <div class="cardrow"><button class="more" id="more-btn" aria-expanded="${detailOpen}">${detailOpen?'접기':'일정과 팁 보기'}</button><button class="heart" id="save-btn" aria-pressed="${isSaved}" aria-label="${isSaved?'찜 취소':'찜하기'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+    <div class="detail" ${detailOpen?'':'hidden'}>
+      <div class="move">${moveLine(x)}</div>
+      <ol class="steps">${stepsHtml(x)}</ol>
+      <div class="tip">${esc(x.tip)}</div>
+      ${extras(x)}
+      <div class="links">${links(x)}</div>
+      ${x.src?`<div class="src">출처: <a href="${SRC[x.src][1]}" target="_blank" rel="noopener">${esc(SRC[x.src][0])}</a> (${SRC[x.src][2]}) · 확인 ${CHECKED}</div>`:''}
+      ${x.v&&VER[x.v]?`<div class="src">근거: <a href="${VER[x.v][1]}" target="_blank" rel="noopener">${esc(VER[x.v][0])}</a>${VER[x.v][2]?' ('+VER[x.v][2]+')':''} · 확인 ${VCHECK}</div>`:''}
+      ${x.g?'<div class="src">특정 가게가 아니라 지도에서 골라 가는 활동이에요.</div>':''}
+      <div class="src">비용은 2인 대략치예요. 운영 시간과 가격은 가기 전에 근거 링크에서 한 번 더 확인하세요.</div>
+    </div>`;
+  $('more-btn').onclick=()=>{detailOpen=!detailOpen;renderPlan(x)};
+  $('save-btn').onclick=()=>{const was=saved.includes(x.t);saved=was?saved.filter(s=>s!==x.t):[x.t,...saved];save('dateplan.saved',saved);renderPlan(x);renderSaved();if(!was)$('save-btn').classList.add('pop');if(typeof pushMine==='function')pushMine()};
 }
 const APP_URL='https://amhaeng-eosa.github.io/Ttung_Date.Plan/';
 const pid=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
@@ -489,6 +589,7 @@ function readShare(){
   const both=titles.filter(t=>saved.includes(t)).length;
   const bn=$('share-banner');bn.hidden=false;
   bn.textContent=`상대가 보낸 찜 ${titles.length}개를 받았어요.`+(both?` 그중 ${both}개는 나도 찜한 곳이에요!`:'');
+  setTimeout(()=>tab('saved'),0);
 }
 async function shareMine(){
   const url=APP_URL+'#share='+saved.map(pid).join('.');
@@ -508,19 +609,37 @@ function renderSaved(){
   list.forEach(x=>{const li=document.createElement('li');const b=document.createElement('button');
     const r=rank(x.t),who=r===0?'<span class="who both">둘 다</span>':r===1?'<span class="who">나</span>':'<span class="who them">상대</span>';
     b.innerHTML=`<span>${partner.length?who:''}${esc(x.t)}</span><small>${esc(x.r)} · ${won(x.b)}</small>`;
-    b.onclick=()=>{st.cur=x;renderPlan(x);$('ticket').scrollIntoView({behavior:'smooth',block:'start'})};li.appendChild(b);ul.appendChild(li)});
+    b.onclick=()=>{st.cur=x;detailOpen=true;tab('home');renderPlan(x)};li.appendChild(b);ul.appendChild(li)});
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(){
   const p=pool();if(!p.length){st.cur=null;renderPlan(null);return}
   const choices=p.length>1&&st.cur?p.filter(x=>x!==st.cur):p;
   const pick=choices[Math.floor(Math.random()*choices.length)];
-  const t=$('ticket');
-  const finish=()=>{t.classList.remove('shuffling');st.cur=pick;renderPlan(pick);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')};
-  if(reduce||p.length<3){finish();return}
-  t.classList.add('shuffling');let n=0;
-  const iv=setInterval(()=>{const r=p[Math.floor(Math.random()*p.length)];const el=t.querySelector('.ttl');if(el)el.textContent=r.t;if(++n>9){clearInterval(iv);finish()}},60);
+  const t=$('ticket');detailOpen=false;
+  if(reduce||!st.cur){st.cur=pick;renderPlan(pick);return}
+  t.classList.add('out');
+  setTimeout(()=>{st.cur=pick;renderPlan(pick);t.classList.remove('out');t.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.remove('in')))},200);
 }
+{let sx=null,sy=null;const t=$('ticket');
+  t.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+  t.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>60&&Math.abs(e.clientX-sx)>Math.abs(e.clientY-sy))draw();sx=null});
+  t.addEventListener('pointercancel',()=>{sx=null})}
+// ── 탭과 조건 시트
+function openFilter(){$('fscrim').hidden=false;$('fsheet').hidden=false;requestAnimationFrame(()=>{$('fscrim').classList.add('on');$('fsheet').classList.add('on')})}
+function closeFilter(){$('fscrim').classList.remove('on');$('fsheet').classList.remove('on');setTimeout(()=>{$('fscrim').hidden=true;$('fsheet').hidden=true},220)}
+$('open-filter').onclick=openFilter;$('fscrim').onclick=closeFilter;
+$('fdone').onclick=()=>{closeFilter();if(!st.cur||!pool().includes(st.cur))draw()};
+let curTab='home';
+function tab(t){curTab=t;
+  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  for(const v of ['home','saved','log'])$('v-'+v).hidden=v!==t;
+  $('cta').hidden=t!=='home';
+  if(t==='set'){$('settings').hidden=false;if(typeof openPage==='function')openPage('home')}else{$('settings').hidden=true}
+  window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fsheet').hidden)closeFilter();
+  if(curTab==='home'&&$('fsheet').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))draw()});
 $('draw').onclick=draw;
 $('share-btn').onclick=shareMine;
 $('partner-clear').onclick=()=>{partner=[];save('dateplan.partner',partner);$('share-banner').hidden=true;renderSaved()};
@@ -646,7 +765,7 @@ async function saveAnniv(v){anniv=v;save('dateplan.anniv',v);renderAnniv();
     if(sync.code)await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({anniv:v||'',annivAt:Date.now()},{merge:true})}catch(e){}}
 $('anniv-save').onclick=()=>{const v=$('anniv-date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const [y,m,d]=v.split('-').map(Number);if(Date.UTC(y,m-1,d)>kstToday()){$('anniv-note').textContent='오늘 이후 날짜는 넣을 수 없어요.';return}saveAnniv(v)};
 $('anniv-clear').onclick=()=>saveAnniv(null);
-$('dday').onclick=()=>{$('settings').hidden=false;document.body.style.overflow='hidden';openPage('anniv')};
+$('dday').onclick=()=>{tab('set');openPage('anniv')};
 renderAnniv();
 // ── 설정 화면
 function moveInto(id,...nodes){const box=$(id);nodes.filter(Boolean).forEach(n=>box.appendChild(n))}
@@ -669,8 +788,8 @@ function refreshSubs(){
 }
 function openPage(page){document.querySelectorAll('.set-page').forEach(e=>e.hidden=true);const el=$('set-'+page);el.hidden=false;
   $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();$('settings').scrollTop=0;$('settings').dataset.page=page}
-$('settings-open').onclick=()=>{$('settings').hidden=false;document.body.style.overflow='hidden';openPage('home')};
-$('set-back').onclick=()=>{if($('settings').dataset.page!=='home'){openPage('home')}else{$('settings').hidden=true;document.body.style.overflow=''}};
+$('settings-open').onclick=()=>tab('set');
+$('set-back').onclick=()=>{if($('settings').dataset.page!=='home'){openPage('home')}else{tab('home')}};
 document.querySelectorAll('#set-home [data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings').hidden)$('set-back').click()});
 initSync();
