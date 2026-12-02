@@ -249,6 +249,22 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 .btn.draw.small{font-family:var(--body);font-weight:700;font-size:1rem}
 .codebox b{font-family:var(--body);font-weight:700}
 @media (prefers-reduced-motion:reduce){.ticket,.fsheet,.fscrim{transition:none}.heart.pop svg{animation:none}}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;margin:0 0 10px}
+.seg button{flex:1;border:0;background:transparent;font:inherit;font-weight:600;color:var(--muted);padding:9px 0;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.eatbox{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.eat-areas{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 14px;scrollbar-width:none}
+.eat-areas button{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:.85rem;padding:7px 12px;border-radius:999px;cursor:pointer}
+.eat-areas button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.eat-cat{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+.eat-menu{font-family:var(--display);font-size:2.4rem;line-height:1.15;margin:4px 0 6px;overflow-wrap:anywhere}
+.eat-alt{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.eat-links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.eat-links a{flex:1;min-width:130px;text-align:center;text-decoration:none;padding:12px 10px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.eat-links a.alt{background:var(--chip);color:var(--ink)}
+.eat-act{display:flex;gap:8px;flex-wrap:wrap}
+.eat-act button{flex:1;min-width:120px}
+.eat-note{color:var(--muted);font-size:.8rem;margin:12px 0 0}
 </style>
 
 <div class="wrap">
@@ -267,6 +283,19 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
       <p class="note" id="brand-note">다시 설치하는 법: ① 홈 화면 아이콘을 길게 눌러 삭제 ② Safari에서 앱 주소를 열고 같은 Google 계정으로 로그인 ③ 바뀐 아이콘이 보이면 공유 → 홈 화면에 추가</p>
     </section>
   </header>
+  <div class="seg" role="group" aria-label="모드"><button id="mode-do" aria-pressed="true">뭐 할까</button><button id="mode-eat" aria-pressed="false">뭐 먹지</button></div>
+  <div id="eat-view" hidden>
+    <div class="eat-areas" id="eat-areas"></div>
+    <div class="eatbox" aria-live="polite">
+      <div class="eat-cat" id="eat-cat"></div>
+      <div class="eat-menu" id="eat-menu"></div>
+      <p class="eat-alt" id="eat-alt"></p>
+      <div class="eat-links" id="eat-links"></div>
+      <div class="eat-act"><button class="btn ghost" id="eat-no">이건 싫어 (오늘 빼기)</button><button class="btn ghost" id="eat-ok">이걸로 결정!</button></div>
+      <p class="eat-note" id="eat-note"></p>
+    </div>
+  </div>
+  <div id="do-view">
   <button class="fsum" id="open-filter" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="fsum-text"></span><small id="count"></small></button>
 
 
@@ -290,6 +319,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 
   <article class="ticket" id="ticket" aria-live="polite"></article>
   <p class="hint">카드를 옆으로 밀면 다른 코스가 나와요</p>
+  </div>
 </section>
 
   <section class="saved view" id="v-saved" hidden>
@@ -752,11 +782,60 @@ function tab(t){curTab=t;
   window.scrollTo(0,0)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fsheet').hidden)closeFilter();
-  if(curTab==='home'&&$('fsheet').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))draw()});
-$('draw').onclick=draw;
+  if(curTab==='home'&&$('fsheet').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))drawAny()});
+
+// ── 뭐 먹지: 메뉴 먼저 뽑고, 가게는 지도에서
+const MENUS=[['한식','된장·김치찌개 백반'],['한식','국밥'],['한식','비빔밥·쌈밥'],['한식','보쌈·족발'],['한식','감자탕'],['한식','닭볶음탕·찜닭'],
+['고기','삼겹살'],['고기','소갈비·돼지갈비'],['고기','닭갈비'],['고기','곱창·막창'],['고기','양꼬치'],['고기','오리고기'],
+['일식','초밥'],['일식','돈카츠'],['일식','라멘'],['일식','규동·덮밥'],['일식','우동·소바'],['일식','이자카야'],
+['면','칼국수'],['면','냉면'],['면','막국수'],['면','짬뽕'],
+['분식','떡볶이'],['분식','김밥·라볶이'],
+['양식','파스타'],['양식','피자'],['양식','수제버거'],['양식','스테이크'],['양식','브런치'],
+['중식','짜장·탕수육'],['중식','마라탕·마라샹궈'],['중식','딤섬'],
+['아시안','쌀국수'],['아시안','팟타이·태국요리'],['아시안','인도 커리'],['아시안','멕시칸·타코'],
+['해산물','회'],['해산물','조개구이'],['해산물','해물찜·아구찜'],['해산물','대게·킹크랩'],
+['국물','샤브샤브'],['국물','부대찌개'],['국물','훠궈'],
+['술 한잔','치킨'],['술 한잔','전·막걸리'],['술 한잔','포차 안주']];
+const EAT_AREAS=['지금 근처','동탄','수원 행궁동','광교','오산','병점','천안 불당동','평택'];
+let eatMode=load('dateplan.mode','do'),eatArea=load('dateplan.eatArea','지금 근처'),eatCur=null;
+let eatNo=load('dateplan.eatNo',{d:'',l:[]}),eatAte=load('dateplan.eatAte',[]);
+const todayK=()=>dayKey(0);
+function eatPool(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};
+  const recent=new Set(eatAte.filter(a=>(Date.parse(todayK())-Date.parse(a.d))/864e5<3).map(a=>a.m));
+  let p=MENUS.filter(m=>!eatNo.l.includes(m[1])&&!recent.has(m[1])&&m!==eatCur);
+  return p.length?p:MENUS.filter(m=>m!==eatCur)}
+function mercator(lat,lng){const x=lng*20037508.34/180;const y=Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180)*20037508.34/180;return [x,y]}
+let eatPos=null;
+function eatLinks(){if(!eatCur)return'';const m=eatCur[1].split('·')[0];
+  if(eatArea==='지금 근처'){
+    if(!eatPos)return `<a href="#" id="eat-locate">내 위치로 찾기</a><a class="alt" href="https://map.kakao.com/link/search/${encodeURIComponent(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`;
+    const [x,y]=mercator(eatPos[0],eatPos[1]);
+    return `<a href="https://map.naver.com/p/search/${encodeURIComponent(m)}?c=${x.toFixed(1)},${y.toFixed(1)},15,0,0,0,dh" target="_blank" rel="noopener">네이버지도 (내 근처)</a><a class="alt" href="https://map.kakao.com/link/search/${encodeURIComponent(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`}
+  const q=encodeURIComponent(eatArea+' '+m);
+  return `<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵 (${esc(eatArea)})</a><a class="alt" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도</a>`}
+function renderEat(){
+  $('eat-areas').innerHTML=EAT_AREAS.map(a=>`<button aria-pressed="${a===eatArea}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+  $('eat-areas').querySelectorAll('button').forEach(b=>b.onclick=()=>{eatArea=b.dataset.a;save('dateplan.eatArea',eatArea);renderEat()});
+  if(!eatCur)eatCur=eatPool()[Math.floor(Math.random()*eatPool().length)];
+  $('eat-cat').textContent=eatCur[0];$('eat-menu').textContent=eatCur[1];
+  const sib=MENUS.filter(m=>m[0]===eatCur[0]&&m!==eatCur).map(m=>m[1]).slice(0,3);
+  $('eat-alt').textContent=sib.length?'같은 종류: '+sib.join(', '):'';
+  $('eat-links').innerHTML=eatLinks();
+  const lb=$('eat-locate');if(lb)lb.onclick=e=>{e.preventDefault();if(!navigator.geolocation){$('eat-note').textContent='이 기기에선 위치를 쓸 수 없어요. 동네를 골라 주세요.';return}
+    $('eat-note').textContent='위치 확인 중…';navigator.geolocation.getCurrentPosition(p=>{eatPos=[p.coords.latitude,p.coords.longitude];$('eat-note').textContent='';renderEat()},()=>{$('eat-note').textContent='위치 권한이 없어서 동네를 골라 주세요.'},{timeout:8000,maximumAge:600000})};
+  const n=eatNo.d===todayK()?eatNo.l.length:0;
+  if(!$('eat-note').textContent||/오늘 뺀|최근 먹은/.test($('eat-note').textContent))$('eat-note').textContent=(n?`오늘 뺀 메뉴 ${n}개. `:'')+'결정한 메뉴는 3일 동안 안 나와요.'}
+function eatDraw(){const p=eatPool();eatCur=p[Math.floor(Math.random()*p.length)];renderEat()}
+$('eat-no').onclick=()=>{if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);eatDraw()};
+$('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 맛있게 드세요. 지도 버튼으로 가게를 골라 보세요.`};
+function setMode(m){eatMode=m;save('dateplan.mode',m);$('mode-do').setAttribute('aria-pressed',m==='do');$('mode-eat').setAttribute('aria-pressed',m==='eat');
+  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'메뉴 다시 뽑기':'다른 코스 뽑기';if(m==='eat')renderEat()}
+$('mode-do').onclick=()=>setMode('do');$('mode-eat').onclick=()=>setMode('eat');
+function drawAny(){if(eatMode==='eat')eatDraw();else draw()}
+$('draw').onclick=drawAny;
 $('share-btn').onclick=shareMine;
 $('partner-clear').onclick=()=>{partner=[];save('dateplan.partner',partner);$('share-banner').hidden=true;renderSaved()};
-readShare();renderFilters();renderSaved();draw();loadWx();
+readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);
 // ── 앱 꾸미기 (이름·아이콘, 이 기기에 저장)
 const ICON_COLORS=[['#C8385A','#2F6B5E'],['#2F6B5E','#C8385A'],['#2B3A67','#F2B134'],['#E8743B','#2B3A67'],['#1F1A22','#F0677F'],['#F2A7B8','#C8385A']];
 function ticketIcon(bg,dot,size=180){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),S=size;
