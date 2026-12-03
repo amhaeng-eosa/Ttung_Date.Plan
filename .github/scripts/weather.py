@@ -83,6 +83,38 @@ for name, (city, nx, ny) in REGIONS.items():
     out["regions"][name] = {"city": city, "days": days}
     time.sleep(0.5)
 
+# 미세먼지 예보 (에어코리아, 같은 키): 오늘·내일·모레 권역별 등급. PM10·PM2.5 중 나쁜 쪽
+DUSTAREA = {"서울": "서울", "경기 남부": "경기남부", "화성·오산·평택": "경기남부", "천안·아산": "충남", "충남 서해안": "충남",
+            "충청 내륙": "대전", "강원": "강원영서", "경상": "부산", "전라": "전북", "제주": "제주"}
+RANK = {"좋음": 1, "보통": 2, "나쁨": 3, "매우나쁨": 4}
+dust = {}
+for code in ("PM10", "PM25"):
+    for sd in sorted({now.strftime("%Y-%m-%d"), (now - timedelta(days=1)).strftime("%Y-%m-%d")}):
+        q = urllib.parse.urlencode({"serviceKey": KEY, "returnType": "json", "numOfRows": 100, "pageNo": 1, "searchDate": sd, "InformCode": code})
+        items = None
+        for i in range(3):
+            try:
+                with urllib.request.urlopen("https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth?" + q, timeout=60) as r:
+                    items = json.load(r)["response"]["body"]["items"] or []
+                break
+            except Exception as e:
+                print("dust retry", code, sd, e); time.sleep(3)
+        if items is None: continue
+        for it in sorted(items, key=lambda x: x.get("dataTime", "")):  # 나중 발표가 덮어씀
+            day = it.get("informData")
+            for part in (it.get("informGrade") or "").split(","):
+                if ":" not in part: continue
+                area, g = [x.strip() for x in part.split(":", 1)]
+                cur = dust.setdefault(day, {}).setdefault(area, {})
+                cur[code] = g
+for name, reg in out["regions"].items():
+    area = DUSTAREA.get(name)
+    for day, v in reg["days"].items():
+        gs = [g for g in (dust.get(day, {}).get(area, {}) or {}).values() if g in RANK]
+        if gs:
+            v["dust"] = max(gs, key=lambda g: RANK[g])
+out["dust_source"] = "에어코리아 미세먼지 예보"
+
 if not out["regions"]:
     sys.exit("날씨를 하나도 못 받았어요")
 os.makedirs("data", exist_ok=True)
