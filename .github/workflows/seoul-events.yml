@@ -2,7 +2,7 @@ name: Seoul events
 
 on:
   schedule:
-    - cron: '20 22 * * *'   # 매일 07:20 KST (아침 업데이트 전)
+    - cron: '17 22 * * *'   # 매일 07:17 KST (아침 업데이트 전)
   workflow_dispatch:
 
 concurrency:
