@@ -1,7 +1,7 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261205 0200",
-"fetched": "2026-12-05 02:25 KST",
+"base": "20261205 0500",
+"fetched": "2026-12-05 07:48 KST",
 "regions": {
 "서울": {
 "city": "서울",
@@ -10,8 +10,8 @@
 "text": "비",
 "pop": 90,
 "wet": true,
-"tmin": 6,
-"tmax": 11,
+"tmin": 5,
+"tmax": 10,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -19,21 +19,21 @@
 "pop": 60,
 "wet": true,
 "tmin": 10,
-"tmax": 14,
+"tmax": 15,
 "dust": "좋음"
 },
 "2026-12-07": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 10,
+"tmin": 9,
 "tmax": 12
 },
 "2026-12-08": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 8,
+"tmin": 7,
 "tmax": 11
 }
 }
@@ -45,8 +45,8 @@
 "text": "비",
 "pop": 80,
 "wet": true,
-"tmin": 6,
-"tmax": 11,
+"tmin": 5,
+"tmax": 10,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -62,13 +62,13 @@
 "pop": 60,
 "wet": true,
 "tmin": 10,
-"tmax": 13
+"tmax": 12
 },
 "2026-12-08": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 8,
+"tmin": 9,
 "tmax": 12
 }
 }
@@ -80,7 +80,7 @@
 "text": "비",
 "pop": 80,
 "wet": true,
-"tmin": 6,
+"tmin": 5,
 "tmax": 11,
 "dust": "보통"
 },
@@ -89,7 +89,7 @@
 "pop": 60,
 "wet": true,
 "tmin": 10,
-"tmax": 16,
+"tmax": 17,
 "dust": "좋음"
 },
 "2026-12-07": {
@@ -103,8 +103,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 9,
-"tmax": 13
+"tmin": 8,
+"tmax": 12
 }
 }
 },
@@ -123,7 +123,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 11,
+"tmin": 10,
 "tmax": 16,
 "dust": "좋음"
 },
@@ -132,7 +132,7 @@
 "pop": 60,
 "wet": true,
 "tmin": 11,
-"tmax": 13
+"tmax": 14
 },
 "2026-12-08": {
 "text": "비",
@@ -151,7 +151,7 @@
 "pop": 80,
 "wet": true,
 "tmin": 6,
-"tmax": 13,
+"tmax": 14,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -159,7 +159,7 @@
 "pop": 60,
 "wet": true,
 "tmin": 10,
-"tmax": 15,
+"tmax": 16,
 "dust": "좋음"
 },
 "2026-12-07": {
@@ -185,15 +185,15 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
-"tmax": 12,
+"tmin": 3,
+"tmax": 14,
 "dust": "보통"
 },
 "2026-12-06": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 12,
+"tmin": 13,
 "tmax": 16,
 "dust": "좋음"
 },
@@ -201,8 +201,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 12,
-"tmax": 14
+"tmin": 11,
+"tmax": 15
 },
 "2026-12-08": {
 "text": "비",
@@ -220,7 +220,7 @@
 "text": "비",
 "pop": 70,
 "wet": true,
-"tmin": 5,
+"tmin": 4,
 "tmax": 13
 },
 "2026-12-06": {
@@ -253,43 +253,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 8,
-"tmax": 17,
-"dust": "보통"
-},
-"2026-12-06": {
-"text": "비",
-"pop": 70,
-"wet": true,
-"tmin": 15,
-"tmax": 19,
-"dust": "좋음"
-},
-"2026-12-07": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 13,
-"tmax": 16
-},
-"2026-12-08": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 12,
-"tmax": 16
-}
-}
-},
-"전라": {
-"city": "전주",
-"days": {
-"2026-12-05": {
-"text": "비",
-"pop": 60,
-"wet": true,
 "tmin": 7,
-"tmax": 17,
+"tmax": 18,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -311,7 +276,42 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 11,
+"tmin": 12,
+"tmax": 16
+}
+}
+},
+"전라": {
+"city": "전주",
+"days": {
+"2026-12-05": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 7,
+"tmax": 19,
+"dust": "보통"
+},
+"2026-12-06": {
+"text": "비",
+"pop": 70,
+"wet": true,
+"tmin": 15,
+"tmax": 19,
+"dust": "좋음"
+},
+"2026-12-07": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 13,
+"tmax": 17
+},
+"2026-12-08": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 10,
 "tmax": 14
 }
 }
