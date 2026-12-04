@@ -1,0 +1,94 @@
+"""네이버 검색(NAVER API HUB)으로 화제 후보를 모아 data/naver.json 에 저장.
+- news: 외식 1호점·국내 첫 매장 기사 (원문 주소 포함)
+- discover: 최근 블로그에 많이 나오는 서울 데이트·맛집 글 제목
+- watch: 앱의 '요즘 핫한 곳'(HOT) + data/naver_watch.json 이름별 최근 14·30일 블로그 글 수
+- trend: 같은 이름들의 최근 8주 검색량 추이(데이터랩, 최대값=100 기준 상대값)
+후보일 뿐이라 앱에 넣기 전 기사 원문을 열어 확인함. 키는 저장소 비밀값(NAVER_CLIENT_ID/SECRET)."""
+import json, os, re, time, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+KST = timezone(timedelta(hours=9))
+now = datetime.now(KST)
+H = {"X-NCP-APIGW-API-KEY-ID": os.environ["NAVER_CLIENT_ID"], "X-NCP-APIGW-API-KEY": os.environ["NAVER_CLIENT_SECRET"]}
+BASE = "https://naverapihub.apigw.ntruss.com"
+calls = 0
+
+def call(path, params=None, body=None):
+    global calls
+    url = BASE + path + ("?" + urllib.parse.urlencode(params) if params else "")
+    data = json.dumps(body).encode() if body else None
+    hdr = dict(H, **({"Content-Type": "application/json"} if body else {}))
+    for i in range(3):
+        try:
+            calls += 1
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, data=data, headers=hdr), timeout=30))
+        except urllib.error.HTTPError as e:
+            print("HTTP", e.code, path, e.read()[:200].decode("utf-8", "replace")); time.sleep(2)
+            if e.code in (401, 403): raise SystemExit("auth error")
+        except Exception as e:
+            print("retry", path, e); time.sleep(3)
+    return None
+
+clean = lambda s: re.sub(r"<[^>]+>", "", s or "").replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&apos;", "'").strip()
+
+# 1) 뉴스
+NEWS_Q = ['한국 1호점 오픈', '국내 1호점 오픈', '국내 첫 매장 오픈', '국내 상륙 1호점', '오픈런 맛집', '팝업 레스토랑 성수',
+          '강남역 1호점', '신논현 1호점', '성수 1호점', '더현대 서울 1호점', '신세계 강남 1호점', '미쉐린 셰프 레스토랑 오픈',
+          '수원 1호점 오픈', '동탄 맛집 오픈', '천안 맛집 오픈', '평택 맛집 오픈']
+FOOD = re.compile(r'버거|피자|카페|커피|레스토랑|식당|맛집|디저트|베이커리|도넛|치킨|라멘|스시|타코|브런치|외식|다이닝|셰프|베이글|훠궈|마라|오니기리|국밥|냉면|빵|아이스크림|푸드|라이트밀|샐러드')
+news = {}
+for q in NEWS_Q:
+    j = call("/search/v1/news", {"query": q, "display": 100, "sort": "date"})
+    for it in (j or {}).get("items", []):
+        t = clean(it.get("title"))
+        try: d = parsedate_to_datetime(it["pubDate"]).astimezone(KST)
+        except Exception: continue
+        if d < now - timedelta(days=30) or not FOOD.search(t): continue
+        k = re.sub(r"\W", "", t)[:40]
+        if k not in news:
+            news[k] = {"t": t, "u": it.get("originallink") or it.get("link"), "d": d.strftime("%Y-%m-%d"), "q": q}
+    time.sleep(0.2)
+
+# 2) 블로그 화제 글
+DISC_Q = ['서울 데이트 핫플', '성수 팝업 데이트', '서울 전시 데이트 추천', '웨이팅 맛집 오픈', '1호점 오픈런 후기', '강남역 신상 맛집', '수원 데이트 신상', '천안 데이트 신상']
+disc = []
+for q in DISC_Q:
+    j = call("/search/v1/blog", {"query": q, "display": 50, "sort": "date"})
+    for it in (j or {}).get("items", []):
+        d = it.get("postdate", "")
+        if d >= (now - timedelta(days=14)).strftime("%Y%m%d"):
+            disc.append({"t": clean(it.get("title")), "u": it.get("link"), "d": f"{d[:4]}-{d[4:6]}-{d[6:]}", "q": q})
+    time.sleep(0.2)
+
+# 3) 이름별 블로그 글 수
+names = re.findall(r"\{n:'([^']+)'", open("index.html", encoding="utf-8").read())
+try: names += json.load(open("data/naver_watch.json", encoding="utf-8")).get("names", [])
+except Exception: pass
+names = list(dict.fromkeys(n.strip() for n in names if n.strip()))[:60]
+d14, d30 = (now - timedelta(days=14)).strftime("%Y%m%d"), (now - timedelta(days=30)).strftime("%Y%m%d")
+watch = {}
+for n in names:
+    j = call("/search/v1/blog", {"query": n, "display": 100, "sort": "date"})
+    if not j: continue
+    ds = [it.get("postdate", "") for it in j.get("items", []) if all(w in clean(it.get("title")) + clean(it.get("description")) for w in n.split()[:1])]
+    watch[n] = {"n14": sum(d >= d14 for d in ds), "n30": sum(d >= d30 for d in ds), "total": j.get("total", 0), "latest": max(ds) if ds else ""}
+    time.sleep(0.2)
+
+# 4) 데이터랩 검색량 추이 (주 단위 8주, 이름 5개씩)
+trend = {}
+for i in range(0, len(names), 5):
+    grp = names[i:i + 5]
+    j = call("/search-trend/v1/search", body={"startDate": (now - timedelta(weeks=8)).strftime("%Y-%m-%d"), "endDate": now.strftime("%Y-%m-%d"),
+             "timeUnit": "week", "keywordGroups": [{"groupName": n, "keywords": [n]} for n in grp]})
+    for r in (j or {}).get("results", []):
+        trend[r["title"]] = [round(x["ratio"], 1) for x in r.get("data", [])]
+    time.sleep(0.2)
+
+out = {"source": "NAVER API HUB (검색·데이터랩)", "fetched": now.strftime("%Y-%m-%d %H:%M KST"), "calls": calls,
+       "news": sorted(news.values(), key=lambda x: x["d"], reverse=True)[:150],
+       "discover": sorted(disc, key=lambda x: x["d"], reverse=True)[:150],
+       "watch": dict(sorted(watch.items(), key=lambda kv: -kv[1]["n14"])), "trend": trend}
+os.makedirs("data", exist_ok=True)
+json.dump(out, open("data/naver.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+print("naver saved: news", len(out["news"]), "discover", len(out["discover"]), "watch", len(watch), "trend", len(trend), "calls", calls)
