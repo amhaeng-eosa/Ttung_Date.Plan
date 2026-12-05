@@ -683,23 +683,23 @@ $('f-fresh').onchange=e=>{st.fresh=e.target.checked;changed()};
 
 function links(x){
   return x.q.map(q=>{const e=encodeURIComponent(q);
-    const map=x.c==='abr'?`https://www.google.com/maps/search/${e}`:`https://map.naver.com/p/search/${e}`;
+    const map=x.c==='abr'?`https://www.google.com/maps/search/${e}`:`https://map.kakao.com/link/search/${e}`;
     return `<a href="${map}" target="_blank" rel="noopener">지도: ${esc(q)}</a>`}).join('')+
     `<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(x.t+' 데이트 후기')}" target="_blank" rel="noopener">블로그 후기 보기</a>`;
 }
 function extras(x){
   const abr=x.c==='abr', places=x.q.slice(0,2);
-  const food=places.map(q=>{const u=abr?`https://www.google.com/maps/search/${encodeURIComponent('restaurants near '+q)}`:`https://map.naver.com/p/search/${encodeURIComponent(q+' 맛집')}`;
+  const food=places.map(q=>{const u=abr?`https://www.google.com/maps/search/${encodeURIComponent('restaurants near '+q)}`:KMAP(q+' 맛집');
     return `<a href="${u}" target="_blank" rel="noopener">${esc(q)} 근처 맛집</a>`}).join('');
-  const cafe=abr?'':`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 카페')}" target="_blank" rel="noopener">근처 카페</a>`;
-  const stay=lenOf(x.d)==='1n'||lenOf(x.d)==='2n'?(abr?`<a href="https://www.google.com/maps/search/${encodeURIComponent('hotels near '+x.q[0])}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`:`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 숙소')}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`):'';
+  const cafe=abr?'':`<a href="${KMAP(x.q[0]+' 카페')}" target="_blank" rel="noopener">근처 카페</a>`;
+  const stay=lenOf(x.d)==='1n'||lenOf(x.d)==='2n'?(abr?`<a href="https://www.google.com/maps/search/${encodeURIComponent('hotels near '+x.q[0])}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`:`<a href="${KMAP(x.q[0]+' 숙소')}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`):'';
   const e=!abr&&EAT[x.t];
   const dist=d=>d?(d<1000?d+'m':(d/1000).toFixed(1)+'km'):'';
-  const kli=i=>`<li><a href="${i.u}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.cat,dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${i.u}" target="_blank" rel="noopener">카카오맵 리뷰</a><a href="${NMAP(i.n+' '+addrArea(i.a))}" target="_blank" rel="noopener">네이버지도</a></span></li>`;
+  const kli=i=>`<li><a href="${i.u}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.cat,dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${i.u}" target="_blank" rel="noopener">카카오맵 리뷰</a></span></li>`;
   const kk=e&&e.kakao;
   const kakaoHtml=kk?`<div class="extra"><span class="flabel">카카오맵 · ${esc(kk.near)} 근처 음식점·카페</span><ul class="eat">${kk.food.map(kli).join('')}${kk.cafe.map(kli).join('')}</ul><div class="src">출처: 카카오맵 장소 검색(카카오 추천순) · 확인 ${EATCHECK}. 별점·리뷰는 카카오맵 리뷰 버튼에서 볼 수 있어요.</div></div>`:'';
   const tour=e&&e.items&&e.items.length?`<div class="extra"><span class="flabel">관광공사 추천 맛집</span><ul class="eat">${e.items.map(i=>{const gu=addrArea(i.a);
-    return `<li><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&('휴무 '+i.rest),dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener">카카오맵</a><a href="${NMAP(i.n+' '+gu)}" target="_blank" rel="noopener">네이버지도</a></span></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
+    return `<li><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&('휴무 '+i.rest),dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener">카카오맵</a></span></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
   const eat=kakaoHtml+tour;
   return `${eat}<div class="extra"><span class="flabel">${eat?'더 찾아보기':'근처 맛집'}${stay?' · 숙소':''}</span><div class="links">${food}${cafe}${stay}</div></div>`;
 }
@@ -886,7 +886,6 @@ const HOT=[
 {n:'하이하이숯불꼬치',q:'하이하이숯불꼬치 명동',f:'중국식 숯불 꼬치',m:['양꼬치'],b:'서울 명동 1호점',u:'http://place.map.kakao.com/201615773',s:['푸드투데이 기사','https://www.foodtoday.or.kr/news/article.html?no=203192','2026-03-16'],add:'2026-12-03'},
 {n:'모헤지',q:'모헤지 종로',f:'일본식 주점',m:['이자카야'],b:'서울 종로3가',u:'http://place.map.kakao.com/1784034404',s:['아시아경제 기사','https://www.asiae.co.kr/article/2026080714592384540','2026-08-07'],add:'2026-12-03'}];
 // 가게 링크는 카카오맵(12/5 쩡밍 결정: 데이터가 카카오라 가게 페이지가 정확히 열림). KMAP=카카오맵 검색
-const NMAP=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
 const KMAP=q=>'https://map.kakao.com/link/search/'+encodeURIComponent(String(q).replace(/\s+/g,' ').trim());
 // 가게 검색어에 붙일 지역: '경기 화성시 …'→'화성시', '서울 중구 …'→'서울 중구'
 const addrArea=a=>{const t=(a||'').split(' ');if(t.length<2)return'';const em=t.slice(2,4).find(x=>/[읍면]$/.test(x));return /[시군]$/.test(t[1])?t[1]+(em?' '+em:''):t[0].replace(/특별시|광역시|특별자치시|특별자치도|도$/,'')+' '+t[1]};
@@ -935,13 +934,13 @@ function eatPool(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};
   return p.length?p:MENUS.filter(m=>m!==eatCur)}
 function mercator(lat,lng){const x=lng*20037508.34/180;const y=Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180)*20037508.34/180;return [x,y]}
 let eatPos=null;
-function eatLinks(big){if(!eatCur)return'';const m=eatCur[1].split('·')[0];
+function eatLinks(big){if(!eatCur)return'';const m=QK[eatCur[1]]||eatCur[1].split('·')[0];
   if(eatArea==='지금 근처'){
     if(!eatPos)return `<a href="#" id="eat-locate">내 위치로 찾기</a><a href="${KMAP(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`;
-    const [x,y]=mercator(eatPos[0],eatPos[1]);
-    return `${big?'':`<span>${esc(m)} 더 찾기</span>`}<a href="${NMAP(m)}?c=${x.toFixed(1)},${y.toFixed(1)},15,0,0,0,dh" target="_blank" rel="noopener">네이버지도${big?' (내 근처)':''}</a><a href="${KMAP(m)}" target="_blank" rel="noopener">카카오맵</a>`}
+    const an=areaNow();
+    return `${big?'':`<span>${esc(m)} 더 찾기</span>`}<a href="${KMAP((an?an.replace('서울 ','')+' ':'')+m)}" target="_blank" rel="noopener">카카오맵${an?` (${esc(an.replace('서울 ',''))})`:''}</a>`}
   const q=encodeURIComponent(eatArea+' '+m);
-  return `${big?'':`<span>${esc(eatArea.replace('서울 ',''))} ${esc(m)} 더 찾기</span>`}<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도</a>`}
+  return `${big?'':`<span>${esc(eatArea.replace('서울 ',''))} ${esc(m)} 더 찾기</span>`}<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a>`}
 // 가게가 다른 목록(새로 오픈·관광공사·기사 화제)에도 있으면 배지. 이름 앞부분과 도로명 주소가 같을 때만
 const nkey=x=>(x||'').split(' ')[0].replace(/\(.*?\)/g,'').replace(/점$/,'');
 function shopBadges(x,area){const k=nkey(x[0]),ad=x[3]||'',out=[];if(k.length<2)return'';
