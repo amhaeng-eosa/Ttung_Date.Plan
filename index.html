@@ -886,7 +886,8 @@ const HOT=[
 {n:'하이하이숯불꼬치',q:'하이하이숯불꼬치 명동',f:'중국식 숯불 꼬치',m:['양꼬치'],b:'서울 명동 1호점',u:'http://place.map.kakao.com/201615773',s:['푸드투데이 기사','https://www.foodtoday.or.kr/news/article.html?no=203192','2026-03-16'],add:'2026-12-03'},
 {n:'모헤지',q:'모헤지 종로',f:'일본식 주점',m:['이자카야'],b:'서울 종로3가',u:'http://place.map.kakao.com/1784034404',s:['아시아경제 기사','https://www.asiae.co.kr/article/2026080714592384540','2026-08-07'],add:'2026-12-03'}];
 // 지도는 네이버지도로 통일. 앱 버전 휴대폰에선 네이버지도 앱(nmap://)을 먼저 열고, 앱이 없으면 웹으로
-const NMAP=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+// NQ: 네이버 지역검색으로 확인해서 안 나오던 검색어를 나오는 검색어로 바꾼 표(data/naver_q.json, 매일 확인)
+let NQ={};const NMAP=q=>{q=String(q).replace(/\s+/g,' ').trim();return 'https://map.naver.com/p/search/'+encodeURIComponent(NQ[q]||q)};
 // 가게 검색어에 붙일 지역: '경기 화성시 …'→'화성시', '서울 중구 …'→'서울 중구'
 const addrArea=a=>{const t=(a||'').split(' ');if(t.length<2)return'';const em=t.slice(2,4).find(x=>/[읍면]$/.test(x));return /[시군]$/.test(t[1])?t[1]+(em?' '+em:''):t[0].replace(/특별시|광역시|특별자치시|특별자치도|도$/,'')+' '+t[1]};
 const hotUrl=h=>NMAP(h.q||h.n);
@@ -984,7 +985,7 @@ function eatDraw(){eatCur=eatPick(eatPool());renderEat()}
 function eatSkip(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);$('eat-note').textContent='';eatDraw()}
 $('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 위 가게나 지도에서 골라 보세요.`;renderEat()};
 function setMode(m){eatMode=m;save('dateplan.mode',m);$('mode-do').setAttribute('aria-pressed',m==='do');$('mode-eat').setAttribute('aria-pressed',m==='eat');
-  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'이건 싫어, 다른 메뉴':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat'].concat(/github\.io$/.test(location.hostname)?['naver_near']:[]));setEatSub(eatSub)}}
+  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'이건 싫어, 다른 메뉴':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat','naver_near']);setEatSub(eatSub)}}
 $('mode-do').onclick=()=>setMode('do');$('mode-eat').onclick=()=>setMode('eat');
 $('eat-sub-menu').onclick=()=>setEatSub('menu');$('eat-sub-hot').onclick=()=>setEatSub('hot');
 function drawAny(){if(eatMode==='eat'){if(eatSub!=='menu'){setEatSub('menu');return}eatSkip()}else draw()}
@@ -998,9 +999,9 @@ let DATA_OK=false;const DATA_ASKED={};
 function loadData(names){names=names.filter(n=>!DATA_ASKED[n]);if(!names.length)return;names.forEach(n=>DATA_ASKED[n]=1);
   Promise.all(names.map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>[n,j]))).then(rs=>{
     for(const [n,j] of rs){if(!j){DATA_ASKED[n]=0;continue}DATA_OK=true;
-      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='naver_near'){NNEAR=j.d}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
-    if(names.some(n=>n==='eat'||n==='info'||n==='review_sum')&&st.cur)renderPlan(st.cur);if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
-readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);loadData(['eat','info']);
+      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='naver_near'){NNEAR=j.d}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
+    if(names.some(n=>n==='eat'||n==='info'||n==='review_sum'||n==='naver_q')&&st.cur)renderPlan(st.cur);if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
+readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);loadData(['eat','info','naver_q']);
 // ── 앱 꾸미기 (이름·아이콘, 이 기기에 저장)
 const ICON_COLORS=[['#C8385A','#2F6B5E'],['#2F6B5E','#C8385A'],['#2B3A67','#F2B134'],['#E8743B','#2B3A67'],['#1F1A22','#F0677F'],['#F2A7B8','#C8385A']];
 function ticketIcon(bg,dot,size=180){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),S=size;
