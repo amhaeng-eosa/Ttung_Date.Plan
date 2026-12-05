@@ -1,0 +1,42 @@
+name: Date planner data
+
+on:
+  schedule:
+    - cron: '2 22 * * *'   # 매일 07:02 KST (월요일은 맛집·이용 정보 전체)
+  workflow_dispatch:
+    inputs:
+      task:
+        description: '쉼표로: eat, eat_add, eat_kakao, near, teat, neweat, info, hot, review_sum, region_grid (비우면 요일 기본)'
+        required: false
+        default: ''
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pyproj (new_eat 좌표 변환)
+        run: pip install -q pyproj
+      - name: Build data
+        run: python3 .github/scripts/dp/run.py
+        env:
+          TASK: ${{ github.event.inputs.task }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+      - name: Commit if changed
+        run: |
+          for f in eat near teat neweat info review_sum hot_candidates region_grid; do [ -f data/$f.json ] && git add data/$f.json; done
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Date planner data $(TZ=Asia/Seoul date +%F) ${{ github.event.inputs.task }}"
+          git pull --rebase origin main
+          git push
