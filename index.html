@@ -695,10 +695,10 @@ function extras(x){
   const stay=lenOf(x.d)==='1n'||lenOf(x.d)==='2n'?(abr?`<a href="https://www.google.com/maps/search/${encodeURIComponent('hotels near '+x.q[0])}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`:`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 숙소')}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`):'';
   const e=!abr&&EAT[x.t];
   const dist=d=>d?(d<1000?d+'m':(d/1000).toFixed(1)+'km'):'';
-  const kli=i=>`<li><a href="${NMAP(i.n+' '+(kk.near||''))}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.cat,dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small></li>`;
+  const kli=i=>`<li><a href="${NMAP(i.n+' '+(addrArea(i.a)||''))}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.cat,dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small></li>`;
   const kk=e&&e.kakao;
   const kakaoHtml=kk?`<div class="extra"><span class="flabel">${esc(kk.near)} 근처 음식점·카페</span><ul class="eat">${kk.food.map(kli).join('')}${kk.cafe.map(kli).join('')}</ul><div class="src">출처: 카카오 장소 검색(추천순) · 확인 ${EATCHECK}. 이름을 누르면 네이버지도에서 리뷰를 볼 수 있어요.</div></div>`:'';
-  const tour=e&&e.items&&e.items.length?`<div class="extra"><span class="flabel">관광공사 추천 맛집</span><ul class="eat">${e.items.map(i=>{const gu=(i.a.split(' ')[1]||'');
+  const tour=e&&e.items&&e.items.length?`<div class="extra"><span class="flabel">관광공사 추천 맛집</span><ul class="eat">${e.items.map(i=>{const gu=addrArea(i.a);
     return `<li><a href="https://map.naver.com/p/search/${encodeURIComponent(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&('휴무 '+i.rest),dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
   const eat=kakaoHtml+tour;
   return `${eat}<div class="extra"><span class="flabel">${eat?'더 찾아보기':'근처 맛집'}${stay?' · 숙소':''}</span><div class="links">${food}${cafe}${stay}</div></div>`;
@@ -887,6 +887,8 @@ const HOT=[
 {n:'모헤지',q:'모헤지 종로',f:'일본식 주점',m:['이자카야'],b:'서울 종로3가',u:'http://place.map.kakao.com/1784034404',s:['아시아경제 기사','https://www.asiae.co.kr/article/2026080714592384540','2026-08-07'],add:'2026-12-03'}];
 // 지도는 네이버지도로 통일. 앱 버전 휴대폰에선 네이버지도 앱(nmap://)을 먼저 열고, 앱이 없으면 웹으로
 const NMAP=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+// 가게 검색어에 붙일 지역: '경기 화성시 …'→'화성시', '서울 중구 …'→'서울 중구'
+const addrArea=a=>{const t=(a||'').split(' ');if(t.length<2)return'';const em=t.slice(2,4).find(x=>/[읍면]$/.test(x));return /[시군]$/.test(t[1])?t[1]+(em?' '+em:''):t[0].replace(/특별시|광역시|특별자치시|특별자치도|도$/,'')+' '+t[1]};
 const hotUrl=h=>NMAP(h.q||h.n);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://map.naver.com/p/search/"]');
   if(!a||!/iPhone|iPad|Android/i.test(navigator.userAgent)||!/github\.io$/.test(location.hostname))return;
