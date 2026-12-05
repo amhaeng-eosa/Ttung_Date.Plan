@@ -279,6 +279,23 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 .shop b{font-size:.92rem}.shop small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}.shop span{color:var(--muted);font-size:.75rem;white-space:nowrap}
 .more{margin:10px 0 0}.more summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:8px 0}.more .hot{margin-top:10px}
 .hot-h{font-size:.85rem;color:var(--muted);margin:16px 0 0}
+.m-top{display:flex;align-items:flex-start;gap:10px}.m-top .t{flex:1;min-width:0}.m-top .eat-menu{font-size:2rem;margin:2px 0 4px}
+.m-ok{flex:none;border:1px solid var(--accent);color:var(--accent);background:var(--paper);font:inherit;font-weight:700;font-size:.85rem;padding:8px 12px;border-radius:999px;margin-top:14px;cursor:pointer}
+.m-ok[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.m-sib{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px 0 14px}.m-sib:empty{display:none}.m-sib button{flex:none;border:0;background:var(--chip);color:var(--ink);font:inherit;font-size:.8rem;padding:5px 10px;border-radius:999px;cursor:pointer}.m-sib span{flex:none;font-size:.8rem;color:var(--muted);align-self:center}
+.badge{display:inline-block;font-size:.66rem;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.b-new{background:#E6F4EE;color:#1F7A55}.b-tour{background:#EAF0FB;color:#2F5BA8}.b-hot{background:var(--soft,#FBE9EE);color:var(--accent)}
+@media (prefers-color-scheme: dark){.b-new{background:#1E3A2F;color:#8FD9B6}.b-tour{background:#1F2C44;color:#9DB8EC}}
+.m-map{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:12px 0 0}.m-map a{color:var(--ink);font-weight:600}
+.m-map.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.m-map.big a{text-align:center;text-decoration:none;padding:12px 10px;border-radius:12px;background:var(--chip)}.m-map.big a:first-child{background:var(--accent);color:var(--accent-ink)}
+.r-list{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.r{display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.r:first-child{border-top:0}
+.r .t{flex:1;min-width:0}.r b{font-size:.93rem}.r .nm{color:inherit;text-decoration:none}.r small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r small.s{font-size:.7rem;opacity:.9;white-space:normal}.r small.s a{color:inherit}.r .rt{flex:none;text-align:right;font-size:.74rem;color:var(--muted);text-decoration:none}
+.f-chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 4px;scrollbar-width:none}.f-chips button{flex:none;border:0;background:var(--chip);font:inherit;font-size:.82rem;padding:6px 11px;border-radius:999px;color:var(--ink);cursor:pointer}
+.f-chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.f-chips i{font-style:normal;color:var(--muted);margin-left:3px}.f-chips button[aria-pressed="true"] i{color:inherit;opacity:.7}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;color:var(--muted);margin:16px 2px 6px}.sec-h button{border:0;background:none;font:inherit;color:var(--ink);font-weight:600;cursor:pointer;padding:0}
+.sec-n{font-size:.72rem;color:var(--muted);margin:6px 2px 0}
 .hot .tag{font-size:.7rem;padding:2px 7px;border-radius:999px;background:var(--chip);margin-left:6px;vertical-align:middle}
 </style>
 
@@ -301,16 +318,14 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
   <div class="seg" role="group" aria-label="모드"><button id="mode-do" aria-pressed="true">뭐 할까</button><button id="mode-eat" aria-pressed="false">뭐 먹지</button></div>
   <div id="eat-view" hidden>
     <div class="seg sub" role="group" aria-label="뭐 먹지 보기"><button id="eat-sub-menu" aria-pressed="true">메뉴 뽑기</button><button id="eat-sub-hot" aria-pressed="false">요즘 핫한 곳</button></div>
-    <div id="eat-hotview" hidden><div class="eat-areas" id="hot-areas"></div><div class="hot-list" id="hot-list"></div><p class="eat-note">기사로 확인한 곳만 넣어요. 확인일이 오래되면 다시 확인하거나 빼요.</p></div>
+    <div id="eat-hotview" hidden><div class="eat-areas" id="hot-areas"></div><div class="f-chips" id="hot-kinds"></div><div id="hot-list"></div></div>
     <div id="eat-menuview">
     <div class="eat-areas" id="eat-areas"></div>
     <div class="eatbox" aria-live="polite">
-      <div class="eat-cat" id="eat-cat"></div>
-      <div class="eat-menu" id="eat-menu"></div>
-      <p class="eat-alt" id="eat-alt"></p>
-      <div class="eat-links" id="eat-links"></div>
-      <div class="shops" id="eat-shops"></div>
-      <div class="eat-act"><button class="btn ghost" id="eat-no">이건 싫어 (오늘 빼기)</button><button class="btn ghost" id="eat-ok">이걸로 결정!</button></div>
+      <div class="m-top"><div class="t"><div class="eat-cat" id="eat-cat"></div><div class="eat-menu" id="eat-menu"></div></div><button class="m-ok" id="eat-ok" aria-pressed="false">이걸로 결정</button></div>
+      <div class="m-sib" id="eat-alt"></div>
+      <div id="eat-shops"></div>
+      <div class="m-map" id="eat-links"></div>
       <a class="eat-hot" id="eat-hot" hidden></a>
       <p class="eat-note" id="eat-note"></p>
     </div>
@@ -873,19 +888,30 @@ const HOT=[
 const hotUrl=h=>h.u||('https://map.kakao.com/link/search/'+encodeURIComponent(h.q||h.n));
 let eatSub=load('dateplan.eatSub','menu');
 let hotArea=load('dateplan.hotArea','동탄');
+let hotKind='all';
+const kmap=(n,area)=>'https://map.kakao.com/link/search/'+encodeURIComponent(n+' '+area.replace('서울 ',''));
 function renderHot(){const t=todayK();const HA=EAT_AREAS.filter(a=>a!=='지금 근처');if(!HA.includes(hotArea))hotArea='동탄';
   $('hot-areas').innerHTML=HA.map(a=>`<button aria-pressed="${a===hotArea}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
   $('hot-areas').querySelectorAll('button').forEach(b=>b.onclick=()=>{hotArea=b.dataset.a;save('dateplan.hotArea',hotArea);renderHot()});
-  const nl=(typeof NEWEAT!=='undefined'&&NEWEAT[hotArea])||[];
-  const newe=nl.length?`<p class="hot-h">${esc(hotArea)} · 최근 두 달 새로 문 연 식당 ${nl.length}곳</p>`+nl.map(h=>`<a class="shop" href="https://map.kakao.com/link/search/${encodeURIComponent(h.n+' '+hotArea.replace('서울 ',''))}" target="_blank" rel="noopener"><div><b>${esc(h.n)}</b><small>${esc(h.c)} · ${esc(h.a)}</small></div><span>${esc(h.d.slice(5).replace('-','/'))} 오픈</span></a>`).join('')+`<p class="eat-note" style="margin-top:6px">출처: 행정안전부 일반음식점 인허가 정보(공공데이터포털) · ${esc(NEWEAT_DATE)} 기준. 인허가일이라 실제 오픈일과 다를 수 있어요.</p>`:'';
-  const tl=(TEAT[hotArea]||[]);const fd=d=>d?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8):'';
-  const teat=`<p class="hot-h">${esc(hotArea)} · 한국관광공사가 소개하는 맛집 ${tl.length}곳</p>`+tl.map(h=>`<article class="hot"><h3>${esc(h.n)}${h.c?`<span class="tag">${esc(h.c)}</span>`:''}</h3>${h.m?`<p class="f">대표 메뉴: ${esc(h.m)}</p>`:''}<p class="b">${esc(h.a)}${h.rd?` · 쉬는 날 ${esc(h.rd)}`:''}</p><div class="row"><a class="go" href="https://map.kakao.com/link/search/${encodeURIComponent(h.n+' '+hotArea.replace('서울 ',''))}" target="_blank" rel="noopener">카카오맵</a><span class="src">출처 <a href="https://ktriptips.com/kor/food/${h.id}" target="_blank" rel="noopener">한국관광공사</a> · ${fd(h.mt)}</span></div></article>`).join('');
-  const card=h=>`<article class="hot"><h3>${esc(h.n)}${h.add===t?'<span class="tag">NEW</span>':''}${h.near?'<span class="tag">가까움</span>':''}${h.from&&h.from>t?`<span class="tag">${esc(h.from.slice(5).replace('-','/'))} 오픈</span>`:''}</h3><p class="f">${esc(h.f)}</p><p class="b">${esc(h.b)}</p><div class="row"><a class="go" href="${esc(hotUrl(h))}" target="_blank" rel="noopener">카카오맵</a><span class="src">출처 <a href="${esc(h.s[1])}" target="_blank" rel="noopener">${esc(h.s[0])}</a> · ${esc(h.s[2])}</span></div></article>`;
   const seoul=hotArea.startsWith('서울'),mine=HOT.filter(h=>seoul?!h.near:h.near),rest=HOT.filter(h=>!mine.includes(h));
-  $('hot-list').innerHTML=`<p class="hot-h" style="margin-top:0">기사로 화제인 곳 · ${seoul?'서울·판교':'가까운 곳'} ${mine.length}곳</p>`+mine.map(card).join('')+
-    (rest.length?`<details class="more"><summary>${seoul?'경기·천안':'서울·판교'} 화제 ${rest.length}곳 더 보기</summary>${rest.map(card).join('')}</details>`:'')+newe+teat}
+  const nl=(typeof NEWEAT!=='undefined'&&NEWEAT[hotArea])||[],tl=TEAT[hotArea]||[];const fd=d=>d?d.slice(2,4)+'.'+d.slice(4,6)+'.'+d.slice(6,8):'';
+  const hrow=h=>`<div class="r"><div class="t"><a class="nm" href="${esc(hotUrl(h))}" target="_blank" rel="noopener"><b>${esc(h.n)}</b></a>${h.add===t?'<span class="badge b-hot">NEW</span>':''}${h.from&&h.from>t?`<span class="badge b-hot">${esc(h.from.slice(5).replace('-','/'))} 오픈</span>`:''}<small>${esc(h.f)}</small><small class="s">${esc(h.b)} · 출처 <a href="${esc(h.s[1])}" target="_blank" rel="noopener">${esc(h.s[0])}</a> ${esc(h.s[2].slice(2).replace(/-/g,'.'))}</small></div><a class="rt" href="${esc(hotUrl(h))}" target="_blank" rel="noopener">지도 ›</a></div>`;
+  const nrow=h=>`<a class="r" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener"><div class="t"><b>${esc(h.n)}</b><span class="badge b-new">${esc(h.d.slice(5).replace('-','/'))} 오픈</span><small>${esc(h.c)} · ${esc(h.a)}</small></div><span class="rt">${h.m>=1000?(h.m/1000).toFixed(1)+'km':h.m+'m'}</span></a>`;
+  const trow=h=>`<div class="r"><div class="t"><a class="nm" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener"><b>${esc(h.n)}</b></a><small>${esc([h.m,h.c].filter(Boolean).join(' · '))}${h.rd?' · 쉬는 날 '+esc(h.rd):''}</small><small class="s">${esc(h.a)} · <a href="https://ktriptips.com/kor/food/${h.id}" target="_blank" rel="noopener">관광공사</a> ${fd(h.mt)}</small></div><a class="rt" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener">지도 ›</a></div>`;
+  const K=[['all','전체'],['hot','기사 화제',mine.length],['new','새로 오픈',nl.length],['tour','관광공사 추천',tl.length]];
+  if(!K.some(k=>k[0]===hotKind))hotKind='all';
+  $('hot-kinds').innerHTML=K.map(k=>`<button aria-pressed="${k[0]===hotKind}" data-k="${k[0]}">${k[1]}${k[2]!=null?`<i>${k[2]}</i>`:''}</button>`).join('');
+  $('hot-kinds').querySelectorAll('button').forEach(b=>b.onclick=()=>{hotKind=b.dataset.k;renderHot()});
+  const all=hotKind==='all';
+  const sec=(k,title,arr,row,n,note)=>{if(!all&&hotKind!==k)return'';if(!arr.length)return all?'':`<p class="sec-n">아직 없어요.</p>`;const lim=all?n:arr.length;
+    return `<div class="sec-h"><span>${title} ${arr.length}</span>${all&&arr.length>n?`<button data-k="${k}">전체 보기</button>`:''}</div><div class="r-list">${arr.slice(0,lim).map(row).join('')}</div>${!all&&note?`<p class="sec-n">${note}</p>`:''}`};
+  $('hot-list').innerHTML=sec('hot','기사로 화제인 곳 · '+(seoul?'서울·판교':'가까운 곳'),mine,hrow,3,'기사로 확인한 곳만 넣어요. 확인일이 오래되면 다시 확인하거나 빼요.')
+    +(!all&&hotKind==='hot'&&rest.length?`<details class="more"><summary>${seoul?'경기·천안':'서울·판교'} 화제 ${rest.length}곳 더 보기</summary><div class="r-list">${rest.map(hrow).join('')}</div></details>`:'')
+    +sec('new','최근 두 달 새로 연 식당',nl,nrow,4,`출처: 행정안전부 일반음식점 인허가 정보(공공데이터포털) · ${esc(NEWEAT_DATE)} 기준. 인허가일이라 실제 오픈일과 다를 수 있어요.`)
+    +sec('tour','한국관광공사가 소개하는 맛집',tl,trow,4,'출처: 한국관광공사 TourAPI · 날짜는 관광공사 정보 수정일');
+  $('hot-list').querySelectorAll('.sec-h button').forEach(b=>b.onclick=()=>{hotKind=b.dataset.k;renderHot();$('hot-kinds').scrollIntoView({block:'nearest'})})}
 function setEatSub(v){eatSub=v;save('dateplan.eatSub',v);$('eat-sub-menu').setAttribute('aria-pressed',v==='menu');$('eat-sub-hot').setAttribute('aria-pressed',v==='hot');
-  $('eat-menuview').hidden=v!=='menu';$('eat-hotview').hidden=v!=='hot';if(v==='hot')renderHot();else renderEat()}
+  $('eat-menuview').hidden=v!=='menu';$('eat-hotview').hidden=v!=='hot';if(eatMode==='eat')$('draw').textContent=v==='hot'?'메뉴 뽑으러 가기':'이건 싫어, 다른 메뉴';if(v==='hot')renderHot();else renderEat()}
 let NEAR={},NEAR_DATE='';
 let TEAT={};
 const QK={'된장·김치찌개 백반':'찌개','소갈비·돼지갈비':'갈비','닭볶음탕·찜닭':'찜닭','규동·덮밥':'덮밥','팟타이·태국요리':'팟타이','멕시칸·타코':'타코','해물찜·아구찜':'아구','짜장·탕수육':'짜장','곱창·막창':'곱창','대게·킹크랩':'대게','보쌈·족발':'족발','인도 커리':'인도','전·막걸리':'막걸리','포차 안주':'안주','김밥·라볶이':'김밥'};
@@ -903,23 +929,35 @@ function eatPool(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};
   return p.length?p:MENUS.filter(m=>m!==eatCur)}
 function mercator(lat,lng){const x=lng*20037508.34/180;const y=Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180)*20037508.34/180;return [x,y]}
 let eatPos=null;
-function eatLinks(){if(!eatCur)return'';const m=eatCur[1].split('·')[0];
+function eatLinks(big){if(!eatCur)return'';const m=eatCur[1].split('·')[0];
   if(eatArea==='지금 근처'){
-    if(!eatPos)return `<a href="#" id="eat-locate">내 위치로 찾기</a><a class="alt" href="https://map.kakao.com/link/search/${encodeURIComponent(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`;
+    if(!eatPos)return `<a href="#" id="eat-locate">내 위치로 찾기</a><a href="https://map.kakao.com/link/search/${encodeURIComponent(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`;
     const [x,y]=mercator(eatPos[0],eatPos[1]);
-    return `<a href="https://map.naver.com/p/search/${encodeURIComponent(m)}?c=${x.toFixed(1)},${y.toFixed(1)},15,0,0,0,dh" target="_blank" rel="noopener">네이버지도 (내 근처)</a><a class="alt" href="https://map.kakao.com/link/search/${encodeURIComponent(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`}
+    return `${big?'':`<span>${esc(m)} 더 찾기</span>`}<a href="https://map.naver.com/p/search/${encodeURIComponent(m)}?c=${x.toFixed(1)},${y.toFixed(1)},15,0,0,0,dh" target="_blank" rel="noopener">네이버지도${big?' (내 근처)':''}</a><a href="https://map.kakao.com/link/search/${encodeURIComponent(m)}" target="_blank" rel="noopener">카카오맵</a>`}
   const q=encodeURIComponent(eatArea+' '+m);
-  return `<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵 (${esc(eatArea)})</a><a class="alt" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도</a>`}
+  return `${big?'':`<span>${esc(eatArea.replace('서울 ',''))} ${esc(m)} 더 찾기</span>`}<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도</a>`}
+// 가게가 다른 목록(새로 오픈·관광공사·기사 화제)에도 있으면 배지. 이름 앞부분과 도로명 주소가 같을 때만
+const nkey=x=>(x||'').split(' ')[0].replace(/\(.*?\)/g,'').replace(/점$/,'');
+function shopBadges(x,area){const k=nkey(x[0]),ad=x[3]||'',out=[];if(k.length<2)return'';
+  const same=h=>{const hk=nkey(h.n);return hk.length>1&&(hk===k||(k.length>2&&hk.includes(k))||(hk.length>2&&k.includes(hk)))};
+  const nw=((typeof NEWEAT!=='undefined'&&NEWEAT[area])||[]).find(h=>same(h)&&ad&&h.a.startsWith(ad));
+  if(nw)out.push(`<span class="badge b-new">${esc(nw.d.slice(5).replace('-','/'))} 오픈</span>`);
+  if((TEAT[area]||[]).some(h=>same(h)&&ad&&h.a.includes(ad)))out.push('<span class="badge b-tour">관광공사 소개</span>');
+  if(HOT.some(h=>{const hk=nkey(h.n);return hk.length>2&&x[0].replace(/\s/g,'').includes(h.n.replace(/\s|마라탕$/g,''))}))out.push('<span class="badge b-hot">기사 화제</span>');
+  return out.join('')}
 function renderEat(){
   $('eat-areas').innerHTML=EAT_AREAS.map(a=>`<button aria-pressed="${a===eatArea}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
   $('eat-areas').querySelectorAll('button').forEach(b=>b.onclick=()=>{eatArea=b.dataset.a;save('dateplan.eatArea',eatArea);renderEat()});
   if(!eatCur)eatCur=eatPick(eatPool());
   $('eat-cat').textContent=eatCur[0];$('eat-menu').textContent=eatCur[1];
-  const sib=MENUS.filter(m=>m[0]===eatCur[0]&&m!==eatCur).map(m=>m[1]).slice(0,3);
-  $('eat-alt').textContent=sib.length?'같은 종류: '+sib.join(', '):'';
-  $('eat-links').innerHTML=eatLinks();
+  const sib=MENUS.filter(m=>m[0]===eatCur[0]&&m!==eatCur).slice(0,4);
+  $('eat-alt').innerHTML=sib.length?'<span>비슷한 거</span>'+sib.map(m=>`<button data-i="${MENUS.indexOf(m)}">${esc(m[1])}</button>`).join(''):'';
+  $('eat-alt').querySelectorAll('button').forEach(b=>b.onclick=()=>{eatCur=MENUS[+b.dataset.i];$('eat-note').textContent='';renderEat()});
+  const ate=eatAte[0]&&eatAte[0].d===todayK()&&eatAte[0].m===eatCur[1];
+  $('eat-ok').setAttribute('aria-pressed',ate);$('eat-ok').textContent=ate?'결정함 ✓':'이걸로 결정';
   const an=areaNow(),mi=MENUS.indexOf(eatCur),sh=(an&&NEAR[an]&&NEAR[an][mi])||[];
-  $('eat-shops').innerHTML=sh.length?`<p class="h">카카오맵 검색 상위 ${sh.length}곳 · ${esc(an)}${eatArea==='지금 근처'?' (가까운 동네)':''}</p>`+sh.map(x=>`<a class="shop" href="https://place.map.kakao.com/${x[2]}" target="_blank" rel="noopener"><div><b>${esc(x[0])}</b><small>${esc(x[1])} · ${esc(x[3])}</small></div><span>${x[4]>=1000?(x[4]/1000).toFixed(1)+'km':x[4]+'m'}</span></a>`).join(''):'';
+  $('eat-links').className='m-map'+(sh.length?'':' big');$('eat-links').innerHTML=eatLinks(!sh.length);
+  $('eat-shops').innerHTML=sh.length?`<div class="sec-h" style="margin-top:0"><span>${esc(an)}${eatArea==='지금 근처'?' (가까운 동네)':''} · 카카오맵 검색 상위 ${sh.length}곳</span></div><div class="r-list">`+sh.map(x=>`<a class="r" href="https://place.map.kakao.com/${x[2]}" target="_blank" rel="noopener"><div class="t"><b>${esc(x[0])}</b>${shopBadges(x,an)}<small>${esc(x[1])} · ${esc(x[3])}</small></div><span class="rt">${x[4]>=1000?(x[4]/1000).toFixed(1)+'km':x[4]+'m'}</span></a>`).join('')+'</div>':'';
   const hm=HOT.filter(h=>h.m.includes(eatCur[1])).sort((a,b)=>(b.near||0)-(a.near||0))[0],he=$('eat-hot');
   const kw=(QK[eatCur[1]]||eatCur[1].split('·')[0]),tm=an&&(TEAT[an]||[]).find(t=>(t.m+' '+t.n).includes(kw));
   if(!hm&&tm){he.hidden=false;he.href='https://ktriptips.com/kor/food/'+tm.id;he.target='_blank';he.rel='noopener';he.textContent=`관광공사 소개 맛집: ${tm.n}${tm.m?' · '+tm.m:''}`}
@@ -932,13 +970,13 @@ function eatPick(p){const cnt={};eatAte.forEach(a=>{const m=MENUS.find(x=>x[1]==
   const w=p.map(m=>1+Math.min(cnt[m[0]]||0,3)*.4);let r=Math.random()*w.reduce((a,b)=>a+b,0);
   for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}return p[p.length-1]}
 function eatDraw(){eatCur=eatPick(eatPool());renderEat()}
-$('eat-no').onclick=()=>{if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);eatDraw()};
-$('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 맛있게 드세요. 지도 버튼으로 가게를 골라 보세요.`};
+function eatSkip(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);$('eat-note').textContent='';eatDraw()}
+$('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 위 가게나 지도에서 골라 보세요.`;renderEat()};
 function setMode(m){eatMode=m;save('dateplan.mode',m);$('mode-do').setAttribute('aria-pressed',m==='do');$('mode-eat').setAttribute('aria-pressed',m==='eat');
-  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'메뉴 다시 뽑기':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat']);setEatSub(eatSub)}}
+  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'이건 싫어, 다른 메뉴':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat']);setEatSub(eatSub)}}
 $('mode-do').onclick=()=>setMode('do');$('mode-eat').onclick=()=>setMode('eat');
 $('eat-sub-menu').onclick=()=>setEatSub('menu');$('eat-sub-hot').onclick=()=>setEatSub('hot');
-function drawAny(){if(eatMode==='eat'){if(eatSub!=='menu')setEatSub('menu');eatDraw()}else draw()}
+function drawAny(){if(eatMode==='eat'){if(eatSub!=='menu'){setEatSub('menu');return}eatSkip()}else draw()}
 $('draw').onclick=drawAny;
 $('share-btn').onclick=shareMine;
 $('partner-clear').onclick=()=>{partner=[];save('dateplan.partner',partner);$('share-banner').hidden=true;renderSaved()};
