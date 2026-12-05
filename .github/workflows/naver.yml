@@ -28,9 +28,15 @@ jobs:
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      - name: Check shop search words on Naver (네이버지도 검색어 확인)
+        continue-on-error: true
+        run: python3 .github/scripts/naver_check.py
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
       - name: Commit if changed
         run: |
-          git add data/naver.json data/naver_near.json 2>/dev/null || git add data/naver.json
+          git add data/naver.json; for f in data/naver_near.json data/naver_q.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
