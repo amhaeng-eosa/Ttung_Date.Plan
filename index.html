@@ -721,7 +721,7 @@ function moveLine(x){
   }
   const me=st.from==='h'?['화성',x.h,'천안',x.n]:['천안',x.n,'화성',x.h];
   const cc=carCost(x),pk=parkShort(x);
-  const cost=cc?`<span>차로 가면 편도 ${cc.km}km · 통행료 <b>${cc.toll?'약 '+wonN(cc.toll):'없음'}</b>${FUEL?` · 기름값 <b>약 ${wonN(cc.fuel)}</b>`:''}${pk?` · 주차 <b>${esc(pk)}</b>`:''}</span>${FUEL?`<span>왕복이면 차비 <b>약 ${wonN(cc.rt)}</b> (통행료+기름값${pk&&pk!=='무료'&&pk!=='없음'?', 주차 별도':''})</span>`:''}<span style="color:var(--muted);font-size:.75rem">카카오맵 길찾기 추천 경로(${esc(TOLL[x.t].to)}까지) 통행료에 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/916/5-1-2-14/parsed/content.view.html" target="_blank" rel="noopener">경차 50% 감면</a> 적용 · 확인 ${esc(TOLLDATE)}${FUEL?`. 기름값은 <a href="${esc(FUEL.kurl)}" target="_blank" rel="noopener">공인 복합연비 ${FUEL.kmpl}km/L</a>와 <a href="${esc(FUEL.purl)}" target="_blank" rel="noopener">${esc(FUEL.plabel)} ${FUEL.price.toLocaleString('ko-KR')}원/L</a> 기준이라 실제와 다를 수 있어요`:''}</span>`:'';
+  const cost=cc?`<span>차로 가면 편도 ${cc.km}km · 통행료 <b>${cc.toll?'약 '+wonN(cc.toll):'없음'}</b>${FUEL?` · 기름값 <b>약 ${wonN(cc.fuel)}</b>`:''}${pk?` · 주차 <b>${esc(pk)}</b>`:''}</span>${FUEL?`<span>왕복이면 차비 <b>약 ${wonN(cc.rt)}</b> (통행료+기름값${pk&&pk!=='무료'&&pk!=='없음'?', 주차 별도':''})</span>`:''}<span style="color:var(--muted);font-size:.75rem">카카오맵 길찾기 추천 경로(${esc(TOLL[x.t].to)}까지) 통행료에 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/916/5-1-2-14/parsed/content.view.html" target="_blank" rel="noopener">경차 50% 감면</a> 적용 · 확인 ${esc(TOLLDATE)}${FUEL?`. 기름값은 <a href="${esc(FUEL.kurl)}" target="_blank" rel="noopener">공인 복합연비 ${FUEL.kmpl}km/L</a>와 <a href="${esc(FUEL.purl)}" target="_blank" rel="noopener">${esc(FUEL.plabel)}${FUEL.ph?(st.from==='h'?'(경기)':'(충남)'):''} ${fuelP().toLocaleString('ko-KR')}원/L</a>(${esc((FUEL.pdate||'').slice(5).replace('-','.'))}) 기준이라 실제와 다를 수 있어요`:''}</span>`:'';
   return `<span>${me[0]}에서 ${TRNAME[x.tr]} 편도 <b>${dur(me[1])}</b></span><span style="color:var(--muted)">${me[2]}에서는 약 ${dur(me[3])}</span>${cost}`;
 }
 // 판단용 정보: 가격·예약·소요시간·주차·운영시간 (data/info.json, 근거 링크 있는 값만)
@@ -778,7 +778,8 @@ const duePill=x=>{const d=dueTag(x);return d&&d.txt?`<span class="pill ${d.soon?
 // 이동 비용: data/toll.json(카카오맵 길찾기 추천 경로 통행료, 경차 50% 감면 적용), 주차는 이용 정보(info.json)
 const tollOf=(x,from)=>{const t=TOLL[x.t];return t&&t[from||st.from]};
 // 차비: 통행료(경차 50%) + 기름값(거리 ÷ 공인연비 × 오피넷 휘발유 평균), 왕복은 ×2
-const carCost=(x,from)=>{const t=tollOf(x,from);if(!t)return null;const fuel=FUEL?Math.round(t[1]/FUEL.kmpl*FUEL.price/100)*100:0;return{km:t[1],toll:t[0],fuel,rt:(t[0]+fuel)*2}};
+const fuelP=from=>FUEL&&(FUEL['p'+(from||st.from)]||FUEL.price);
+const carCost=(x,from)=>{const t=tollOf(x,from);if(!t)return null;const fuel=FUEL?Math.round(t[1]/FUEL.kmpl*fuelP(from)/100)*100:0;return{km:t[1],toll:t[0],fuel,rt:(t[0]+fuel)*2}};
 const wonN=n=>n.toLocaleString('ko-KR')+'원';
 function parkShort(x){const p=(INFO[x.t]||{}).park;if(!p)return'';if(/무료/.test(p)&&!/이후|초과|\d+분당/.test(p))return'무료';if(/불가|없음/.test(p))return'없음';const m=p.match(/[\d,]+원/);return m?m[0]+(/분|시간/.test(p)?'~':''):''}
 let detailOpen=false;
