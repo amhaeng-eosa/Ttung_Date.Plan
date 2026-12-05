@@ -1,7 +1,6 @@
-"""코스별 네이버 블로그 후기에서 좋았던 점·아쉬운 점 문장을 골라 data/reviews.json 에 저장.
+"""코스별 네이버 블로그 후기 후보(제목·요약문·링크)를 모아 data/reviews.json 에 저장. 좋았던 점·아쉬운 점 한 줄은 아침 작업이 이 후보를 읽고 요약(원문 링크 포함)해 앱 데이터 review_sum.json 에 씀.
 - 앱 index.html 의 코스 목록(P)과 근거 장소 이름(VER/SRC)으로 '<장소> 후기'를 검색(NAVER API HUB 블로그 검색, 관련도순 50개)
-- 협찬·체험단 글은 빼고, 최근 1년 글의 요약문에서 감정 단서가 있는 짧은 문장을 그대로 발췌(바꿔 쓰지 않음) + 원문 링크
-- 지어낸 내용이 없도록 발췌만 하고, 앱은 '블로그 후기' 라고 표시함. 키는 저장소 비밀값(NAVER_CLIENT_ID/SECRET)."""
+- 협찬·체험단 글은 빼고 최근 1년 글만, 장소 이름이 제목에 있고 좋았다/아쉬웠다 단서가 있는 글을 앞에 둠(코스당 12개) 키는 저장소 비밀값(NAVER_CLIENT_ID/SECRET)."""
 import json, os, re, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -91,24 +90,21 @@ for t, p in courses[:LIMIT]:
     if not j:
         if t in old: out[t] = old[t]
         continue
-    good, bad, n = [], [], 0
+    posts, n = [], 0
     for it in j.get("items", []):
         d = it.get("postdate", "")
         ti, de = clean(it.get("title")), clean(it.get("description"))
         if d < since or AD.search(ti + de) or key not in ti + de:
             continue
         n += 1
-        link, ds = it.get("link"), f"{d[:4]}-{d[4:6]}-{d[6:]}"
-        for s in sentences(de):
-            if NEG.search(s) and len(bad) < 3 and not any(s == b[0] for b in bad):
-                bad.append([s, link, ds])
-            elif POS.search(s) and len(good) < 3 and not any(s == g[0] for g in good):
-                good.append([s, link, ds])
-    if good or bad:
-        out[t] = {"q": p if p.endswith("후기") else f"{p} 후기", "n": n, "good": good, "bad": bad}
+        de = re.sub(r"#\S+", "", de).strip()
+        posts.append([ti, de, it.get("link"), f"{d[:4]}-{d[4:6]}-{d[6:]}", int(key in ti) + int(bool(POS.search(de) or NEG.search(de)))])
+    posts.sort(key=lambda x: (x[4], x[3]), reverse=True)
+    if posts:
+        out[t] = {"q": p if p.endswith("후기") else f"{p} 후기", "n": n, "c": [x[:4] for x in posts[:12]]}
     time.sleep(0.15)
 
-res = {"source": "네이버 블로그 검색(NAVER API HUB) 후기 발췌", "date": now.strftime("%Y-%m-%d"), "calls": calls, "d": out}
+res = {"source": "네이버 블로그 검색(NAVER API HUB) 후기 후보", "date": now.strftime("%Y-%m-%d"), "calls": calls, "d": out}
 os.makedirs("data", exist_ok=True)
 json.dump(res, open("data/reviews.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("reviews saved:", len(out), "of", len(courses), "courses, calls", calls)
