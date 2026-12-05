@@ -1,7 +1,7 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261205 0500",
-"fetched": "2026-12-05 07:48 KST",
+"base": "20261205 1100",
+"fetched": "2026-12-05 11:39 KST",
 "regions": {
 "서울": {
 "city": "서울",
@@ -10,7 +10,7 @@
 "text": "비",
 "pop": 90,
 "wet": true,
-"tmin": 5,
+"tmin": 8,
 "tmax": 10,
 "dust": "보통"
 },
@@ -45,7 +45,7 @@
 "text": "비",
 "pop": 80,
 "wet": true,
-"tmin": 5,
+"tmin": 8,
 "tmax": 10,
 "dust": "보통"
 },
@@ -80,7 +80,7 @@
 "text": "비",
 "pop": 80,
 "wet": true,
-"tmin": 5,
+"tmin": 8,
 "tmax": 11,
 "dust": "보통"
 },
@@ -115,8 +115,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
-"tmax": 12,
+"tmin": 8,
+"tmax": 10,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -150,7 +150,7 @@
 "text": "비",
 "pop": 80,
 "wet": true,
-"tmin": 6,
+"tmin": 8,
 "tmax": 14,
 "dust": "보통"
 },
@@ -185,8 +185,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 3,
-"tmax": 14,
+"tmin": 9,
+"tmax": 13,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -220,8 +220,8 @@
 "text": "비",
 "pop": 70,
 "wet": true,
-"tmin": 4,
-"tmax": 13
+"tmin": 9,
+"tmax": 12
 },
 "2026-12-06": {
 "text": "비",
@@ -253,8 +253,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 7,
-"tmax": 18,
+"tmin": 13,
+"tmax": 15,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -288,8 +288,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 7,
-"tmax": 19,
+"tmin": 12,
+"tmax": 18,
 "dust": "보통"
 },
 "2026-12-06": {
@@ -323,7 +323,7 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 14,
+"tmin": 21,
 "tmax": 23,
 "dust": "좋음"
 },
