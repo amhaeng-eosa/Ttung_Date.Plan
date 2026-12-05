@@ -3,7 +3,7 @@
 - 검색어: 키 그대로 (블로그 검색 API, 최신순 100개)
 - 최근 100개 중 제목·요약에 가게 이름(지점명 뺀 것)이 들어간 글만 셈 → 30일 글 수
 - 전체 글 수는 API total × (100개 중 이름이 들어간 비율)로 어림
-한 번 센 가게는 7일 뒤에 다시 셈. 하루 최대 MAX_CALLS(기본 3000)회. 키는 저장소 비밀값(NAVER_CLIENT_ID/SECRET)."""
+한 번 센 가게는 7일 뒤에 다시 셈(0건은 다음 날 다시). 체인점은 이름이 같아서 전체 지점 글이 합쳐질 수 있음. 하루 최대 MAX_CALLS(기본 3000)회. 키는 저장소 비밀값(NAVER_CLIENT_ID/SECRET)."""
 import json, os, re, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -68,14 +68,20 @@ done = 0
 for k in due:
     if k in out and out[k][3] >= cut: continue
     if calls >= MAX: break
-    j = search(k)
-    if j is None: continue
     nk = norm(base(shops[k]))
-    items = j.get("items", [])
-    hit = [it for it in items if nk and nk in norm(it.get("title", "") + it.get("description", ""))]
+    # 검색어가 너무 자세하면(예: '성미식당 화성시 양감면') 글이 안 잡혀서, 0건이면 '이름 + 앞 지역 한 단어'로 한 번 더
+    qs = [k] + ([f"{shops[k]} {k[len(shops[k]):].split()[0]}"] if len(k[len(shops[k]):].split()) > 1 else [])
+    for q in qs:
+        j = search(q)
+        if j is None: break
+        items = j.get("items", [])
+        hit = [it for it in items if nk and nk in norm(it.get("title", "") + it.get("description", ""))]
+        if hit: break
+    if j is None: continue
     ratio = len(hit) / len(items) if items else 0
     total = round(j.get("total", 0) * ratio) if len(items) >= 100 else len(hit)
-    out[k] = [total, sum(it.get("postdate", "") >= d30 for it in hit), max((it.get("postdate", "") for it in hit), default=""), today]
+    # 0건은 확인일을 비워 두어 다음 실행 때 다시 셈
+    out[k] = [total, sum(it.get("postdate", "") >= d30 for it in hit), max((it.get("postdate", "") for it in hit), default=""), today if total else ""]
     done += 1
 print("shop_blog:", len(shops), "shops,", done, "counted,", calls, "calls,", sum(1 for k in shops if k in out), "have data")
 json.dump({"date": today, "d": out}, open("data/shop_blog.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
