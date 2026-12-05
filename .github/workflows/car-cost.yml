@@ -1,0 +1,41 @@
+name: Car cost
+
+on:
+  schedule:
+    - cron: '12 22 * * *'   # 매일 07:12 KST (휘발유값 매일, 통행료는 새 코스만·월요일 전체)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '통행료 전체 다시 계산 (1)'
+        required: false
+        default: '0'
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toll (Kakao Mobility) and fuel price (Opinet)
+        run: python3 .github/scripts/car_cost.py
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          OPINET_KEY: ${{ secrets.OPINET_KEY }}
+          ORIGIN_H: ${{ secrets.ORIGIN_H }}
+          ORIGIN_N: ${{ secrets.ORIGIN_N }}
+          FULL: ${{ github.event.inputs.full }}
+      - name: Commit if changed
+        run: |
+          git add data/toll.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Car cost $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push
