@@ -182,6 +182,8 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .eyebrow{display:flex;gap:6px;flex-wrap:wrap}
 .pill{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
 .pill.hot{background:var(--soft);color:var(--accent)}
+.pill.due{background:var(--ink);color:var(--paper);font-weight:700}.pill.soon{background:var(--chip);color:var(--ink)}
+.cmpwrap{overflow-x:auto;margin:10px 0 4px;border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;background:var(--paper)}.cmp{border-collapse:collapse;font-size:.8rem;min-width:100%}.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:110px}.cmp thead th{font-weight:700;color:var(--ink)}.cmp tbody th{position:sticky;left:0;background:var(--paper);color:var(--muted);font-weight:600;min-width:64px;white-space:nowrap}.cmp tr:last-child>*{border-bottom:0}.cmp .lo{color:var(--accent);font-weight:700}
 .pill.new{background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:.04em}
 .ticket h2.ttl{font-family:var(--body);font-weight:700;font-size:1.6rem;line-height:1.25;letter-spacing:-.02em;margin:0}
 .ticket .pitch{margin:0}
@@ -374,6 +376,8 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     </div>
     <div class="share-banner" id="share-banner" hidden></div>
     <ul class="savedlist" id="saved"></ul>
+    <button class="btn ghost" id="cmp-btn" hidden style="margin-top:10px;width:100%">나란히 비교</button>
+    <div id="cmp" hidden></div>
     <p class="note" id="saved-note">마음에 드는 플랜은 찜해 두세요. 찜 목록은 이 기기의 브라우저에만 저장돼요.</p>
     <div class="sharebar">
       <button class="btn ghost" id="share-btn">내 찜 목록 보내기</button>
@@ -442,6 +446,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 // src: 요즘 핫한 곳 출처 키 (SRC) · per: 기간 한정 행사 기간 · ind:1 실내 위주(비 와도 OK) · add: 추가한 날(7일간 NEW 표시)
 const CHECKED='2026-12-05';
 const SRC={
+  pg560:['팝가 롯데타운 크리스마스 마켓 2026','https://popga.co.kr/content/magazine/560','2026-11-16'],
   seotitanic:['서울시 문화행사 정보: 충무아트센터 타이타닉 전시','https://www.caci.or.kr/product/performance/2561','2026-11-26'],
   ktogneyes:['한국관광공사 행사정보: 강남아이즈 미디어 윈터페스타','https://gangnameyes.com/event/festival','2026-12-03'],
   ktodado:['서울시 문화행사: 운현궁 다도 원데이 클래스','https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160422&menuNo=200011','2026-12-03'],
@@ -466,7 +471,7 @@ ktohg:['한국관광공사 행사정보: 한강페스티벌','https://www.seoul.
   pg468:['팝가 10월 서울 전시회 추천','https://popga.co.kr/content/magazine/468','2026-10-13'],
   sbp:['서울시 서울식물원 겨울 전시','https://mediahub.seoul.go.kr/archives/2020083','2026-11-17']
 };
-let EAT={},EATCHECK='';let INFO={},REV={},REVDATE='';
+let EAT={},EATCHECK='';let INFO={},REV={},REVDATE='';let TOLL={},TOLLDATE='';
 const VCHECK='2026-12-05';
 const VER={"v1": ["한국관광공사 정보: 궁평유원지", "https://www.ktriptips.com/kor/tourspot/2757397", ""], "v2": ["한국관광공사 정보: 서해랑 제부도 해상케이블카", "https://www.ktriptips.com/kor/tourspot/2945376", "2026-11-25"], "v3": ["한국관광공사 정보: 화성 융건릉", "https://www.ktriptips.com/kor/tourspot/3456908", "2026-11-24"], "v4": ["한국관광공사 정보: 물향기수목원", "https://www.ktriptips.com/kor/tourspot/128986", "2026-11-26"], "v5": ["한국관광공사 정보: 송탄 관광특구", "https://www.ktriptips.com/kor/tourspot/127946", "2026-11-24"], "v6": ["한국관광공사 정보: 평택호 관광단지", "https://www.ktriptips.com/kor/tourspot/127562", "2026-11-18"], "v7": ["한국관광공사 정보: 독립기념관 단풍나무숲길", "https://www.ktriptips.com/kor/culture/2769784", ""], "v8": ["여기유: 각원사", "https://xn--ok0b236bp0a.com/place/11586", ""], "v9": ["뉴스와: 아산 곡교천 산책로", "https://news-wa.com/article/travel/tour-korea/2026/11/02/20261102500009", "2026-11-02"], "v10": ["한국관광공사 정보: 지중해마을", "https://www.ktriptips.com/eng/tourspot/3104086", ""], "v11": ["한국관광공사 정보: 파라다이스 스파도고", "https://www.ktriptips.com/kor/tourspot/631934", ""], "v12": ["한국관광공사 정보: 아라리오 조각광장", "https://www.ktriptips.com/kor/culture/3351184", ""], "v13": ["한국관광공사 정보: 방화수류정", "https://www.ktriptips.com/kor/tourspot/2613658", ""], "v14": ["한국관광공사 정보: 안성팜랜드", "https://www.ktriptips.com/kor/tourspot/2463653", "2026-09-23"], "v15": ["한국관광공사 정보: 에버랜드", "https://www.ktriptips.com/kor/tourspot/127797", "2026-09-09"], "v16": ["유가크루: 2026/27 스키장 개장일", "https://www.yugacrew.com/crewletter/ski-opening-2026", "2026-11-15"], "v17": ["한국관광공사 정보: 국립현대미술관 서울", "https://www.ktriptips.com/kor/culture/1934593", "2025-04-02"], "v18": ["한강공원: 반포 달빛무지개분수", "https://hangang.seoul.go.kr/www/contents/856.do?mid=505", "2026-09-14"], "v19": ["한국관광공사 정보: 왜목마을", "https://www.ktriptips.com/kor/tourspot/129064", ""], "v20": ["한국관광공사 정보: 삽교호놀이동산", "https://www.ktriptips.com/kor/tourspot/2718545", "2026-10-30"], "v21": ["한국관광공사 정보: 예당호 출렁다리", "https://www.ktriptips.com/eng/tourspot/2657269", ""], "v22": ["한국관광공사 정보: 간월도마을", "https://www.ktriptips.com/kor/tourspot/129045", ""], "v23": ["한국관광공사 정보: 짚트랙 코리아", "https://www.ktriptips.com/eng/leisure/3038787", "2024-04-01"], "v24": ["한국관광공사 정보: 꽃지해안공원", "https://www.ktriptips.com/kor/tourspot/129600", "2025-07-31"], "v25": ["한국관광공사 정보: 청주 상당산성", "https://www.ktriptips.com/eng/tourspot/796893", ""], "v26": ["한국관광공사 정보: 만천하 스카이워크", "https://www.ktriptips.com/kor/tourspot/2519536", ""], "v27": ["한국관광공사 코스: 전주 한옥마을", "https://www.ktriptips.com/kor/course/1874106", ""], "v28": ["한국관광공사 정보: 죽녹원", "https://www.ktriptips.com/eng/tourspot/815386", ""], "v29": ["한국관광공사 정보: 여수 낭만포차", "https://www.ktriptips.com/eng/tourspot/2657472", ""], "v30": ["한국관광공사 정보: 순천만습지", "https://www.ktriptips.com/eng/tourspot/681459", ""], "v31": ["한국관광공사 정보: 동궁과 월지", "https://www.ktriptips.com/eng/tourspot/264367", ""], "v32": ["한국관광공사 정보: 해운대 블루라인파크", "https://www.ktriptips.com/kor/tourspot/2672393", ""], "v33": ["한국관광공사 정보: 통영케이블카", "https://www.ktriptips.com/eng/tourspot/1875170", "2026-11-11"], "v34": ["한국관광공사 정보: 남해 독일마을", "https://www.ktriptips.com/eng/tourspot/1941105", ""], "v35": ["한국관광공사 코스: 강릉 해안도로", "https://www.ktriptips.com/kor/course/2717126", ""], "v36": ["한국관광공사 정보: 설악산 케이블카", "https://www.ktriptips.com/eng/tourspot/658343", ""], "v37": ["한국관광공사 정보: 서피비치", "https://www.ktriptips.com/kor/leisure/2501905", ""], "v38": ["한국관광공사 정보: 성산일출봉", "https://www.ktriptips.com/eng/tourspot/264207", ""], "v39": ["한국관광공사 정보: 협재해수욕장", "https://www.ktriptips.com/kor/tourspot/127490", ""], "v40": ["오사카관광국: 도톤보리", "https://osaka-info.jp/en/spot/dotonbori", ""], "v41": ["일본정부관광국: 후쿠오카", "https://www.japan.travel/en/spot/2171/", ""], "v42": ["일본정부관광국: 시부야", "https://www.japan.travel/en/japan-magazine/dive_into_the_vibrant_heart_of_shibuya", ""], "v43": ["홋카이도관광: 오타루 운하", "https://www.visit-hokkaido.jp/en/spot/detail_10040.html", ""], "v44": ["타이베이시 관광: 명소 안내", "https://www.travel.taipei/en/attraction/details/1692", ""], "v45": ["홍콩관광청: 심포니 오브 라이트", "https://www.discoverhongkong.com/uk/explore/attractions/a-symphony-of-lights.html", ""], "v46": ["베트남항공: 다낭 명소", "https://www.vietnamairlines.com/vn/en/plan-book/travel/travel-guide/attractions-in-da-nang-vietnam", ""], "v47": ["태국 정부: 왓아룬", "https://thailand.go.th/event-detail/-a-sensation-in-bangkok-wear-traditional-thai-outfits-and-visit-wat-arun-following-the-series-king-the-land", ""], "v48": ["론리플래닛: 우붓", "https://www.lonelyplanet.com/a/nar/de85e2a0-fb0f-46af-938a-a9e1505e80dd/1323404", ""], "v49": ["괌정부관광청 블로그", "https://www.visitguam.com/blog/post/2174/", ""], "v50": ["에펠탑 공식: 조명 시간", "https://www.toureiffel.paris/en/news/visit/what-time-does-eiffel-tower-light-and-sparkle", ""], "v51": ["스위스관광청: 융프라우요흐", "https://www.myswitzerland.com/en/destinations/jungfraujoch/", ""], "n1": ["서울시 내 손안에 서울: 석촌호수 밤 산책", "https://mediahub.seoul.go.kr/archives/2019155", "2026-08-27"], "n2": ["서울시 내 손안에 서울: 낙산성곽길", "https://mediahub.seoul.go.kr/archives/2019197", "2026-08-31"], "n3": ["서울시 내 손안에 서울: 노들섬 수변문화공간", "https://mediahub.seoul.go.kr/archives/2019465", "2026-09-23"], "n4": ["한국관광공사 정보: 서울스카이", "https://www.ktriptips.com/kor/tourspot/2492348", "2026-11-24"], "n5": ["KB 씽크: 국립중앙박물관 유료화 전 방문", "https://kbthink.com/life/card/free-museum-guide.html", "2026-05-13"], "n6": ["서울시 내 손안에 서울: 서울식물원", "https://mediahub.seoul.go.kr/archives/2013812", "2025-04-01"], "n7": ["서울시 내 손안에 서울: 남산서울타워", "https://mediahub.seoul.go.kr/archives/2012815", "2024-11-28"], "v52": ["한국관광공사 정보: 플라잉 수원", "https://www.ktriptips.com/kor/leisure/2714220", "2026-08-19"], "v53": ["한국관광공사 정보: 스몹 수원", "https://www.ktriptips.com/kor/leisure/3116124", "2026-03-19"], "v54": ["한국관광공사 정보: 로라비트", "https://www.ktriptips.com/kor/leisure/3057778", "2026-03-30"], "v55": ["한국관광공사 정보: 의왕레일파크", "https://www.ktriptips.com/kor/leisure/2388712", "2026-11-11"], "v56": ["한국관광공사 정보: 롤킹롤러스케이트장", "https://www.ktriptips.com/kor/leisure/3036804", "2026-04-14"], "v57": ["한국관광공사 정보: 영인산자연휴양림 스카이어드벤처 (영인산 짚라인)", "https://www.ktriptips.com/kor/leisure/3368691", "2026-04-02"], "v58": ["한국관광공사 정보: 아산레일바이크", "https://www.ktriptips.com/kor/leisure/1936362", "2026-09-17"], "v59": ["한국관광공사 정보: 렛츠런파크 서울", "https://www.ktriptips.com/kor/leisure/2650374", "2026-11-11"], "v60": ["한국관광공사 정보: 송골매 패러글라이딩 스쿨", "https://www.ktriptips.com/kor/leisure/131918", "2026-10-08"], "v61": ["한국관광공사 정보: 플라이스테이션", "https://www.ktriptips.com/kor/leisure/2623831", "2026-07-23"], "v62": ["한국관광공사 정보: 딥스테이션", "https://www.ktriptips.com/kor/leisure/3433028", "2026-03-23"], "v63": ["한국관광공사 정보: 한국민속촌 눈썰매장", "https://www.ktriptips.com/kor/leisure/131305", "2026-11-11"], "v64": ["한국관광공사 정보: 천안상록리조트 눈썰매장", "https://www.ktriptips.com/kor/leisure/131545", "2026-02-06"], "v65": ["한국관광공사 정보: 화성홀스파크", "https://www.ktriptips.com/kor/leisure/3075881", "2026-09-28"], "v66": ["한국관광공사 정보: 안양도시공사 빙상장", "https://www.ktriptips.com/kor/leisure/131978", "2026-11-11"], "v67": ["한국관광공사 정보: 아쿠아플라넷 광교", "https://www.ktriptips.com/kor/culture/2714652", "2026-11-11"], "v68": ["한국관광공사 정보: 백남준아트센터", "https://www.ktriptips.com/kor/culture/631003", "2026-11-11"], "v69": ["한국관광공사 정보: 뮤지엄그라운드", "https://www.ktriptips.com/kor/culture/2623847", "2026-11-11"], "v70": ["한국관광공사 정보: 리각미술관", "https://www.ktriptips.com/kor/culture/2553395", "2026-11-11"], "v71": ["한국관광공사 정보: 경기상상캠퍼스", "https://www.ktriptips.com/kor/culture/2747132", "2026-11-11"], "v72": ["한국관광공사 정보: 당진 월드 아트 서커스", "https://www.ktriptips.com/kor/culture/3076506", "2026-04-14"], "v73": ["한국관광공사 정보: 신정호 산책로", "https://www.ktriptips.com/kor/leisure/2783130", "2026-10-29"], "v74": ["한국관광공사 정보: 명동실탄사격장", "https://www.ktriptips.com/kor/leisure/131901", "2026-10-15"], "v75": ["한국관광공사 정보: 롯데월드 아이스링크", "https://www.ktriptips.com/kor/leisure/131297", "2026-11-11"], "v76": ["한국관광공사 정보: 레전드히어로즈 잠실롯데월드몰점", "https://www.ktriptips.com/kor/leisure/2946635", "2025-11-06"], "v77": ["한국관광공사 정보: 그랜드하얏트 서울 아이스링크", "https://www.ktriptips.com/kor/leisure/131519", "2026-03-12"], "v78": ["한국관광공사 정보: 에어즈락 클라이밍 위례점", "https://www.ktriptips.com/kor/leisure/3060932", "2026-03-30"], "v79": ["한국관광공사 정보: 세빛섬 튜브스터", "https://www.ktriptips.com/kor/leisure/4060617", "2026-04-27"], "v80": ["하늘누리 경비행기 공식 안내(체험 상품·예약)", "https://docs.channel.io/skynuri/ko/", "2026-12-03"], "v81": ["맘맘 여행정보: 코오롱스포렉스 타임스퀘어점", "https://mom-mom.net/travel/places/65517f807befcfe324f1d11a", "2026-12-03"], "v82": ["오산도시공사 스포츠통합사이트: 오산스포츠센터 운영시간표·요금", "https://www.osansports.or.kr/fmcs/21", "2026-12-03"], "v83": ["한국관광공사 정보: 유앤아이센터(화성 병점)", "https://www.ktriptips.com/kor/leisure/2795195", "2026-11-25"], "v84": ["한국관광공사 정보: 아르티스 테마파크", "https://www.ktriptips.com/kor/tourspot/3075594", "2026-10-07"], "v85": ["한국관광공사 정보: 디스커버리 네이처스케이프 동탄점", "https://www.ktriptips.com/kor/tourspot/2810869", "2026-11-25"], "v86": ["한국관광공사 정보: 무봉산 자연휴양림", "https://www.ktriptips.com/kor/tourspot/3392732", "2026-11-25"], "v87": ["한국관광공사 정보: 오산미니어처빌리지＆피규어뮤지엄", "https://www.ktriptips.com/kor/tourspot/3012431", "2026-11-02"], "v88": ["한국관광공사 정보: 오산 독산성과 세마대지", "https://www.ktriptips.com/kor/tourspot/126845", "2026-04-15"], "v89": ["한국관광공사 정보: 경기도국민안전체험관", "https://www.ktriptips.com/kor/tourspot/3012433", "2026-10-12"], "v90": ["한국관광공사 정보: 소다미술관", "https://www.ktriptips.com/kor/culture/2756728", "2026-11-28"], "v91": ["한국관광공사 정보: 영흥수목원", "https://www.ktriptips.com/kor/tourspot/2998800", "2026-11-11"], "v92": ["한국관광공사 정보: 일월수목원", "https://www.ktriptips.com/kor/tourspot/3076051", "2026-11-24"], "v93": ["한국관광공사 정보: 수원 공방거리", "https://www.ktriptips.com/kor/tourspot/2667588", "2026-11-13"], "v94": ["한국관광공사 정보: XR버스 1795행", "https://www.ktriptips.com/kor/tourspot/3494623", "2026-09-21"], "v95": ["한국관광공사 정보: 효원공원 월화원", "https://www.ktriptips.com/kor/tourspot/750947", "2026-11-11"], "v96": ["한국관광공사 정보: 해우재", "https://www.ktriptips.com/kor/culture/1925403", "2026-11-11"], "v97": ["한국관광공사 정보: 미리내마술극단 은하수홀", "https://www.ktriptips.com/kor/culture/2630998", "2026-10-07"], "v98": ["한국관광공사 정보: 북수원온천", "https://www.ktriptips.com/kor/tourspot/2745737", "2026-03-05"], "v99": ["한국관광공사 정보: 수원 지동벽화마을", "https://www.ktriptips.com/kor/tourspot/2946407", "2026-11-09"], "vanadol": ["서울시 문화행사: 레픽 아나돌 상설전시(63빌딩)", "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=144670&menuNo=200009", ""]};
 const P=[
@@ -474,7 +479,7 @@ const P=[
 {c:'act',t:'광화문 크리스마스 마켓과 빛초롱',r:'서울',h:85,n:70,tr:'transit',d:'저녁',b:8,s:'wi',src:'ktogm',per:'마켓 12.11~2027.1.10 · 빛초롱 12.11~2027.1.31',p:'유럽풍 크리스마스 마켓 구경하고 청계천 등불 따라 걷기.',st:[['16:00','오산역·천안역에서 1호선 or 천안아산역 KTX'],['17:30','광화문 마켓 (17:30~22시, 금·토 22:30까지, 무료)'],['18:30','청계천 서울빛초롱축제 (18~23시)'],['20:00','종로·을지로 저녁'],['21:30','명동 신세계 본점 미디어파사드 보고 귀가']],tip:'주말 저녁은 매우 붐벼요. 평일 저녁이나 오픈 직후가 여유로워요.',q:['광화문광장 크리스마스 마켓','서울빛초롱축제 청계천','신세계백화점 본점']},
 {c:'act',t:'서울라이트 DDP 미디어파사드',r:'서울',h:85,n:75,tr:'transit',d:'저녁',b:6,s:'wi',src:'ddp',per:'2026.12.17~12.31',p:'DDP 외벽 222m를 덮는 미디어아트와 연말 카운트다운.',st:[['17:00','동대문역사문화공원역 도착'],['17:30','DDP 크리스마스 포토존'],['18:00','외벽 미디어파사드 감상'],['19:30','광장시장 빈대떡·육회'],['21:00','귀가 (12.31엔 카운트다운 불꽃)']],tip:'12월 31일 카운트다운은 인파가 엄청나요. 막차 시간을 꼭 확인하세요.',q:['DDP 동대문디자인플라자','광장시장']},
 {c:'act',t:'더현대 크리스마스 빌리지',ind:1,r:'서울',h:80,n:75,tr:'transit',d:'반나절',b:6,s:'wi',src:'gk',per:'2026.11.10~12.31 (12.18 휴무)',p:'더현대 서울 5층 사운즈 포레스트가 통째로 크리스마스 마을.',st:[['13:00','여의도역 도착'],['13:30','더현대 서울 크리스마스 빌리지'],['15:30','백화점 구경, 디저트'],['17:00','여의도 한강공원 노을'],['18:30','여의도 저녁']],tip:'주말엔 입장 대기가 길 수 있어요. 현장 웨이팅 방식을 미리 확인하세요.',q:['더현대 서울','여의도 한강공원']},
-{c:'act',t:'잠실 롯데 크리스마스 마켓',r:'서울',h:75,n:90,tr:'car',d:'저녁',b:8,s:'wi',src:'gk',per:'2026.12.19~2027.1.3',p:'롯데월드타워 앞 대형 트리와 마켓, 석촌호수 산책.',st:[['16:00','잠실 도착 (롯데월드몰 주차, 경차 할인 확인)'],['16:30','석촌호수 산책'],['17:30','월드파크 크리스마스 마켓, 대형 트리'],['19:00','송리단길 저녁'],['20:30','서울스카이 야경 (선택)']],tip:'화성에서 차로 가기 비교적 편한 서울 코스예요. 주차는 몰 영수증 할인 확인.',q:['롯데월드타워 크리스마스 마켓','석촌호수','송리단길']},
+{c:'act',t:'잠실 롯데 크리스마스 마켓',r:'서울',h:75,n:90,tr:'car',d:'저녁',b:8,s:'wi',src:'pg560',per:'2026.11.19~2027.1.3',p:'롯데월드타워 앞 대형 트리와 마켓, 석촌호수 산책.',st:[['16:00','잠실 도착 (롯데월드몰 주차, 경차 할인 확인)'],['16:30','석촌호수 산책'],['17:30','월드파크 크리스마스 마켓, 대형 트리'],['19:00','송리단길 저녁'],['20:30','서울스카이 야경 (선택)']],tip:'화성에서 차로 가기 비교적 편한 서울 코스예요. 주차는 몰 영수증 할인 확인.',q:['롯데월드타워 크리스마스 마켓','석촌호수','송리단길']},
 {c:'act',t:'뚝섬 로맨틱한강 크리스마스',r:'서울',h:85,n:95,tr:'transit',d:'저녁',b:6,s:'wi',src:'gk',per:'2026.12.24~12.27 (14~21시)',p:'크리스마스 이브 한강 점등식. 딱 나흘만 열려요.',st:[['15:00','뚝섬유원지역 도착'],['16:00','로맨틱한강 크리스마스 마켓'],['18:00','12.24 점등식'],['19:00','성수동으로 이동해 저녁']],tip:'이브 당일 성수·뚝섬 식당은 예약이 필수예요.',q:['뚝섬한강공원','성수동 맛집']},
 {c:'act',t:'성수동 12월 팝업 투어',ind:1,r:'서울',h:85,n:90,tr:'transit',d:'반나절',b:6,s:'wi',src:'kh',per:'2026년 12월 (팝업마다 다름)',p:'해리포터 호그와트 특별전, T팩토리 화이트 보물트리 같은 연말 팝업 돌기.',st:[['12:00','성수역 도착, 브런치'],['13:00','해리포터 호그와트 특별전'],['15:00','T팩토리 성수 화이트 보물트리'],['16:30','연무장길 팝업·편집숍'],['18:00','서울숲 산책 후 저녁']],tip:'팝업은 기간이 짧고 사전예약제가 많아요. 가기 전 인스타 공식 계정에서 운영 여부를 확인하세요.',q:['성수 해리포터 특별전','T팩토리 성수','성수 연무장길']},
 {c:'act',t:'코엑스 별마당 크리스마스',ind:1,r:'서울',h:70,n:85,tr:'car',d:'반나절',b:5,s:'wi',src:'gk',per:'2026.11.13~2027.1.31',p:'별마당도서관 대형 장식 보고 코엑스 아쿠아리움까지.',st:[['13:00','코엑스 주차'],['13:30','별마당도서관 크리스마스 장식 (무료)'],['14:30','코엑스 아쿠아리움 (선택)'],['17:00','봉은사 산책'],['18:00','삼성동 저녁']],tip:'경부고속도로로 차로 가기 편해요. 주말 오후엔 막히니 일찍 출발.',q:['별마당도서관','코엑스 아쿠아리움','봉은사']},
@@ -652,7 +657,7 @@ function rainOut(x){if(st.when==null)return false;const w=wxOf(x,st.when);return
 function loadWx(){if(!/^https?:/.test(location.protocol)||!/(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))return;
   fetch('data/weather.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.regions)return;WX=d;renderFilters();if(st.cur)renderPlan(st.cur)}).catch(()=>{})}
 // 해외는 공항까지 시간이라 이동시간 필터에서 제외
-function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x)&&(!st.fresh||isNew(x)))}
+function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x)&&!ended(x)&&(!st.fresh||isNew(x)))}
 function regions(){const set=[];P.forEach(x=>{if((st.cat==='all'||x.c===st.cat)&&!set.includes(x.r))set.push(x.r)});return set}
 
 function chips(el,items,val,on){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',String(v===val));b.onclick=()=>on(v);el.appendChild(b)})}
@@ -676,7 +681,7 @@ function renderFilters(){
   if(st.len!=='all')sum.push(pick(LENS,st.len));if(st.region!=='all')sum.push(st.region);if(st.season)sum.push(SEASONNAME[NOW]);if(st.hot)sum.push('핫플');if(st.fresh)sum.push('NEW');if(WX&&st.when!=null)sum.push(dayLabel(st.when));
   $('fsum-text').textContent=sum.join(' · ');
 }
-function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot,len:st.len,when:st.when,fresh:st.fresh});renderFilters();if(st.cur)renderPlan(st.cur)}
+function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot,len:st.len,when:st.when,fresh:st.fresh});renderFilters();if(st.cur)renderPlan(st.cur);if(cmpOpen)renderSaved()}
 $('f-season').onchange=e=>{st.season=e.target.checked;changed()};
 $('f-hot').onchange=e=>{st.hot=e.target.checked;changed()};
 $('f-fresh').onchange=e=>{st.fresh=e.target.checked;changed()};
@@ -715,16 +720,19 @@ function moveLine(x){
     return `<span>${port} 기준 · 화성에서 <b>${dur(x.h)}</b> · 천안에서 <b>${dur(x.n)}</b></span>`;
   }
   const me=st.from==='h'?['화성',x.h,'천안',x.n]:['천안',x.n,'화성',x.h];
-  return `<span>${me[0]}에서 ${TRNAME[x.tr]} 편도 <b>${dur(me[1])}</b></span><span style="color:var(--muted)">${me[2]}에서는 약 ${dur(me[3])}</span>`;
+  const tl=tollOf(x),pk=parkShort(x);
+  const cost=tl?`<span>차로 가면 편도 ${tl[1]}km · 통행료 <b>${tl[0]?'약 '+wonN(tl[0]):'없음'}</b>${pk?` · 주차 <b>${esc(pk)}</b>`:''}</span><span style="color:var(--muted);font-size:.75rem">카카오맵 길찾기 추천 경로(${esc(TOLL[x.t].to)}까지) 통행료에 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/916/5-1-2-14/parsed/content.view.html" target="_blank" rel="noopener">경차 50% 감면</a>을 적용한 값 · 확인 ${esc(TOLLDATE)}</span>`:'';
+  return `<span>${me[0]}에서 ${TRNAME[x.tr]} 편도 <b>${dur(me[1])}</b></span><span style="color:var(--muted)">${me[2]}에서는 약 ${dur(me[3])}</span>${cost}`;
 }
 // 판단용 정보: 가격·예약·소요시간·주차·운영시간 (data/info.json, 근거 링크 있는 값만)
 const short=(t,n)=>t&&t.length<=n?t:'';
-function glance(x){const i=INFO[x.t];if(!i)return'';const g=[];
+function glance(x){const i=INFO[x.t]||{};const g=[];
   const pr=i.price&&(/^무료/.test(i.price)?'무료':(i.price.match(/[\d,]+원/)||[])[0]);if(pr)g.push(`<span>요금 <b>${esc(pr)}${/[~·]/.test(i.price)&&pr!=='무료'?'~':''}</b></span>`);
   if(i.rsv&&/필수|사전|예약제|에서 예약|예약으로|예매|구매/.test(i.rsv)&&!/단체/.test(i.rsv))g.push('<span><b>예약 필요</b></span>');
   const du=short(i.dur,12);if(du)g.push(`<span>소요 <b>${esc(du)}</b></span>`);
   if(i.rest){const r=/연중\s?무휴/.test(i.rest)?'연중무휴':short(i.rest.split(/\s*[\/,·※(]\s*/)[0].replace(/^매주\s*/,'').replace(/\s*휴관$/,''),8);if(r)g.push(`<span>${r==='연중무휴'?'<b>연중무휴</b>':'휴무 <b>'+esc(r)+'</b>'}</span>`)}
   if(i.park){const k=/무료/.test(i.park)&&!/이후|초과|\d+분당/.test(i.park)?'무료':/불가|없음/.test(i.park)?'없음':'';if(k)g.push(`<span>주차 <b>${k}</b></span>`)}
+  const tl=tollOf(x);if(tl&&x.tr==='car')g.push(`<span>통행료 <b>${tl[0]?'약 '+wonN(tl[0]):'없음'}</b></span>`);
   return g.length?`<p class="glance">${g.join('')}</p>`:''}
 function infoHtml(x){const i=INFO[x.t];if(!i)return'';
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
@@ -753,6 +761,24 @@ function renderHidden(){const box=$('hidden-list');if(!box)return;
   box.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>setHidden(hidden.filter(t=>t!==b.dataset.t)))}
 const NEWDAYS=1;
 const isNew=x=>!!x.add&&(Date.parse(dayKey(0))-Date.parse(x.add))/864e5<NEWDAYS;
+// 기간 한정: per 글에서 시작·마감일을 읽음(x.end가 있으면 그 날짜 우선). 마감 14일 이내면 'D-N 마감', 시작 전이면 'M.D 시작'
+function perDates(x){if(x._pd!==undefined)return x._pd;const per=x.per||'',cy=+dayKey(0).slice(0,4);let s=null,e=null,m;
+  const re=/(?:(\d{4})\.)?(\d{1,2})\.(\d{1,2})\s*~\s*(?:(\d{4})\.)?(\d{1,2})\.(\d{1,2})/g;
+  while((m=re.exec(per))){const sm=+m[2],em=+m[5];let sy=m[1]?+m[1]:0,ey=m[4]?+m[4]:0;
+    if(!sy&&!ey){sy=cy;ey=em<sm?cy+1:cy}else if(!ey)ey=em<sm?sy+1:sy;else if(!sy)sy=sm>em?ey-1:ey;
+    const a=Date.UTC(sy,sm-1,+m[3]),b=Date.UTC(ey,em-1,+m[6]);if(s==null||a<s)s=a;if(e==null||b>e)e=b}
+  if(e==null&&(m=per.match(/~\s*(\d{4})\.(\d{1,2})\.(\d{1,2})/)))e=Date.UTC(+m[1],+m[2]-1,+m[3]);
+  if(e==null&&(m=per.match(/(\d{4})년\s*(\d{1,2})월/))){s=Date.UTC(+m[1],+m[2]-1,1);e=Date.UTC(+m[1],+m[2],0)}
+  if(x.end)e=Date.parse(x.end);return x._pd=e==null?null:{s,e}}
+function dueTag(x){const p=perDates(x);if(!p)return null;const t=Date.parse(dayKey(0)),left=Math.round((p.e-t)/864e5);
+  if(left<0)return{over:1};if(p.s&&p.s>t){const d=new Date(p.s);return{txt:`${d.getUTCMonth()+1}.${d.getUTCDate()} 시작`}}
+  return left<=14?{txt:left===0?'오늘 마감':`D-${left} 마감`,soon:1}:null}
+const ended=x=>!!(dueTag(x)||{}).over;
+const duePill=x=>{const d=dueTag(x);return d&&d.txt?`<span class="pill ${d.soon?'due':'soon'}">${d.txt}</span>`:''};
+// 이동 비용: data/toll.json(카카오맵 길찾기 추천 경로 통행료, 경차 50% 감면 적용), 주차는 이용 정보(info.json)
+const tollOf=(x,from)=>{const t=TOLL[x.t];return t&&t[from||st.from]};
+const wonN=n=>n.toLocaleString('ko-KR')+'원';
+function parkShort(x){const p=(INFO[x.t]||{}).park;if(!p)return'';if(/무료/.test(p)&&!/이후|초과|\d+분당/.test(p))return'무료';if(/불가|없음/.test(p))return'없음';const m=p.match(/[\d,]+원/);return m?m[0]+(/분|시간/.test(p)?'~':''):''}
 let detailOpen=false;
 function renderPlan(x){
   const t=$('ticket');
@@ -760,7 +786,7 @@ function renderPlan(x){
   const isSaved=saved.includes(x.t);
   const seasons=x.s==='all'?'사계절':x.s.split(' ').map(s=>SEASONNAME[s]).join('·');
   const mv=x.tr==='air'?dur(Math.min(x.h,x.n)):dur(x[st.from]);
-  t.innerHTML=`<div class="eyebrow">${isNew(x)?'<span class="pill new">NEW</span>':''}<span class="pill">${CATNAME[x.c]}</span><span class="pill">${esc(x.r)}</span><span class="pill">${seasons}</span>${x.ind?'<span class="pill">실내</span>':''}${x.src?'<span class="pill hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="pill hot">상대도 찜</span>':''}</div>
+  t.innerHTML=`<div class="eyebrow">${isNew(x)?'<span class="pill new">NEW</span>':''}${duePill(x)}<span class="pill">${CATNAME[x.c]}</span><span class="pill">${esc(x.r)}</span><span class="pill">${seasons}</span>${x.ind?'<span class="pill">실내</span>':''}${x.src?'<span class="pill hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="pill hot">상대도 찜</span>':''}</div>
     <h2 class="ttl">${esc(x.t)}</h2>
     <p class="pitch">${esc(x.p)}</p>
     <dl class="facts"><div><dt>${x.tr==='air'?'공항까지':'편도 이동'}</dt><dd>${mv}</dd></div><div><dt>2인 비용</dt><dd>${x.b}만원</dd></div><div><dt>기간</dt><dd>${esc(x.d)}</dd></div></dl>
@@ -816,9 +842,24 @@ function renderSaved(){
   $('partner-clear').hidden=!partner.length;
   list.forEach(x=>{const li=document.createElement('li');const b=document.createElement('button');
     const r=rank(x.t),who=r===0?'<span class="who both">둘 다</span>':r===1?'<span class="who">나</span>':'<span class="who them">상대</span>';
-    b.innerHTML=`<span>${partner.length?who:''}${esc(x.t)}</span><small>${esc(x.r)} · ${won(x.b)}</small>`;
+    const dt=dueTag(x);b.innerHTML=`<span>${partner.length?who:''}${esc(x.t)}</span><small>${dt&&dt.over?'끝남':dt&&dt.txt?dt.txt+' · ':''}${dt&&dt.over?'':esc(x.r)+' · '+won(x.b)}</small>`;
     b.onclick=()=>{st.cur=x;detailOpen=true;tab('home');renderPlan(x)};li.appendChild(b);ul.appendChild(li)});
+  renderCmp(list);
 }
+// 찜 비교: 찜한 코스를 비용·이동·실내·기간으로 나란히 (가장 싼·가까운 값 강조)
+let cmpOpen=false;
+function renderCmp(list){const btn=$('cmp-btn'),box=$('cmp');if(!btn)return;list=list.filter(x=>!ended(x));
+  btn.hidden=list.length<2;btn.textContent=cmpOpen?'비교 접기':`찜한 ${list.length}곳 나란히 비교`;box.hidden=!cmpOpen||list.length<2;if(box.hidden)return;
+  const from=st.from,fname=from==='h'?'화성':'천안';
+  const price=x=>{const p=(INFO[x.t]||{}).price;if(!p)return'';return /^무료/.test(p)?'무료':((p.match(/[\d,]+원/)||[])[0]||'')+(/[~·]/.test(p)&&!/^무료/.test(p)?'~':'')};
+  const rsv=x=>{const r=(INFO[x.t]||{}).rsv;return r&&/필수|사전|예약제|에서 예약|예약으로|예매|구매/.test(r)&&!/단체/.test(r)?'필요':r?'':''};
+  const tl=x=>{const t=tollOf(x,from);return t&&x.tr==='car'?(t[0]?wonN(t[0]):'없음'):x.tr==='car'?'':'대중교통 위주'};
+  const min=(f)=>{const v=list.map(f).filter(v=>v!=null);return v.length>1?Math.min(...v):null};
+  const lowB=min(x=>x.b),lowT=min(x=>x[from]);
+  const rows=[['2인 비용',x=>`<span class="${x.b===lowB?'lo':''}">${x.b}만원</span>`],['입장료',x=>esc(price(x))||'<span style="color:var(--muted)">확인 필요</span>'],
+    [fname+'에서',x=>`<span class="${x[from]===lowT?'lo':''}">${TRNAME[x.tr].replace('로','')} ${dur(x[from])}</span>`],['통행료',x=>esc(tl(x))],['주차',x=>esc(parkShort(x))],
+    ['실내',x=>x.ind?'실내':'야외 포함'],['기간',x=>{const d=dueTag(x);return x.per?(d&&d.txt?`<b>${d.txt}</b><br>`:'')+esc(x.per.split(' (')[0]):'상시'}],['예약',x=>rsv(x)],['일정',x=>esc(x.d)]];
+  box.innerHTML=`<div class="cmpwrap"><table class="cmp"><thead><tr><th></th>${list.map(x=>`<th>${esc(x.t)}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,f])=>`<tr><th>${k}</th>${list.map(x=>`<td>${f(x)||'<span style="color:var(--muted)">-</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">통행료는 경차 기준 편도, 빨간 글씨는 가장 싸거나 가까운 곳이에요. 빈칸은 확인된 공식 정보가 없는 곳이에요.</p>`}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(){
   const p=pool();if(!p.length){st.cur=null;renderPlan(null);return}
@@ -1005,9 +1046,9 @@ let DATA_OK=false;const DATA_ASKED={};
 function loadData(names){names=names.filter(n=>!DATA_ASKED[n]);if(!names.length)return;names.forEach(n=>DATA_ASKED[n]=1);
   Promise.all(names.map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>[n,j]))).then(rs=>{
     for(const [n,j] of rs){if(!j){DATA_ASKED[n]=0;continue}DATA_OK=true;
-      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='shop_blog'){SB=j.d}else if(n==='region_grid'){RG=j}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
-    if(names.some(n=>n==='eat'||n==='info'||n==='review_sum'||n==='shop_blog')&&st.cur)renderPlan(st.cur);if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
-readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);loadData(['eat','info','shop_blog']);
+      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='toll'){TOLL=j.d;TOLLDATE=j.date}else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='shop_blog'){SB=j.d}else if(n==='region_grid'){RG=j}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
+    if(names.some(n=>n==='eat'||n==='info'||n==='review_sum'||n==='shop_blog'||n==='toll')&&st.cur)renderPlan(st.cur);if(names.some(n=>n==='info'||n==='toll'))renderSaved();if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
+readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);loadData(['eat','info','shop_blog','toll']);$('cmp-btn').onclick=()=>{cmpOpen=!cmpOpen;renderSaved()};
 // ── 앱 꾸미기 (이름·아이콘, 이 기기에 저장)
 const ICON_COLORS=[['#C8385A','#2F6B5E'],['#2F6B5E','#C8385A'],['#2B3A67','#F2B134'],['#E8743B','#2B3A67'],['#1F1A22','#F0677F'],['#F2A7B8','#C8385A']];
 function ticketIcon(bg,dot,size=180){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),S=size;
