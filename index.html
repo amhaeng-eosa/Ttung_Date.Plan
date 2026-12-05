@@ -890,6 +890,9 @@ const HOT=[
 let SB={};const sbk=(...p)=>p.join(' ').replace(/\s+/g,' ').trim();
 const BLOG=(...p)=>{const v=SB[sbk(...p)];if(!v||!v[0])return'';const n=v[0].toLocaleString('ko-KR');return `블로그 ${n}건${v[1]?` · 한 달 ${v[1]}`:''}`};
 const BLINE=(...p)=>{const b=BLOG(...p);return b?`<small class="bl">${esc(b)}</small>`:''};
+// 지금 근처: data/region_grid.json(1.5km 격자 → '시 법정동')으로 내 위치의 동 이름을 찾아 카카오맵 검색어에 붙임
+let RG=null;function posArea(p){if(!RG||!p)return null;const r=Math.round((p[0]-RG.lat0)/RG.st),c=Math.round((p[1]-RG.lng0)/RG.st);
+  if(r<0||c<0||r>=RG.rows||c>=RG.cols)return null;const i=RG.g[r*RG.cols+c];return i>=0?RG.names[i]:null}
 const KMAP=q=>'https://map.kakao.com/link/search/'+encodeURIComponent(String(q).replace(/\s+/g,' ').trim());
 // 가게 검색어에 붙일 지역: '경기 화성시 …'→'화성시', '서울 중구 …'→'서울 중구'
 const addrArea=a=>{const t=(a||'').split(' ');if(t.length<2)return'';const em=t.slice(2,4).find(x=>/[읍면]$/.test(x));return /[시군]$/.test(t[1])?t[1]+(em?' '+em:''):t[0].replace(/특별시|광역시|특별자치시|특별자치도|도$/,'')+' '+t[1]};
@@ -931,18 +934,21 @@ function kmTo(a,b){const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r;
 function areaNow(){if(eatArea!=='지금 근처')return eatArea;if(!eatPos)return null;let best=null,bd=6;for(const [a,xy] of Object.entries(AREA_XY)){const d=kmTo(eatPos,xy);if(d<bd){bd=d;best=a}}return best}
 let eatMode=load('dateplan.mode','do'),eatArea=load('dateplan.eatArea','지금 근처'),eatCur=null;
 let eatNo=load('dateplan.eatNo',{d:'',l:[]}),eatAte=load('dateplan.eatAte',[]);
+// 커플 연결 시 상대의 '이건 싫어'(오늘)·'결정함'(최근)도 같이 반영. saves/{uid}.eatNo·eatAte
+let pEat=load('dateplan.partnerEat',{no:{d:'',l:[]},ate:[],name:''});
 const todayK=()=>dayKey(0);
 function eatPool(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};
-  const recent=new Set(eatAte.filter(a=>(Date.parse(todayK())-Date.parse(a.d))/864e5<3).map(a=>a.m));
-  let p=MENUS.filter(m=>!eatNo.l.includes(m[1])&&!recent.has(m[1])&&m!==eatCur);
+  const recent=new Set([...eatAte,...(pEat.ate||[])].filter(a=>(Date.parse(todayK())-Date.parse(a.d))/864e5<3).map(a=>a.m));
+  const pno=pEat.no&&pEat.no.d===todayK()?pEat.no.l:[];
+  let p=MENUS.filter(m=>!eatNo.l.includes(m[1])&&!pno.includes(m[1])&&!recent.has(m[1])&&m!==eatCur);
   return p.length?p:MENUS.filter(m=>m!==eatCur)}
 function mercator(lat,lng){const x=lng*20037508.34/180;const y=Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180)*20037508.34/180;return [x,y]}
 let eatPos=null;
 function eatLinks(big){if(!eatCur)return'';const m=QK[eatCur[1]]||eatCur[1].split('·')[0];
   if(eatArea==='지금 근처'){
     if(!eatPos)return `<a href="#" id="eat-locate">내 위치로 찾기</a><a href="${KMAP(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`;
-    const an=areaNow();
-    return `${big?'':`<span>${esc(m)} 더 찾기</span>`}<a href="${KMAP((an?an.replace('서울 ','')+' ':'')+m)}" target="_blank" rel="noopener">카카오맵${an?` (${esc(an.replace('서울 ',''))})`:''}</a>`}
+    const pa=posArea(eatPos),an=areaNow(),near=pa||(an&&an.replace('서울 ',''));
+    return `${big?'':`<span>${esc(m)} 더 찾기</span>`}<a href="${KMAP((near?near+' ':'')+m)}" target="_blank" rel="noopener">카카오맵${near?` (${esc(pa?pa.split(' ').pop():near)})`:''}</a>`}
   const q=encodeURIComponent(eatArea+' '+m);
   return `${big?'':`<span>${esc(eatArea.replace('서울 ',''))} ${esc(m)} 더 찾기</span>`}<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a>`}
 // 가게가 다른 목록(새로 오픈·관광공사·기사 화제)에도 있으면 배지. 이름 앞부분과 도로명 주소가 같을 때만
@@ -962,7 +968,8 @@ function renderEat(){
   const sib=MENUS.filter(m=>m[0]===eatCur[0]&&m!==eatCur).slice(0,4);
   $('eat-alt').innerHTML=sib.length?'<span>비슷한 거</span>'+sib.map(m=>`<button data-i="${MENUS.indexOf(m)}">${esc(m[1])}</button>`).join(''):'';
   $('eat-alt').querySelectorAll('button').forEach(b=>b.onclick=()=>{eatCur=MENUS[+b.dataset.i];$('eat-note').textContent='';renderEat()});
-  const ate=eatAte[0]&&eatAte[0].d===todayK()&&eatAte[0].m===eatCur[1];
+  const pAte=(pEat.ate||[]).find(a=>a.d===todayK());
+  const ate=(eatAte[0]&&eatAte[0].d===todayK()&&eatAte[0].m===eatCur[1])||(pAte&&pAte.m===eatCur[1]);
   $('eat-ok').setAttribute('aria-pressed',ate);$('eat-ok').textContent=ate?'결정함 ✓':'이걸로 결정';
   const an=areaNow(),mi=MENUS.indexOf(eatCur),sh=(an&&NEAR[an]&&NEAR[an][mi])||[];
   $('eat-links').className='m-map'+(sh.length?'':' big');$('eat-links').innerHTML=eatLinks(!sh.length);
@@ -973,16 +980,18 @@ function renderEat(){
   else if(hm){he.hidden=false;he.href=hotUrl(hm);he.target='_blank';he.rel='noopener';he.textContent=`요즘 핫한 곳: ${hm.n} · ${hm.b}`}else he.hidden=true;
   const lb=$('eat-locate');if(lb)lb.onclick=e=>{e.preventDefault();if(!navigator.geolocation){$('eat-note').textContent='이 기기에선 위치를 쓸 수 없어요. 동네를 골라 주세요.';return}
     $('eat-note').textContent='위치 확인 중…';navigator.geolocation.getCurrentPosition(p=>{eatPos=[p.coords.latitude,p.coords.longitude];$('eat-note').textContent='';renderEat()},()=>{$('eat-note').textContent='위치 권한이 없어서 동네를 골라 주세요.'},{timeout:8000,maximumAge:600000})};
-  const n=eatNo.d===todayK()?eatNo.l.length:0;
-  if(!$('eat-note').textContent||/오늘 뺀|최근 먹은/.test($('eat-note').textContent))$('eat-note').textContent=(n?`오늘 뺀 메뉴 ${n}개. `:'')+'결정한 메뉴는 3일 동안 안 나와요.'}
+  const n=new Set([...(eatNo.d===todayK()?eatNo.l:[]),...(pEat.no&&pEat.no.d===todayK()?pEat.no.l:[])]).size;
+  const who=pEat.name||'상대';
+  if(!$('eat-note').textContent||/오늘 뺀|결정한 메뉴는|오늘 .+ 골랐어요/.test($('eat-note').textContent))$('eat-note').textContent=
+    (pAte&&pAte.m!==eatCur[1]?`${who}님이 오늘 ${pAte.m}(으)로 결정했어요. `:'')+(n?`오늘 뺀 메뉴 ${n}개${pEat.no&&pEat.no.d===todayK()&&pEat.no.l.length?' (둘이 합쳐)':''}. `:'')+'결정한 메뉴는 3일 동안 안 나와요.'}
 function eatPick(p){const cnt={};eatAte.forEach(a=>{const m=MENUS.find(x=>x[1]===a.m);if(m)cnt[m[0]]=(cnt[m[0]]||0)+1});
   const w=p.map(m=>1+Math.min(cnt[m[0]]||0,3)*.4);let r=Math.random()*w.reduce((a,b)=>a+b,0);
   for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}return p[p.length-1]}
 function eatDraw(){eatCur=eatPick(eatPool());renderEat()}
-function eatSkip(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);$('eat-note').textContent='';eatDraw()}
-$('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 위 가게나 지도에서 골라 보세요.`;renderEat()};
+function eatSkip(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);$('eat-note').textContent='';eatDraw();if(typeof pushMine==='function')pushMine()}
+$('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 위 가게나 지도에서 골라 보세요.`;renderEat();if(typeof pushMine==='function')pushMine()};
 function setMode(m){eatMode=m;save('dateplan.mode',m);$('mode-do').setAttribute('aria-pressed',m==='do');$('mode-eat').setAttribute('aria-pressed',m==='eat');
-  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'이건 싫어, 다른 메뉴':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat']);setEatSub(eatSub)}}
+  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'이건 싫어, 다른 메뉴':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat','region_grid']);setEatSub(eatSub)}}
 $('mode-do').onclick=()=>setMode('do');$('mode-eat').onclick=()=>setMode('eat');
 $('eat-sub-menu').onclick=()=>setEatSub('menu');$('eat-sub-hot').onclick=()=>setEatSub('hot');
 function drawAny(){if(eatMode==='eat'){if(eatSub!=='menu'){setEatSub('menu');return}eatSkip()}else draw()}
@@ -996,7 +1005,7 @@ let DATA_OK=false;const DATA_ASKED={};
 function loadData(names){names=names.filter(n=>!DATA_ASKED[n]);if(!names.length)return;names.forEach(n=>DATA_ASKED[n]=1);
   Promise.all(names.map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>[n,j]))).then(rs=>{
     for(const [n,j] of rs){if(!j){DATA_ASKED[n]=0;continue}DATA_OK=true;
-      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='shop_blog'){SB=j.d}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
+      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='shop_blog'){SB=j.d}else if(n==='region_grid'){RG=j}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
     if(names.some(n=>n==='eat'||n==='info'||n==='review_sum'||n==='shop_blog')&&st.cur)renderPlan(st.cur);if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
 readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);loadData(['eat','info','shop_blog']);
 // ── 앱 꾸미기 (이름·아이콘, 이 기기에 저장)
@@ -1050,13 +1059,15 @@ function show(id,on){$(id).hidden=!on}
 function setStatus(t){$('sync-status').textContent=t}
 function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint32Array(8));for(const x of r)c+=a[x%a.length];return c}
 async function pushMine(){if(!sync.db||!sync.code||!sync.user)return;
-  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,hidden,name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
+  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,hidden,eatNo,eatAte:eatAte.slice(0,10),name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
 function listen(){
   if(sync.unsub)sync.unsub();
   sync.unsub=sync.db.collection(`couples/${sync.code}/saves`).onSnapshot(snap=>{
     const other=snap.docs.find(d=>d.id!==sync.user.uid);
     partner=other?(other.data().titles||[]):[];save('dateplan.partner',partner);
     partnerHidden=other?(other.data().hidden||[]):[];save('dateplan.partnerHidden',partnerHidden);renderFilters();renderHidden();
+    {const o=other?other.data():{};const nx={no:o.eatNo||{d:'',l:[]},ate:o.eatAte||[],name:o.name||''};
+     if(JSON.stringify(nx)!==JSON.stringify(pEat)){pEat=nx;save('dateplan.partnerEat',pEat);if(eatMode==='eat'&&eatSub==='menu'&&eatCur)renderEat()}}
     {let best=null;snap.docs.forEach(d=>{const a=d.data();if(a.annivAt&&(!best||a.annivAt>best.annivAt))best=a});
      if(best&&(best.anniv||null)!==anniv){anniv=best.anniv||null;save('dateplan.anniv',anniv);renderAnniv()}}
     setStatus(other?`${other.data().name||'상대'}님과 연결됨`:'상대가 코드를 입력하면 연결돼요');
