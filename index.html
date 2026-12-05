@@ -695,11 +695,11 @@ function extras(x){
   const stay=lenOf(x.d)==='1n'||lenOf(x.d)==='2n'?(abr?`<a href="https://www.google.com/maps/search/${encodeURIComponent('hotels near '+x.q[0])}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`:`<a href="https://map.naver.com/p/search/${encodeURIComponent(x.q[0]+' 숙소')}" target="_blank" rel="noopener">${esc(x.q[0])} 근처 숙소</a>`):'';
   const e=!abr&&EAT[x.t];
   const dist=d=>d?(d<1000?d+'m':(d/1000).toFixed(1)+'km'):'';
-  const kli=i=>`<li><a href="${NMAP(i.n+' '+(addrArea(i.a)||''))}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.cat,dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small></li>`;
+  const kli=i=>`<li><a href="${i.u}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.cat,dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${i.u}" target="_blank" rel="noopener">카카오맵 리뷰</a><a href="${NMAP(i.n+' '+addrArea(i.a))}" target="_blank" rel="noopener">네이버지도</a></span></li>`;
   const kk=e&&e.kakao;
-  const kakaoHtml=kk?`<div class="extra"><span class="flabel">${esc(kk.near)} 근처 음식점·카페</span><ul class="eat">${kk.food.map(kli).join('')}${kk.cafe.map(kli).join('')}</ul><div class="src">출처: 카카오 장소 검색(추천순) · 확인 ${EATCHECK}. 이름을 누르면 네이버지도에서 리뷰를 볼 수 있어요.</div></div>`:'';
+  const kakaoHtml=kk?`<div class="extra"><span class="flabel">카카오맵 · ${esc(kk.near)} 근처 음식점·카페</span><ul class="eat">${kk.food.map(kli).join('')}${kk.cafe.map(kli).join('')}</ul><div class="src">출처: 카카오맵 장소 검색(카카오 추천순) · 확인 ${EATCHECK}. 별점·리뷰는 카카오맵 리뷰 버튼에서 볼 수 있어요.</div></div>`:'';
   const tour=e&&e.items&&e.items.length?`<div class="extra"><span class="flabel">관광공사 추천 맛집</span><ul class="eat">${e.items.map(i=>{const gu=addrArea(i.a);
-    return `<li><a href="https://map.naver.com/p/search/${encodeURIComponent(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&('휴무 '+i.rest),dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
+    return `<li><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&('휴무 '+i.rest),dist(i.d)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener">카카오맵</a><a href="${NMAP(i.n+' '+gu)}" target="_blank" rel="noopener">네이버지도</a></span></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
   const eat=kakaoHtml+tour;
   return `${eat}<div class="extra"><span class="flabel">${eat?'더 찾아보기':'근처 맛집'}${stay?' · 숙소':''}</span><div class="links">${food}${cafe}${stay}</div></div>`;
 }
@@ -885,30 +885,25 @@ const HOT=[
 {n:'고고카레',q:'고고카레 명동',f:'일본 가나자와식 카레, 12월 8일 명동 오픈',m:['돈카츠'],b:'서울 명동점 (퇴계로)',u:'http://place.map.kakao.com/1684656276',from:'2026-12-08',s:['아시아투데이 기사','https://www.asiatoday.co.kr/kn/view.php?key=20261127010010808','2026-11-27'],add:'2026-12-03'},
 {n:'하이하이숯불꼬치',q:'하이하이숯불꼬치 명동',f:'중국식 숯불 꼬치',m:['양꼬치'],b:'서울 명동 1호점',u:'http://place.map.kakao.com/201615773',s:['푸드투데이 기사','https://www.foodtoday.or.kr/news/article.html?no=203192','2026-03-16'],add:'2026-12-03'},
 {n:'모헤지',q:'모헤지 종로',f:'일본식 주점',m:['이자카야'],b:'서울 종로3가',u:'http://place.map.kakao.com/1784034404',s:['아시아경제 기사','https://www.asiae.co.kr/article/2026080714592384540','2026-08-07'],add:'2026-12-03'}];
-// 지도는 네이버지도로 통일. 앱 버전 휴대폰에선 네이버지도 앱(nmap://)을 먼저 열고, 앱이 없으면 웹으로
-// NQ: 네이버 지역검색으로 확인해서 안 나오던 검색어를 나오는 검색어로 바꾼 표(data/naver_q.json, 매일 확인)
-let NQ={};const NMAP=q=>{q=String(q).replace(/\s+/g,' ').trim();return 'https://map.naver.com/p/search/'+encodeURIComponent(NQ[q]||q)};
+// 가게 링크는 카카오맵(12/5 쩡밍 결정: 데이터가 카카오라 가게 페이지가 정확히 열림). KMAP=카카오맵 검색
+const NMAP=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const KMAP=q=>'https://map.kakao.com/link/search/'+encodeURIComponent(String(q).replace(/\s+/g,' ').trim());
 // 가게 검색어에 붙일 지역: '경기 화성시 …'→'화성시', '서울 중구 …'→'서울 중구'
 const addrArea=a=>{const t=(a||'').split(' ');if(t.length<2)return'';const em=t.slice(2,4).find(x=>/[읍면]$/.test(x));return /[시군]$/.test(t[1])?t[1]+(em?' '+em:''):t[0].replace(/특별시|광역시|특별자치시|특별자치도|도$/,'')+' '+t[1]};
-const hotUrl=h=>NMAP(h.q||h.n);
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://map.naver.com/p/search/"]');
-  if(!a||!/iPhone|iPad|Android/i.test(navigator.userAgent)||!/github\.io$/.test(location.hostname))return;
-  const q=decodeURIComponent(a.pathname.split('/p/search/')[1]||'');if(!q)return;e.preventDefault();
-  const web=a.href;let gone=false;const off=()=>{if(document.hidden)gone=true};document.addEventListener('visibilitychange',off);
-  location.href='nmap://search?query='+encodeURIComponent(q)+'&appname='+encodeURIComponent(location.hostname);
-  setTimeout(()=>{document.removeEventListener('visibilitychange',off);if(!gone&&!document.hidden)window.open(web,'_blank')},1500)},true);
+const hotUrl=h=>h.u||KMAP(h.q||h.n);
+
 let eatSub=load('dateplan.eatSub','menu');
 let hotArea=load('dateplan.hotArea','동탄');
 let hotKind='all';
-const kmap=(n,area)=>NMAP(n+' '+area.replace('서울 ',''));
+const kmap=(n,area)=>KMAP(n+' '+area.replace('서울 ',''));
 function renderHot(){const t=todayK();const HA=EAT_AREAS.filter(a=>a!=='지금 근처');if(!HA.includes(hotArea))hotArea='동탄';
   $('hot-areas').innerHTML=HA.map(a=>`<button aria-pressed="${a===hotArea}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
   $('hot-areas').querySelectorAll('button').forEach(b=>b.onclick=()=>{hotArea=b.dataset.a;save('dateplan.hotArea',hotArea);renderHot()});
   const seoul=hotArea.startsWith('서울'),mine=HOT.filter(h=>seoul?!h.near:h.near),rest=HOT.filter(h=>!mine.includes(h));
   const nl=(typeof NEWEAT!=='undefined'&&NEWEAT[hotArea])||[],tl=TEAT[hotArea]||[];const fd=d=>d?d.slice(2,4)+'.'+d.slice(4,6)+'.'+d.slice(6,8):'';
-  const hrow=h=>`<div class="r"><div class="t"><a class="nm" href="${esc(hotUrl(h))}" target="_blank" rel="noopener"><b>${esc(h.n)}</b></a>${h.add===t?'<span class="badge b-hot">NEW</span>':''}${h.from&&h.from>t?`<span class="badge b-hot">${esc(h.from.slice(5).replace('-','/'))} 오픈</span>`:''}<small>${esc(h.f)}</small><small class="s">${esc(h.b)} · 출처 <a href="${esc(h.s[1])}" target="_blank" rel="noopener">${esc(h.s[0])}</a> ${esc(h.s[2].slice(2).replace(/-/g,'.'))}</small></div><a class="rt" href="${esc(hotUrl(h))}" target="_blank" rel="noopener">네이버지도 ›</a></div>`;
+  const hrow=h=>`<div class="r"><div class="t"><a class="nm" href="${esc(hotUrl(h))}" target="_blank" rel="noopener"><b>${esc(h.n)}</b></a>${h.add===t?'<span class="badge b-hot">NEW</span>':''}${h.from&&h.from>t?`<span class="badge b-hot">${esc(h.from.slice(5).replace('-','/'))} 오픈</span>`:''}<small>${esc(h.f)}</small><small class="s">${esc(h.b)} · 출처 <a href="${esc(h.s[1])}" target="_blank" rel="noopener">${esc(h.s[0])}</a> ${esc(h.s[2].slice(2).replace(/-/g,'.'))}</small></div><a class="rt" href="${esc(hotUrl(h))}" target="_blank" rel="noopener">카카오맵 ›</a></div>`;
   const nrow=h=>`<a class="r" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener"><div class="t"><b>${esc(h.n)}</b><span class="badge b-new">${esc(h.d.slice(5).replace('-','/'))} 오픈</span><small>${esc(h.c)} · ${esc(h.a)}</small></div><span class="rt">${h.m>=1000?(h.m/1000).toFixed(1)+'km':h.m+'m'}</span></a>`;
-  const trow=h=>`<div class="r"><div class="t"><a class="nm" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener"><b>${esc(h.n)}</b></a><small>${esc([h.m,h.c].filter(Boolean).join(' · '))}${h.rd?' · 쉬는 날 '+esc(h.rd):''}</small><small class="s">${esc(h.a)} · <a href="https://ktriptips.com/kor/food/${h.id}" target="_blank" rel="noopener">관광공사</a> ${fd(h.mt)}</small></div><a class="rt" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener">네이버지도 ›</a></div>`;
+  const trow=h=>`<div class="r"><div class="t"><a class="nm" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener"><b>${esc(h.n)}</b></a><small>${esc([h.m,h.c].filter(Boolean).join(' · '))}${h.rd?' · 쉬는 날 '+esc(h.rd):''}</small><small class="s">${esc(h.a)} · <a href="https://ktriptips.com/kor/food/${h.id}" target="_blank" rel="noopener">관광공사</a> ${fd(h.mt)}</small></div><a class="rt" href="${kmap(h.n,hotArea)}" target="_blank" rel="noopener">카카오맵 ›</a></div>`;
   const K=[['all','전체'],['hot','기사 화제',mine.length],['new','새로 오픈',nl.length],['tour','관광공사 추천',tl.length]];
   if(!K.some(k=>k[0]===hotKind))hotKind='all';
   $('hot-kinds').innerHTML=K.map(k=>`<button aria-pressed="${k[0]===hotKind}" data-k="${k[0]}">${k[1]}${k[2]!=null?`<i>${k[2]}</i>`:''}</button>`).join('');
@@ -923,7 +918,7 @@ function renderHot(){const t=todayK();const HA=EAT_AREAS.filter(a=>a!=='지금 �
   $('hot-list').querySelectorAll('.sec-h button').forEach(b=>b.onclick=()=>{hotKind=b.dataset.k;renderHot();$('hot-kinds').scrollIntoView({block:'nearest'})})}
 function setEatSub(v){eatSub=v;save('dateplan.eatSub',v);$('eat-sub-menu').setAttribute('aria-pressed',v==='menu');$('eat-sub-hot').setAttribute('aria-pressed',v==='hot');
   $('eat-menuview').hidden=v!=='menu';$('eat-hotview').hidden=v!=='hot';if(eatMode==='eat')$('draw').textContent=v==='hot'?'메뉴 뽑으러 가기':'이건 싫어, 다른 메뉴';if(v==='hot')renderHot();else renderEat()}
-let NEAR={},NEAR_DATE='',NNEAR={};
+let NEAR={},NEAR_DATE='';
 let TEAT={};
 const QK={'된장·김치찌개 백반':'찌개','소갈비·돼지갈비':'갈비','닭볶음탕·찜닭':'찜닭','규동·덮밥':'덮밥','팟타이·태국요리':'팟타이','멕시칸·타코':'타코','해물찜·아구찜':'아구','짜장·탕수육':'짜장','곱창·막창':'곱창','대게·킹크랩':'대게','보쌈·족발':'족발','인도 커리':'인도','전·막걸리':'막걸리','포차 안주':'안주','김밥·라볶이':'김밥'};
 let NEWEAT={},NEWEAT_DATE='';
@@ -942,11 +937,11 @@ function mercator(lat,lng){const x=lng*20037508.34/180;const y=Math.log(Math.tan
 let eatPos=null;
 function eatLinks(big){if(!eatCur)return'';const m=eatCur[1].split('·')[0];
   if(eatArea==='지금 근처'){
-    if(!eatPos)return `<a href="#" id="eat-locate">내 위치로 찾기</a><a href="${NMAP(m)}" target="_blank" rel="noopener">네이버지도에서 검색</a>`;
+    if(!eatPos)return `<a href="#" id="eat-locate">내 위치로 찾기</a><a href="${KMAP(m)}" target="_blank" rel="noopener">카카오맵에서 검색</a>`;
     const [x,y]=mercator(eatPos[0],eatPos[1]);
-    return `${big?'':`<span>${esc(m)} 더 찾기</span>`}<a href="${NMAP(m)}?c=${x.toFixed(1)},${y.toFixed(1)},15,0,0,0,dh" target="_blank" rel="noopener">네이버지도${big?' (내 근처)':''}</a>`}
+    return `${big?'':`<span>${esc(m)} 더 찾기</span>`}<a href="${NMAP(m)}?c=${x.toFixed(1)},${y.toFixed(1)},15,0,0,0,dh" target="_blank" rel="noopener">네이버지도${big?' (내 근처)':''}</a><a href="${KMAP(m)}" target="_blank" rel="noopener">카카오맵</a>`}
   const q=encodeURIComponent(eatArea+' '+m);
-  return `${big?'':`<span>${esc(eatArea.replace('서울 ',''))} ${esc(m)} 더 찾기</span>`}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도</a>`}
+  return `${big?'':`<span>${esc(eatArea.replace('서울 ',''))} ${esc(m)} 더 찾기</span>`}<a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도</a>`}
 // 가게가 다른 목록(새로 오픈·관광공사·기사 화제)에도 있으면 배지. 이름 앞부분과 도로명 주소가 같을 때만
 const nkey=x=>(x||'').split(' ')[0].replace(/\(.*?\)/g,'').replace(/점$/,'');
 function shopBadges(x,area){const k=nkey(x[0]),ad=x[3]||'',out=[];if(k.length<2)return'';
@@ -966,10 +961,9 @@ function renderEat(){
   $('eat-alt').querySelectorAll('button').forEach(b=>b.onclick=()=>{eatCur=MENUS[+b.dataset.i];$('eat-note').textContent='';renderEat()});
   const ate=eatAte[0]&&eatAte[0].d===todayK()&&eatAte[0].m===eatCur[1];
   $('eat-ok').setAttribute('aria-pressed',ate);$('eat-ok').textContent=ate?'결정함 ✓':'이걸로 결정';
-  const an=areaNow(),mi=MENUS.indexOf(eatCur),nv=(an&&NNEAR[an]&&NNEAR[an][mi])||[];
-  const sh=nv.length?nv.slice(0,3).map(r=>[r[0],r[1],0,r[2],r[5]]):((an&&NEAR[an]&&NEAR[an][mi])||[]);
+  const an=areaNow(),mi=MENUS.indexOf(eatCur),sh=(an&&NEAR[an]&&NEAR[an][mi])||[];
   $('eat-links').className='m-map'+(sh.length?'':' big');$('eat-links').innerHTML=eatLinks(!sh.length);
-  $('eat-shops').innerHTML=sh.length?`<div class="sec-h" style="margin-top:0"><span>${esc(an)}${eatArea==='지금 근처'?' (가까운 동네)':''} · ${nv.length?'네이버 리뷰 많은 순':'카카오맵 검색'} 상위 ${sh.length}곳</span></div><div class="r-list">`+sh.map(x=>`<a class="r" href="${NMAP(x[0]+' '+an.replace('서울 ',''))}" target="_blank" rel="noopener"><div class="t"><b>${esc(x[0])}</b>${shopBadges(x,an)}<small>${esc(x[1])} · ${esc(x[3])}</small></div><span class="rt">${x[4]>=1000?(x[4]/1000).toFixed(1)+'km':x[4]+'m'}</span></a>`).join('')+'</div>':'';
+  $('eat-shops').innerHTML=sh.length?`<div class="sec-h" style="margin-top:0"><span>${esc(an)}${eatArea==='지금 근처'?' (가까운 동네)':''} · 카카오맵 검색 상위 ${sh.length}곳</span></div><div class="r-list">`+sh.map(x=>`<a class="r" href="https://place.map.kakao.com/${x[2]}" target="_blank" rel="noopener"><div class="t"><b>${esc(x[0])}</b>${shopBadges(x,an)}<small>${esc(x[1])} · ${esc(x[3])}</small></div><span class="rt">${x[4]>=1000?(x[4]/1000).toFixed(1)+'km':x[4]+'m'}</span></a>`).join('')+'</div>':'';
   const hm=HOT.filter(h=>h.m.includes(eatCur[1])).sort((a,b)=>(b.near||0)-(a.near||0))[0],he=$('eat-hot');
   const kw=(QK[eatCur[1]]||eatCur[1].split('·')[0]),tm=an&&(TEAT[an]||[]).find(t=>(t.m+' '+t.n).includes(kw));
   if(!hm&&tm){he.hidden=false;he.href='https://ktriptips.com/kor/food/'+tm.id;he.target='_blank';he.rel='noopener';he.textContent=`관광공사 소개 맛집: ${tm.n}${tm.m?' · '+tm.m:''}`}
@@ -985,7 +979,7 @@ function eatDraw(){eatCur=eatPick(eatPool());renderEat()}
 function eatSkip(){if(eatNo.d!==todayK())eatNo={d:todayK(),l:[]};if(eatCur&&!eatNo.l.includes(eatCur[1]))eatNo.l.push(eatCur[1]);save('dateplan.eatNo',eatNo);$('eat-note').textContent='';eatDraw()}
 $('eat-ok').onclick=()=>{if(!eatCur)return;eatAte=[{m:eatCur[1],d:todayK()},...eatAte.filter(a=>a.m!==eatCur[1])].slice(0,30);save('dateplan.eatAte',eatAte);$('eat-note').textContent=`${eatCur[1]}(으)로 결정! 위 가게나 지도에서 골라 보세요.`;renderEat()};
 function setMode(m){eatMode=m;save('dateplan.mode',m);$('mode-do').setAttribute('aria-pressed',m==='do');$('mode-eat').setAttribute('aria-pressed',m==='eat');
-  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'이건 싫어, 다른 메뉴':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat','naver_near']);setEatSub(eatSub)}}
+  $('do-view').hidden=m!=='do';$('eat-view').hidden=m!=='eat';$('draw').textContent=m==='eat'?'이건 싫어, 다른 메뉴':'다른 코스 뽑기';if(m==='eat'){loadData(['near','teat','neweat']);setEatSub(eatSub)}}
 $('mode-do').onclick=()=>setMode('do');$('mode-eat').onclick=()=>setMode('eat');
 $('eat-sub-menu').onclick=()=>setEatSub('menu');$('eat-sub-hot').onclick=()=>setEatSub('hot');
 function drawAny(){if(eatMode==='eat'){if(eatSub!=='menu'){setEatSub('menu');return}eatSkip()}else draw()}
@@ -999,9 +993,9 @@ let DATA_OK=false;const DATA_ASKED={};
 function loadData(names){names=names.filter(n=>!DATA_ASKED[n]);if(!names.length)return;names.forEach(n=>DATA_ASKED[n]=1);
   Promise.all(names.map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>[n,j]))).then(rs=>{
     for(const [n,j] of rs){if(!j){DATA_ASKED[n]=0;continue}DATA_OK=true;
-      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='naver_near'){NNEAR=j.d}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
-    if(names.some(n=>n==='eat'||n==='info'||n==='review_sum'||n==='naver_q')&&st.cur)renderPlan(st.cur);if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
-readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);loadData(['eat','info','naver_q']);
+      if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
+    if(names.some(n=>n==='eat'||n==='info'||n==='review_sum')&&st.cur)renderPlan(st.cur);if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
+readShare();renderFilters();renderSaved();draw();loadWx();setMode(eatMode);loadData(['eat','info']);
 // ── 앱 꾸미기 (이름·아이콘, 이 기기에 저장)
 const ICON_COLORS=[['#C8385A','#2F6B5E'],['#2F6B5E','#C8385A'],['#2B3A67','#F2B134'],['#E8743B','#2B3A67'],['#1F1A22','#F0677F'],['#F2A7B8','#C8385A']];
 function ticketIcon(bg,dot,size=180){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),S=size;
