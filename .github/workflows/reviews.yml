@@ -1,0 +1,33 @@
+name: Reviews
+
+on:
+  schedule:
+    - cron: '37 22 * * 1,4'   # 월·목 07:37 KST
+  workflow_dispatch:
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Naver blog reviews
+        run: python3 .github/scripts/reviews.py
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      - name: Commit if changed
+        run: |
+          git add data/reviews.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reviews $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push
