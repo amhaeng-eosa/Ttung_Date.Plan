@@ -50,8 +50,27 @@ for q in NEWS_Q:
             news[k] = {"t": t, "u": it.get("originallink") or it.get("link"), "d": d.strftime("%Y-%m-%d"), "q": q}
     time.sleep(0.2)
 
+# 1b) 데이트 코스 후보 뉴스: 브랜드·기업 전시, 쇼핑몰 전시, 새 명소(맛집 외)
+SPOT_Q = ['브랜드 전시 개막 서울', '자동차 전시 무료 관람', '디자인 전시 개막 성수', '팝업스토어 오픈 성수', '팝업스토어 더현대 서울',
+          '스타필드 전시', '스타필드 팝업', '롯데월드몰 팝업', '코엑스 전시 개막', '신세계 팝업 전시', '쇼룸 오픈 전시',
+          '미디어아트 전시 개막', '전망대 새단장', '서울 새 명소 개장', '한강 새 명소', '경기도 새 명소 개장', '수원 전시 개막', '천안 전시 개막',
+          '무료 전시 서울 12월', '체험 전시 오픈']
+SPOT = re.compile(r'전시|팝업|개막|개장|오픈|쇼룸|미디어아트|전망대|체험|명소|페스티벌|축제')
+spots = {}
+for q in SPOT_Q:
+    j = call("/search/v1/news", {"query": q, "display": 50, "sort": "date"})
+    for it in (j or {}).get("items", []):
+        t = clean(it.get("title"))
+        try: d = parsedate_to_datetime(it["pubDate"]).astimezone(KST)
+        except Exception: continue
+        if d < now - timedelta(days=21) or not SPOT.search(t) or FOOD.search(t): continue
+        k = re.sub(r"\W", "", t)[:40]
+        if k not in spots:
+            spots[k] = {"t": t, "u": it.get("originallink") or it.get("link"), "d": d.strftime("%Y-%m-%d"), "q": q}
+    time.sleep(0.2)
+
 # 2) 블로그 화제 글
-DISC_Q = ['서울 데이트 핫플', '성수 팝업 데이트', '서울 전시 데이트 추천', '웨이팅 맛집 오픈', '1호점 오픈런 후기', '강남역 신상 맛집', '수원 데이트 신상', '천안 데이트 신상']
+DISC_Q = ['서울 데이트 핫플', '성수 팝업 데이트', '서울 전시 데이트 추천', '웨이팅 맛집 오픈', '1호점 오픈런 후기', '강남역 신상 맛집', '수원 데이트 신상', '천안 데이트 신상', '경기 데이트 전시 추천', '하남 스타필드 데이트', '서울 새로 생긴 데이트 코스']
 disc = []
 for q in DISC_Q:
     j = call("/search/v1/blog", {"query": q, "display": 50, "sort": "date"})
@@ -87,8 +106,9 @@ for i in range(0, len(names), 5):
 
 out = {"source": "NAVER API HUB (검색·데이터랩)", "fetched": now.strftime("%Y-%m-%d %H:%M KST"), "calls": calls,
        "news": sorted(news.values(), key=lambda x: x["d"], reverse=True)[:150],
+       "spots": sorted(spots.values(), key=lambda x: x["d"], reverse=True)[:150],
        "discover": sorted(disc, key=lambda x: x["d"], reverse=True)[:150],
        "watch": dict(sorted(watch.items(), key=lambda kv: -kv[1]["n14"])), "trend": trend}
 os.makedirs("data", exist_ok=True)
 json.dump(out, open("data/naver.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-print("naver saved: news", len(out["news"]), "discover", len(out["discover"]), "watch", len(watch), "trend", len(trend), "calls", calls)
+print("naver saved: news", len(out["news"]), "spots", len(out["spots"]), "discover", len(out["discover"]), "watch", len(watch), "trend", len(trend), "calls", calls)
