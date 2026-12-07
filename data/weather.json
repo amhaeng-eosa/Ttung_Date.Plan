@@ -1,7 +1,7 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261207 0500",
-"fetched": "2026-12-07 07:04 KST",
+"base": "20261207 2000",
+"fetched": "2026-12-07 21:05 KST",
 "regions": {
 "서울": {
 "city": "서울",
@@ -10,16 +10,16 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 10,
-"tmax": 12,
+"tmin": 9,
+"tmax": 10,
 "dust": "좋음"
 },
 "2026-12-08": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 8,
-"tmax": 10,
+"tmin": 7,
+"tmax": 9,
 "dust": "좋음"
 },
 "2026-12-09": {
@@ -27,7 +27,8 @@
 "pop": 60,
 "wet": true,
 "tmin": 4,
-"tmax": 8
+"tmax": 7,
+"dust": "좋음"
 },
 "2026-12-10": {
 "text": "비",
@@ -35,6 +36,13 @@
 "wet": true,
 "tmin": 3,
 "tmax": 6
+},
+"2026-12-11": {
+"text": "맑음",
+"pop": 10,
+"wet": false,
+"tmin": 3,
+"tmax": 8
 }
 }
 },
@@ -45,16 +53,16 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 10,
-"tmax": 13,
+"tmin": 9,
+"tmax": 10,
 "dust": "좋음"
 },
 "2026-12-08": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 9,
-"tmax": 10,
+"tmin": 8,
+"tmax": 9,
 "dust": "좋음"
 },
 "2026-12-09": {
@@ -62,14 +70,22 @@
 "pop": 60,
 "wet": true,
 "tmin": 4,
-"tmax": 9
+"tmax": 8,
+"dust": "좋음"
 },
 "2026-12-10": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
+"tmin": 3,
 "tmax": 7
+},
+"2026-12-11": {
+"text": "맑음",
+"pop": 20,
+"wet": false,
+"tmin": 3,
+"tmax": 9
 }
 }
 },
@@ -81,7 +97,50 @@
 "pop": 60,
 "wet": true,
 "tmin": 10,
-"tmax": 14,
+"tmax": 10,
+"dust": "좋음"
+},
+"2026-12-08": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 7,
+"tmax": 11,
+"dust": "좋음"
+},
+"2026-12-09": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 4,
+"tmax": 7,
+"dust": "좋음"
+},
+"2026-12-10": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 3,
+"tmax": 7
+},
+"2026-12-11": {
+"text": "맑음",
+"pop": 10,
+"wet": false,
+"tmin": 3,
+"tmax": 9
+}
+}
+},
+"천안·아산": {
+"city": "천안",
+"days": {
+"2026-12-07": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 11,
+"tmax": 12,
 "dust": "좋음"
 },
 "2026-12-08": {
@@ -97,47 +156,20 @@
 "pop": 60,
 "wet": true,
 "tmin": 5,
-"tmax": 8
+"tmax": 8,
+"dust": "좋음"
 },
 "2026-12-10": {
 "text": "비",
 "pop": 60,
 "wet": true,
 "tmin": 4,
-"tmax": 8
-}
-}
+"tmax": 7
 },
-"천안·아산": {
-"city": "천안",
-"days": {
-"2026-12-07": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 11,
-"tmax": 14,
-"dust": "좋음"
-},
-"2026-12-08": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 8,
-"tmax": 12,
-"dust": "좋음"
-},
-"2026-12-09": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 5,
-"tmax": 9
-},
-"2026-12-10": {
-"text": "비",
-"pop": 60,
-"wet": true,
+"2026-12-11": {
+"text": "맑음",
+"pop": 10,
+"wet": false,
 "tmin": 4,
 "tmax": 8
 }
@@ -150,8 +182,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 11,
-"tmax": 14,
+"tmin": 10,
+"tmax": 11,
 "dust": "좋음"
 },
 "2026-12-08": {
@@ -159,15 +191,16 @@
 "pop": 60,
 "wet": true,
 "tmin": 7,
-"tmax": 10,
+"tmax": 9,
 "dust": "좋음"
 },
 "2026-12-09": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 5,
-"tmax": 7
+"tmin": 4,
+"tmax": 7,
+"dust": "좋음"
 },
 "2026-12-10": {
 "text": "비",
@@ -175,6 +208,13 @@
 "wet": true,
 "tmin": 4,
 "tmax": 9
+},
+"2026-12-11": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": 4,
+"tmax": 8
 }
 }
 },
@@ -182,11 +222,11 @@
 "city": "대전",
 "days": {
 "2026-12-07": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 12,
-"tmax": 15,
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": 13,
+"tmax": 13,
 "dust": "좋음"
 },
 "2026-12-08": {
@@ -194,7 +234,7 @@
 "pop": 60,
 "wet": true,
 "tmin": 9,
-"tmax": 13,
+"tmax": 12,
 "dust": "좋음"
 },
 "2026-12-09": {
@@ -202,7 +242,8 @@
 "pop": 60,
 "wet": true,
 "tmin": 5,
-"tmax": 9
+"tmax": 9,
+"dust": "좋음"
 },
 "2026-12-10": {
 "text": "비",
@@ -210,6 +251,13 @@
 "wet": true,
 "tmin": 4,
 "tmax": 8
+},
+"2026-12-11": {
+"text": "구름많음",
+"pop": 30,
+"wet": false,
+"tmin": 4,
+"tmax": 9
 }
 }
 },
@@ -220,8 +268,8 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 8,
-"tmax": 11
+"tmin": 9,
+"tmax": 10
 },
 "2026-12-08": {
 "text": "비",
@@ -241,8 +289,15 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 2,
-"tmax": 4
+"tmin": 3,
+"tmax": 5
+},
+"2026-12-11": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 3,
+"tmax": 9
 }
 }
 },
@@ -253,7 +308,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 14,
+"tmin": 16,
 "tmax": 17,
 "dust": "좋음"
 },
@@ -262,7 +317,7 @@
 "pop": 60,
 "wet": true,
 "tmin": 13,
-"tmax": 17,
+"tmax": 16,
 "dust": "좋음"
 },
 "2026-12-09": {
@@ -270,14 +325,22 @@
 "pop": 60,
 "wet": true,
 "tmin": 10,
-"tmax": 13
+"tmax": 13,
+"dust": "좋음"
 },
 "2026-12-10": {
-"text": "비",
-"pop": 60,
-"wet": true,
+"text": "흐림",
+"pop": 30,
+"wet": false,
 "tmin": 9,
 "tmax": 13
+},
+"2026-12-11": {
+"text": "맑음",
+"pop": 10,
+"wet": false,
+"tmin": 8,
+"tmax": 14
 }
 }
 },
@@ -289,7 +352,7 @@
 "pop": 60,
 "wet": true,
 "tmin": 14,
-"tmax": 18,
+"tmax": 14,
 "dust": "좋음"
 },
 "2026-12-08": {
@@ -297,7 +360,7 @@
 "pop": 30,
 "wet": false,
 "tmin": 10,
-"tmax": 14,
+"tmax": 13,
 "dust": "좋음"
 },
 "2026-12-09": {
@@ -305,14 +368,22 @@
 "pop": 60,
 "wet": true,
 "tmin": 7,
-"tmax": 10
+"tmax": 10,
+"dust": "좋음"
 },
 "2026-12-10": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 6,
+"tmin": 7,
 "tmax": 10
+},
+"2026-12-11": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": 5,
+"tmax": 9
 }
 }
 },
@@ -320,11 +391,11 @@
 "city": "제주",
 "days": {
 "2026-12-07": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 18,
-"tmax": 24,
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": 16,
+"tmax": 17,
 "dust": "좋음"
 },
 "2026-12-08": {
@@ -332,7 +403,7 @@
 "pop": 30,
 "wet": false,
 "tmin": 12,
-"tmax": 18,
+"tmax": 16,
 "dust": "좋음"
 },
 "2026-12-09": {
@@ -340,7 +411,8 @@
 "pop": 60,
 "wet": true,
 "tmin": 12,
-"tmax": 14
+"tmax": 14,
+"dust": "좋음"
 },
 "2026-12-10": {
 "text": "비",
@@ -348,6 +420,13 @@
 "wet": true,
 "tmin": 11,
 "tmax": 14
+},
+"2026-12-11": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": 10,
+"tmax": 12
 }
 }
 }
