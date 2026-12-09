@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1</script>
+<script>window.FB_LAZY=1;window.APP_VER="bda4fb7d51"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -1233,8 +1233,18 @@ function startSync(){const go=()=>{initSync();if(window.firebase&&firebase.auth)
   const L=['firebase-app-compat','firebase-auth-compat','firebase-firestore-compat'];let i=0;
   const next=()=>{if(i>=L.length)return go();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/firebase@10.12.2/'+L[i++]+'.js';sc.onload=next;document.head.appendChild(sc)};next()}
 if(document.readyState==='complete')setTimeout(startSync,300);else addEventListener('load',()=>setTimeout(startSync,300));
-// 오프라인 저장: 앱 버전에서만 서비스 워커 등록
-if(window.FB_LAZY&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// 오프라인 저장: 앱 버전에서만 서비스 워커 등록. 새 워커가 자리 잡으면 한 번 새로고침해서 바로 새 버전으로
+if(window.FB_LAZY&&'serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+}
+// 업데이트 안내: 지난번에 연 버전과 다르면 한 번 알려 줌(앱 버전만)
+if(window.APP_VER)addEventListener('load',()=>setTimeout(()=>{let prev=null;try{prev=localStorage.getItem('dateplan.ver');localStorage.setItem('dateplan.ver',window.APP_VER)}catch(e){}
+  if(!prev||prev===window.APP_VER)return;
+  const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const n=P.filter(x=>x.add===today).length;
+  const d=CHECKED.slice(5).replace('-','.').replace(/^0/,'').replace('.0','.');
+  toast(`✨ 앱이 업데이트됐어요 · ${d} 기준`+(n?` · 오늘 새 코스 ${n}개`:''));clearTimeout(undoTimer);undoTimer=setTimeout(()=>$('toast').hidden=true,6000)},600));
 </script>
 
 </body>
