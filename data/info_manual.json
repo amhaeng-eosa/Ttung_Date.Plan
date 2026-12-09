@@ -573,5 +573,34 @@
     "2026-12-09"
    ]
   ]
+ },
+ "두산갤러리 《월트와 더그》 + 대학로 산책": {
+  "price": "무료",
+  "s": [
+   [
+    "서울시 문화행사 정보",
+    "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160477&menuNo=200009",
+    "2026-12-08",
+    "2026-12-10"
+   ],
+   [
+    "두산갤러리",
+    "https://www.doosangallery.com/kr/exhibitions/detail/239",
+    "2026-12-08",
+    "2026-12-10"
+   ]
+  ]
+ },
+ "신사 재즈클럽 그루브 크리스마스 재즈 공연": {
+  "price": "1인 15,000원",
+  "hours": "2026.12.23 하루",
+  "s": [
+   [
+    "서울시 문화행사 정보",
+    "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160479&menuNo=200008",
+    "2026-12-09",
+    "2026-12-10"
+   ]
+  ]
  }
 }
