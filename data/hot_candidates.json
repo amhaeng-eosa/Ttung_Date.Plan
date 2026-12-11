@@ -50,13 +50,6 @@
  },
  {
   "k": "news",
-  "t": "BBQ, 아프리카로 K치킨 영토 확장… 내달 에티오피아 1호점 (파이낸셜뉴스)",
-  "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBEX1FQbnZtZ0lUbmhKSFI2NF9CQWVVLThQaEc2bW1CVnIwMkdGSWpMMVdSOE42SzgwZ1RTYjMyZGxSOUFYWlF5R2ExMGdoLWVuNG0taDMxSTRFQQ?oc=5",
-  "d": "2026-12-07",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
   "t": "프리미엄 아이스크림 벤슨, 서울시청 인근 30호점 오픈...\"내년 100개 가맹점 확장\" (머니투데이)",
   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCZnVrdTl3NWl3Y1NwbGpGR3ZYblhOdHJvY1NQX1dKaE56WmdaQjJtaFF5bHFfYzJkTl90VGdKUGFXLVY0NU5VNW81eml0amtucFFhUFBrcDhBWU43c0pETmhjY1F6MFc5dXfSAW9BVV95cUxNcGFNaEtPMlFPQ2dxb2hzZEFQYmZFaDhGQXN1UzRBeE9jQ0dSVHczcC02UkhFam9MRzY0Um9hcjR6dkVna1doaTJZYXFBMDJaQVpMSUVmV1hXNHBjNkx3ZzJaRmNzZGxCOTY1aEs5S0k?oc=5",
   "d": "2026-12-07",
@@ -148,22 +141,15 @@
  },
  {
   "k": "news",
-  "t": "CJ푸드빌, 라이트밀 신규 브랜드 '커먼이츠' 강남역 1호점 3일 오픈 (위키트리)",
-  "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1pU3dubUZwdXBFaVNsajR5eFhacE5GYUptLTBjeTZnSkZsR0VRZWxtcEFibWdnV0dMa3NQS1A4amZ4c2k1eEZobjBEd2JVcGlTSDZ4VUVn?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, '커먼이츠' 강남 오픈…\"일상서 즐기는 건강한 한끼\" (문화저널21)",
-  "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE93UEZzNDBHOVRpbUlCYU1Ma3FqdEZjVmlKRmFTdTcwOGlFVzFaQ3ZQd0dHU1pTLWVYSUhwa3lFQlVfWUcxTWZrT0llTWZ1VDF6Q3U1b0Y1OUc2VWZEWVh2ajVXR2Rnb0E?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
   "t": "[현장] 오후까지 든든하게, 회의 전엔 빠르게...CJ푸드빌 '커먼이츠' 첫선 (우먼타임스)",
   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zZkZiYjVaZjZjNFRGNWlsWk9kVE5TS1lXSDF1QlcwNDhJRUFLcnVzdnI3cjk2UEkteXV2SDhNVUQtb3licUpycjVNMUdkcXZoT1lDUFJNZzdHZXBaNGoydjBORkY3UlBEQTZmYlF4RXPSAXRBVV95cUxPaFdMa25DbGRCVUNrR29RVk1wRnQ4NXZnZkJhcE95LVhJRWNxbndXNlFyVnV2aENGb3BEWm55eTFMQkdWVW02d3NVSUFBU3Y4N1FVbW1mOGdzLVk4OXljdlhLdVJHZ0JoM0xxSjczTlRpbkdGbg?oc=5",
+  "d": "2026-12-02",
+  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+ },
+ {
+  "k": "news",
+  "t": "CJ푸드빌, 라이트밀 신규 브랜드 '커먼이츠' 강남역 1호점 3일 오픈 (위키트리)",
+  "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1pU3dubUZwdXBFaVNsajR5eFhacE5GYUptLTBjeTZnSkZsR0VRZWxtcEFibWdnV0dMa3NQS1A4amZ4c2k1eEZobjBEd2JVcGlTSDZ4VUVn?oc=5",
   "d": "2026-12-02",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
@@ -178,20 +164,6 @@
   "k": "news",
   "t": "'CJ 웰니스' 시험대 오른 커먼이츠 1호점…버거와 포케 사이 '1만원대 점... (네이버 뉴스)",
   "u": "https://www.newspim.com/news/view/20261202001147",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 강남역서 웰니스 간편식 승부수…‘커먼이츠’ 첫선 (네이버 뉴스)",
-  "u": "https://www.fntimes.com/html/view.php?ud=202612021502402996923defd0cc_18",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "\"간편하면서도 건강한 한끼\"…CJ푸드빌, 강남역서 '커먼이츠' 첫선 [현장... (네이버 뉴스)",
-  "u": "https://www.sisaon.co.kr/news/articleView.html?idxno=206617",
   "d": "2026-12-02",
   "c": "원문 기사 주소"
  },
@@ -218,15 +190,15 @@
  },
  {
   "k": "news",
-  "t": "CJ푸드빌, 라이트밀 신규 브랜드 '커먼이츠' 강남역 1호점 3일 오픈 (네이버 뉴스)",
-  "u": "https://www.wikitree.co.kr/articles/1179762",
+  "t": "CJ푸드빌, 강남역서 웰니스 간편식 승부수…‘커먼이츠’ 첫선 (네이버 뉴스)",
+  "u": "https://www.fntimes.com/html/view.php?ud=202612021502402996923defd0cc_18",
   "d": "2026-12-02",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "﻿﻿CJ푸드빌, '커먼이츠' 강남 오픈…\"일상서 즐기는 건강한 한끼\" (네이버 뉴스)",
-  "u": "https://www.mhj21.com/news/articleView.html?idxno=255106",
+  "t": "\"간편하면서도 건강한 한끼\"…CJ푸드빌, 강남역서 '커먼이츠' 첫선 [현장... (네이버 뉴스)",
+  "u": "https://www.sisaon.co.kr/news/articleView.html?idxno=206617",
   "d": "2026-12-02",
   "c": "원문 기사 주소"
  },
@@ -269,6 +241,20 @@
   "k": "news",
   "t": "[르포] 저당 빵에 단백질 38g···커먼이츠 강남역 1호점의 '건강한 한... (네이버 뉴스)",
   "u": "https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308230",
+  "d": "2026-12-02",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "CJ푸드빌, 라이트밀 신규 브랜드 '커먼이츠' 강남역 1호점 3일 오픈 (네이버 뉴스)",
+  "u": "https://www.wikitree.co.kr/articles/1179762",
+  "d": "2026-12-02",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "﻿﻿CJ푸드빌, '커먼이츠' 강남 오픈…\"일상서 즐기는 건강한 한끼\" (네이버 뉴스)",
+  "u": "https://www.mhj21.com/news/articleView.html?idxno=255106",
   "d": "2026-12-02",
   "c": "원문 기사 주소"
  },
@@ -358,15 +344,15 @@
  },
  {
   "k": "news",
-  "t": "일본 주얼리 브랜드 아가트, 신세계백화점 사우스시티에 국내 첫 매장 오픈 (뉴스플릭스)",
-  "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9KZ25wdGVJQzlTaWVwY1RpY0JXS1pBRGEteE1TYVVOcVIzVVhmZU5MUTlBQ2hpMTVVZE82eXgzZXVCNjBMNnplYzFsZnpTQ0pWYWZpdFI4d0FnTFVoUDMzTFpmTFRvZWVIZUY2bA?oc=5",
+  "t": "일본 주얼리 브랜드 ‘아가트’, 신세계 사우스시티 오픈 (내외경제TV)",
+  "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9OUUNfOWVwZndILVNGMWlSUm12M1Z4THNSN2NFcW5JN1VoUEVPSWhfMnFtTXhtSnZ2NXZLYjN5bVhMb2ZIUmdXX2VNdjZsN0hBbDJ5eEp6SC0xYm5UMW00eFV5b2VndFFTQ09N?oc=5",
   "d": "2026-11-13",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
  {
   "k": "news",
-  "t": "일본 주얼리 브랜드 ‘아가트’, 신세계 사우스시티 오픈 (내외경제TV)",
-  "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9OUUNfOWVwZndILVNGMWlSUm12M1Z4THNSN2NFcW5JN1VoUEVPSWhfMnFtTXhtSnZ2NXZLYjN5bVhMb2ZIUmdXX2VNdjZsN0hBbDJ5eEp6SC0xYm5UMW00eFV5b2VndFFTQ09N?oc=5",
+  "t": "일본 주얼리 브랜드 아가트, 신세계백화점 사우스시티에 국내 첫 매장 오픈 (뉴스플릭스)",
+  "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9KZ25wdGVJQzlTaWVwY1RpY0JXS1pBRGEteE1TYVVOcVIzVVhmZU5MUTlBQ2hpMTVVZE82eXgzZXVCNjBMNnplYzFsZnpTQ0pWYWZpdFI4d0FnTFVoUDMzTFpmTFRvZWVIZUY2bA?oc=5",
   "d": "2026-11-13",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
@@ -379,31 +365,45 @@
  },
  {
   "k": "blog",
-  "t": "스타벅스 헬로키티 리유저블컵 품절 대란🎀 오픈런까지 벌어진 이유는?｜스타벅스 인스타그램 마케팅 분석",
-  "u": "https://blog.naver.com/ming-a_a/224511905262",
-  "d": "2026-12-11",
-  "c": "앞 1호점을 열 때만 해도 스타벅스는 &#39;미국 커피 문화&#39;를 상징하는 브랜드였어요. 그런 스타벅스가 30년 가까이 지나서 남산타워에서 누룽지 라떼를 팔고 있어요 😮 ​ PART 2. 스타벅스 인스타그램 콘텐츠 3개 분석 🔍 ※ 게시물별 좋아요 수는 2026년 12월 10일 "
+  "t": "교토 이노다커피 메뉴 3대 커피 웨이팅 3분",
+  "u": "https://blog.naver.com/sinhyunarr/224513150499",
+  "d": "2026-12-12",
+  "c": "다녀왔습니다. 한국사람들이 많이 찾는 이노다커피와 스마트커피 모두 커피보다&lt;프렌치 토스트가 맛있다는 후기가 많은 게 신기했어요. ​ ​ ​ 교토 3대 커피...이노다 커피 본점 Inoda 오가와 커피 본점 Ogawa 마에다 커피 본점 Maeda 1940년 오픈. 교토 킷사텐&#39"
  },
  {
   "k": "blog",
-  "t": "송리단길 태국음식 '서보'…대사관 셰프의 족발덮밥·새우국밥, 별관 웨이팅 팁까지",
-  "u": "https://dkdlfkdleo.tistory.com/690",
-  "d": "2026-12-11",
-  "c": "것도 한국 입맛에 맞춘 부분입니다. 송리단길 산책과 함께 식사 후 동선도 짜기 좋습니다. 서보에서 석촌호수까지 걸어서 10분 안쪽이라, 밥을 먹고 호수를 한...움직이시는 걸 추천해요. 가기 전에 챙기면 좋은 것 오픈 시간인 11시 30분에 맞춰 도착하면 첫 순서로 들어갈 확률이 높습니"
+  "t": "수성구 맛집 카페동이1호점에서 엄마집밥 먹고 온 기분을 아시려나요?",
+  "u": "https://blog.naver.com/pinkrala/224513049118",
+  "d": "2026-12-12",
+  "c": "고사리비빔밥상이 나왔네요^^ 들어섰을 때 처음 본 풍경 카페동이 1호점은 1층은 넓게 오픈 주방이 되어 있고 테이블이 2인 테이블 2개 정도 있구요 ​ 다른...금방 만석 ​ 이 느낌 무엇? 이 맛집 느낌 ㅎㅎ 평일 점심시간 만석 및 웨이팅 이렇게 자리마다 꽉 찼는데 또 식사하시고 금방"
  },
  {
   "k": "blog",
   "t": "한때 오픈런 줄 세우던 파이브가이즈, 결국 이런 소문까지 터졌다는데",
   "u": "https://blog.naver.com/bittna80/224512249298",
   "d": "2026-12-11",
-  "c": "여행 다녀온 사람들 사이에서 꾸준히 이름이 오르내렸던 브랜드입니다. ​ 한국엔 언제, 어떻게 들어왔나 국내에는 치킨 프랜차이즈로 잘 알려진 bhc그룹이 마스터...가이즈를 들여온 것으로 알려져 있습니다. 2021년 강남에 1호점을 열면서 처음 소개됐고, 오픈 초반에는 대기 줄이 몇 시간"
+  "c": "파이브가이즈를 들여온 것으로 알려져 있습니다. 2021년 강남에 1호점을 열면서 처음 소개됐고, 오픈 초반에는 대기 줄이 몇 시간씩 이어질 정도로 화제였습니다...매장을 하나둘 늘려가며 서울 주요 상권을 중심으로 자리를 잡아왔습니다. ​ 고가 버거라는 인식이 있었지만 그만큼 품질에 대한"
  },
  {
   "k": "blog",
-  "t": "[요즘 가장 핫한 서울 맛집] 12월 예약·웨이팅 1위 '이타닉 가든·숙성회 화도'부터 '흑백요리사3...",
-  "u": "https://matgil.tistory.com/2",
+  "t": "종로3가 맛집 모헤지｜도쿄 몬자야키 한국 상륙! 평일 웨이팅과 명란·제노베제 메뉴 추천",
+  "u": "https://blog.naver.com/youngiking/224512892926",
   "d": "2026-12-11",
-  "c": "광화문면옥 (광화문): 1++ 한우 육수와 100% 순메밀면으로 승부하는 평양냉면 신상 맛집입니다. - JP at Louis Vuitton (명동): 뉴욕 미쉐린 2스타 셰프 박정현(JP)의 국내 첫 레스토랑으로, 신세계 더 리저브 6층에 자리 잡아 오픈 전부터 예약 경쟁이 치열합니다."
+  "c": "한국에도 오픈했다는 소식에 남편과 함께 다녀왔어요. ​ 이제 몬자야키 먹으러 일본까지 가지 않아도 된다니🤭 ​ ​ 📸 모헤지 매장 외관 사진 ​ 츠키시마 몬자 모헤지...1층은 다른 매장이고 모헤지는 1층으로 들어가시면 됩니다. 평일 저녁 웨이팅은? 📸 매장 내부 및 철판 테이블 사진 "
+ },
+ {
+  "k": "blog",
+  "t": "새벽 4시 맥도날드 오픈런 터진 치이카와 해피밀 4,800원 구성과 극장판 쿠키 여부",
+  "u": "https://blog.naver.com/entjang7/224512994221",
+  "d": "2026-12-11",
+  "c": "노린다면 오픈 시간대에 맞춰 움직이는 게 안전해. ​ 해피밀 세트 가격과 주문 전 알아둘 점 치이카와 피규어는 장난감만 따로 단품 구매할 수 없고, 반드시 해피밀 세트를 주문해야 1세트당 1개씩 받을 수 있어. ​ 매장 방문 및 M오더 기준 해피밀 세트 가격은 4,800원(제주 지역은 "
+ },
+ {
+  "k": "blog",
+  "t": "맥도날드 치이카와 해피밀 대란｜새벽 3시 오픈런에 품절까지! 4,800원 장난감이 난리 난 이유와 2차...",
+  "u": "https://blog.naver.com/start8596/224512908910",
+  "d": "2026-12-11",
+  "c": "단순한 외식 메뉴를 넘어 새벽부터 줄을 서서 구매하는 한정판 수집 상품으로 바뀐 것입니다. ​ 이번 현상은 캐릭터의 인기를 넘어 기업의 한정판 마케팅과...2026년 12월 10일 일본 인기 캐릭터 치이카와를 활용한 해피밀 장난감 4종을 국내에 출시했습니다. 해당 장난감은 맥도날드 직원"
  },
  {
   "k": "blog",
@@ -435,6 +435,13 @@
  },
  {
   "k": "blog",
+  "t": "수원 행궁동 맛집｜행리단길 양식 레스토랑 운멜로 1호점 내돈내산 빼쉐 리조또 추천",
+  "u": "https://blog.naver.com/slow_rabbit0o0/224512002046",
+  "d": "2026-12-11",
+  "c": "1등으로 입장했답니당ㅋㅋ 물론 내돈내산이에요😊 운멜로 1호점 경기도 수원시 팔달구 화서문로32번길 4 2층 운멜로 1호점 경기 수원시 팔달구 화서문로32번길 4...트리가 떡하니 반겨 주더라고요🎄 ​ 벌써 연말 분위기가 물씬! 오픈을 기다리면서 트리 앞에서 토끼님도 한 장 찰칵📸 ​ ​"
+ },
+ {
+  "k": "blog",
   "t": "대전 성심당 시루매장 🍰전체 라인업/가격/주차/웨이팅/과일설기 후기",
   "u": "https://blog.naver.com/happy-el-/224510254706",
   "d": "2026-12-11",
@@ -446,6 +453,13 @@
   "u": "https://79gram-note.tistory.com/12",
   "d": "2026-12-11",
   "c": "지하철 1호선 중앙로역 6·7번 출구에서 도보 3~5분, 성심당 본점과도 걸어서 10분 거리라 대전 원도심 나들이 동선에 끼워 넣기 딱 좋다. 1982년에 문을 열어 지금 3대째 이어오는 집이고, 백종원의 3대천왕과 풍자 또간집에도 나온 곳이다. 자리는 1층과 2층을 같이 쓰고, 룸 없"
+ },
+ {
+  "k": "blog",
+  "t": "[요즘 가장 핫한 서울 맛집] 12월 예약·웨이팅 1위 '이타닉 가든·숙성회 화도'부터 '흑백요리사3...",
+  "u": "https://matgil.tistory.com/2",
+  "d": "2026-12-11",
+  "c": "광화문면옥 (광화문): 1++ 한우 육수와 100% 순메밀면으로 승부하는 평양냉면 신상 맛집입니다. - JP at Louis Vuitton (명동): 뉴욕 미쉐린 2스타 셰프 박정현(JP)의 국내 첫 레스토랑으로, 신세계 더 리저브 6층에 자리 잡아 오픈 전부터 예약 경쟁이 치열합니다."
  },
  {
   "k": "blog",
@@ -466,7 +480,7 @@
   "t": "🍟 줄 서서 먹는 벨기에 감자튀김 상륙! 순천 신대지구 감자튀김 맛집 브뤼셀프라이 솔직 후기",
   "u": "https://senasis.tistory.com/238",
   "d": "2026-12-10",
-  "c": "벨기에 전통 감자튀김과 수제 쉐이크를 그대로 재현해낸 국내 1호 전문점, 브뤼셀프라이가 드디어 순천에도 상륙했다는 소식을 듣고 다녀왔어요. 8월쯤 오픈한 곳으로 알고 있는데, 시간이 꽤 지났음에도 여전히 매장 앞에 사람들이 길게 줄을 서 있을 만큼 인기가 엄청나더라고요. 직접 먹어보고 "
+  "c": "유럽 벨기에 전통 감자튀김과 수제 쉐이크를 그대로 재현해낸 국내 1호 전문점, 브뤼셀프라이가 드디어 순천에도 상륙했다는 소식을 듣고 다녀왔어요. 8월쯤 오픈한 곳으로 알고 있는데, 시간이 꽤 지났음에도 여전히 매장 앞에 사람들이 길게 줄을 서 있을 만큼 인기가 엄청나더라고요. 직접 먹어"
  },
  {
   "k": "blog",
@@ -477,17 +491,10 @@
  },
  {
   "k": "blog",
-  "t": "웅진플레이도시 맛집, 부천감자탕맛집, 원주민, 부천맛집, 가격, 후기, 메뉴, 웨이팅, 영업시간, 주차정보)",
-  "u": "https://blog.naver.com/ntjdud0527/224511001681",
-  "d": "2026-12-10",
-  "c": "위치: 1호선 부개역 2번 출구에서 약 466m 🚇 ✔️ 영업시간: 매일 10:00 ~ 21:30 (라스트오더 21:00) ⏰ ✔️ 전화: 0507-1461-0132 📞 ✔️ 이용: 단체 이용 가능, 포장, 예약 🛍️ ✔️ 주차: 전용 주차장은 없고, 건물 뒤편에 2대 정도 주차 가능 "
- },
- {
-  "k": "blog",
-  "t": "양재시민의숲 맛집 으랏차주먹고기 양재직영 2호점 ㅣ비 오는 날 웨이팅, 주먹고기부터 해장라면까지",
-  "u": "https://blog.naver.com/o_morimori_log/224507429222",
-  "d": "2026-12-10",
-  "c": "모리씨예요 :) ​ 원래 으랏차주먹고기 1호점을 다녔는데 이번엔 양재직영 2호점에 다녀왔어요. ​ ​ 근데 여기 왜 갑자기 사람들이 더 찾는 것 같죠…? 저 혼자 나만...영업시간 제가 방문한 날에는 밤 10시 마감이었어요. 요일별 오픈 시간, 휴무, 라스트오더는 2호점에 전화로 확인해"
+  "t": "춘천 맛집 추천 통나무집 닭갈비 점심 웨이팅 포장 방법 내돈내산",
+  "u": "https://blog.naver.com/dadiho/224507854952",
+  "d": "2026-12-07",
+  "c": "이곳 1호점(본점)은 철판 닭갈비, 숯불은 2호점 ​ ​ ​ ​ 출입구 옆 벽이 블루리본 스티커로 채워져 있었어요. ​ 얼핏 지나가면서 봐도 이 곳이 얼마나 소문난 맛집인지 느껴지더라고요. ​ 네이버 플레이스 소개에 따르면 블루리본 서베이에 13년 연속 선정됐다고 합니다! ​ ​ ​ ​"
  },
  {
   "k": "blog",
@@ -533,13 +540,6 @@
  },
  {
   "k": "blog",
-  "t": "[압구정 맛집] 츠지한 압구정 오픈런 성공 후기 웨이팅 필수인 도쿄 카이센동 맛집",
-  "u": "https://blog.naver.com/castelwon/224499692580",
-  "d": "2026-12-02",
-  "c": "도쿄에서 웨이팅 필수인 핫플 맛집 츠지한. 올해 8월 압구정에 국내 1호점을 오픈했다. ​ 오픈 초기에는 예약제로 운영을 했는데 현재는 예약제가 아닌 워크인...오픈한 지 얼마 되지 않기도 했으나 워낙 도쿄에서는 유명한 맛집이라 웨이팅은 각오해야 할 맛집이지만 그만한 가치가 있는 맛집인"
- },
- {
-  "k": "blog",
   "t": "대전 성심당 본점 빵 추천 리스트 인기 메뉴 순위 및 케익부띠끄 웨이팅 총정리",
   "u": "https://blog.naver.com/buddaon/224501088375",
   "d": "2026-12-02",
@@ -551,13 +551,6 @@
   "u": "https://blog.naver.com/paro_film/224500589747",
   "d": "2026-12-02",
   "c": "고급 레스토랑이 아닌 전통시장에서 다양한 굴 요리와 와인을 즐길 수 있다는 독특한 콘셉트가 특징이에요. 추운 겨울, 시장의 활기찬 분위기 속에서 제철 해산물을 즐기고 싶다면 눈여겨볼 만한 곳이에요. ​ ​ 📅 2026 광장시장 굴아저씨 팝업 일정 ​ ✔ 팝업명 : 광장시장 굴아저씨 ​ "
- },
- {
-  "k": "blog",
-  "t": "광주옥1947 | 광주 평양냉면 맛집, 흑백요리사 안유성 쉐프 맛집 (+웨이팅, 주차정보)",
-  "u": "https://blog.naver.com/gomdole__disney/224500382620",
-  "d": "2026-12-01",
-  "c": "위치 | 1호선 농성역 3번 출구에서 도보 2분 영업시간 | 11:00 - 20:00 (브레이크타임 15:00 - 17:00 / 라스트오더 19:55 / 매주 화요일 휴무) 캐치테이블 웨이팅, 단체석 가능, 주차 가능 ​ #광주평양냉면맛집 #광주옥1947 1947년부터 이어온 전통 평양"
  },
  {
   "k": "blog",
