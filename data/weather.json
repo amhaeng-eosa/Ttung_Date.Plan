@@ -1,14 +1,14 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261211 0500",
-"fetched": "2026-12-11 07:16 KST",
+"base": "20261211 1400",
+"fetched": "2026-12-11 16:18 KST",
 "regions": {
 "서울": {
 "city": "서울",
 "days": {
 "2026-12-11": {
 "text": "맑음",
-"pop": 30,
+"pop": 20,
 "wet": false,
 "tmin": 3,
 "tmax": 7,
@@ -45,7 +45,7 @@
 "text": "맑음",
 "pop": 30,
 "wet": false,
-"tmin": 3,
+"tmin": 4,
 "tmax": 7,
 "dust": "좋음"
 },
@@ -78,9 +78,9 @@
 "days": {
 "2026-12-11": {
 "text": "맑음",
-"pop": 30,
+"pop": 20,
 "wet": false,
-"tmin": 3,
+"tmin": 4,
 "tmax": 7,
 "dust": "좋음"
 },
@@ -147,7 +147,7 @@
 "city": "서산",
 "days": {
 "2026-12-11": {
-"text": "흐림",
+"text": "맑음",
 "pop": 30,
 "wet": false,
 "tmin": 3,
@@ -182,10 +182,10 @@
 "city": "대전",
 "days": {
 "2026-12-11": {
-"text": "흐림",
+"text": "구름많음",
 "pop": 30,
 "wet": false,
-"tmin": 3,
+"tmin": 4,
 "tmax": 8,
 "dust": "보통"
 },
@@ -221,7 +221,7 @@
 "pop": 30,
 "wet": false,
 "tmin": 0,
-"tmax": 8
+"tmax": 7
 },
 "2026-12-12": {
 "text": "맑음",
@@ -235,7 +235,7 @@
 "pop": 30,
 "wet": false,
 "tmin": 2,
-"tmax": 8
+"tmax": 7
 },
 "2026-12-14": {
 "text": "비",
@@ -253,7 +253,7 @@
 "text": "맑음",
 "pop": 20,
 "wet": false,
-"tmin": 6,
+"tmin": 7,
 "tmax": 13,
 "dust": "좋음"
 },
@@ -285,7 +285,7 @@
 "city": "전주",
 "days": {
 "2026-12-11": {
-"text": "흐림",
+"text": "구름많음",
 "pop": 30,
 "wet": false,
 "tmin": 4,
