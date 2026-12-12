@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: data-commit
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 permissions:
@@ -35,5 +35,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -m "Naver $(TZ=Asia/Seoul date +%F)"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "push 실패, $((i*15))초 뒤 다시 시도 ($i/5)"; sleep $((i*15))
+          done
+          exit 1

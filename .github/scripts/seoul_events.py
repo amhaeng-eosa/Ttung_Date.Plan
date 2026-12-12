@@ -1,6 +1,6 @@
 """서울시 문화행사 정보(서울 열린데이터광장)를 받아 data/seoul-events.json 으로 저장.
 키는 저장소 비밀값 SEOUL_API_KEY 에서만 읽고, 파일에는 넣지 않음."""
-import json, os, sys, urllib.request
+import json, os, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
 KEY = os.environ.get("SEOUL_API_KEY", "").strip()
@@ -14,8 +14,16 @@ KEEP = ["CODENAME", "GUNAME", "TITLE", "DATE", "PLACE", "ORG_NAME", "USE_TRGT",
 
 def page(a, b):
     url = f"http://openapi.seoul.go.kr:8088/{KEY}/json/culturalEventInfo/{a}/{b}/"
-    with urllib.request.urlopen(url, timeout=60) as r:
-        d = json.load(r)
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                d = json.load(r)
+            break
+        except (OSError, ValueError) as e:
+            if i == 3:
+                sys.exit(f"API 응답을 못 받았어요 ({a}~{b}): {e}")
+            print(f"API 응답 이상 ({a}~{b}), {(i + 1) * 20}초 뒤 다시 시도: {e}")
+            time.sleep((i + 1) * 20)
     body = d.get("culturalEventInfo")
     if not body:
         sys.exit("API 오류: " + json.dumps(d.get("RESULT", d), ensure_ascii=False)[:300])
