@@ -1,6 +1,6 @@
 {
 "source": "Google News RSS",
-"fetched": "2026-12-13 18:37 KST",
+"fetched": "2026-12-14 07:17 KST",
 "items": [
 {
 "t": "치킨 6조각 7900원, 피자 한 조각 2990원…혼밥족 잡으려 작아진 외식 메뉴",
@@ -24,13 +24,6 @@
 "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UVmhhWW1Kb1NYT3hwNGotbHVkdmJjeXA4bWx0ZVB0R2VTQmZDeFQ5bnhwR0JkeGFINXEzRzFMb2NabXRTeklVRXc2SHlQd1VWbGd5TFk3b2hRQ1Z1bElHcUFSSnJOTjdGRHhLNQ?oc=5"
 },
 {
-"t": "오니기리 고리짱, 부산에 국내 2호점 오픈",
-"src": "이넷뉴스",
-"d": "2026-12-09",
-"q": "\"국내 1호점\" 오픈",
-"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBLMWpldXdRbjNTdE5aNWVlNFpwa2k1OGVTNzRuOWF1RWU1RG9vMFBPM2djbXRlQ1FHZ0I1VTJsTHpyV2EwSVBCRDRVYkNMaGpXN2stU1l0Z1JSSm85V3J0UjBjMEs2cFlQclJketIBcEFVX3lxTFB6VE9DT3BZbm5oQWliNEgwZFdvLVp5R3BzV18xR3JaRkN6clZnQkZHdmVqeUF4XzAtOWVXdUtYLTZMYVdKVEg5LVV0ZmpHNDNJMEhTc2toYjMxTlV2bC1PX2JheFd5RWlzT2w0X2dFdW4?oc=5"
-},
-{
 "t": "연말 K푸드 체험으로 승부",
 "src": "중소기업신문",
 "d": "2026-12-09",
@@ -50,13 +43,6 @@
 "d": "2026-12-08",
 "q": "오픈런 맛집 웨이팅",
 "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE01cGFKMENHSWJoQ2ZvVmdscTRpYXYxVlR3SEJEQVZ4Nlg4SVl0bnROa3BRRHNrZVV6U0dPa0ViMVdYWTE0Rmh2SE1GUUNNMlhmSHR6MmJWVERPV09QZFJaQWRseWNOQ3Uy?oc=5"
-},
-{
-"t": "BBQ, 싱가포르 대형 쇼핑몰에 열흘 새 1·2호점 연속 개장… 현지 푸드코트 문화 파고든다",
-"src": "더쎈뉴스",
-"d": "2026-12-08",
-"q": "강남대로 1호점",
-"u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5PeG1CWTJHNkJJbXNrQy1Fc3VSRlNJOFlNbkVYRVRGd0ZuMDNyZlZZVFZkTHJPcGFDVmNWWlpoOEdKd1FjNm1OU3J2cHFFVVAtUVFqaE1BMkpLNWtfOEczSGkxdXhIdUk?oc=5"
 },
 {
 "t": "\"개그우먼 꿈 포기했지만\"…식당 알바 뛰던 35세 여성의 반전 [권용훈의 직업불만족(族)]",
@@ -80,18 +66,18 @@
 "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5TbGNGZ1EzMGt0dDJ0eDlxbTVEN3JYRWszbm5DNERyTU9hNUpiWkJfWjNWc2RDVkJBT1FSZmpweU15bGhvbkZwbGhSNGJBd0otUnFDeHZB?oc=5"
 },
 {
+"t": "외식업계 ‘아침 전쟁’… 버거부터 샌드위치까지 조식 시장 각축전",
+"src": "식품외식경제",
+"d": "2026-12-03",
+"q": "강남역 1호점 오픈",
+"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVRjhBVDczZEVKeVZpM3JwR1pPcmpjR1p0ZGpsVEFhckxCejM1RGR2bmxqekc1Y1EtbW1GeEJ4eVBydFhfQkZrWndPbmZiOXB4ZFduNkQyS3M5eGQwQjJKZG1GMElvNVBvODhkag?oc=5"
+},
+{
 "t": "“맛있고 건강한 한끼를 가장 쉬운 루틴으로” CJ푸드빌, 신규브랜드 ‘COMMON EATS(커먼이츠)’로 라이트밀 새 시장 연다",
 "src": "CJ 뉴스룸",
 "d": "2026-12-03",
 "q": "강남대로 1호점",
 "u": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPTXJQWTBrOWg1RDZEeWRtMmhYTl9KT2t6N1ZYSWlKMmVoNmZvY1MxOE5TREhkQ2p0ZTMxTExXUmZrR0FCbXdHaFF5aW9qdllqZVBWcG1OUWo1SlRKSUtGYUk5VlMxRXkxakkxWF9qNGI3aHR1RUlTb0dGUllWcG1nQUl3SlptQ2FmU1FBUDNMdHdIaW95OWJxUkplaHdiRlRsaldNTHRBN1U5WUU2RkRiWThMVkdJRDBjWXpPQ29xaUdMa3E3S2VudWZVZ2xuM3pvNDJXejZzU0FhTkhGUFlzQkJ4bHRyd3lvalM3dUQ1SWJZX2FyUXRsRjl2NHZ6cmhtSDM1ZFdEUjlGRjk1VHdUT29FNk0weDNCdzluRENiMy1UM1BrRGxMeGFR?oc=5"
-},
-{
-"t": "외식업계 ‘아침 전쟁’… 버거부터 샌드위치까지 조식 시장 각축전",
-"src": "식품외식경제",
-"d": "2026-12-03",
-"q": "성수 1호점 오픈",
-"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVRjhBVDczZEVKeVZpM3JwR1pPcmpjR1p0ZGpsVEFhckxCejM1RGR2bmxqekc1Y1EtbW1GeEJ4eVBydFhfQkZrWndPbmZiOXB4ZFduNkQyS3M5eGQwQjJKZG1GMElvNVBvODhkag?oc=5"
 },
 {
 "t": "쉑쉑버거 옆에 오렌지 간판… CJ푸드빌, 따뜻한 샌드위치로 강남역 직장인 잡는다",
@@ -120,13 +106,6 @@
 "d": "2026-12-02",
 "q": "강남역 1호점 오픈",
 "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zZkZiYjVaZjZjNFRGNWlsWk9kVE5TS1lXSDF1QlcwNDhJRUFLcnVzdnI3cjk2UEkteXV2SDhNVUQtb3licUpycjVNMUdkcXZoT1lDUFJNZzdHZXBaNGoydjBORkY3UlBEQTZmYlF4RXPSAXRBVV95cUxPaFdMa25DbGRCVUNrR29RVk1wRnQ4NXZnZkJhcE95LVhJRWNxbndXNlFyVnV2aENGb3BEWm55eTFMQkdWVW02d3NVSUFBU3Y4N1FVbW1mOGdzLVk4OXljdlhLdVJHZ0JoM0xxSjczTlRpbkdGbg?oc=5"
-},
-{
-"t": "“건강하고 맛있는 한 끼를 일상에서”…CJ푸드빌, 라이트밀 브랜드 ‘커먼이츠’ 론칭",
-"src": "동아일보",
-"d": "2026-12-02",
-"q": "강남역 1호점 오픈",
-"u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91Ujh3WF9RVDUxdmUwVDlBdlBYSDBqeklRVVUwMlI4QWNYU3pGampQcmZKWUJjZlB3bUJkMHdCRUhHSkRZYWZMalRVUE5ISkU0eUhCQlhiVFgyU3Z4Smd2QXM1R3RJZ2Q3ZklF0gFmQVVfeXFMTkZHaGJ1NE9EU0dDdHFRNkl5NTJhb0ZOQ01fNTktdVMtOHlveGZKbExueEhxaWd3Zm43aWI5TmpXMjRORDFkMXZQN1VYSTNDV2RZN3NjQ2cyaFMteXdMREFSa3lOelh3?oc=5"
 },
 {
 "t": "강남 한복판에서 건강한 한 끼...CJ푸드빌, ‘커먼이츠’ 문 연다",
