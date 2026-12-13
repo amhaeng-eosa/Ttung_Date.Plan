@@ -1,7 +1,14 @@
 {
 "source": "Google News RSS",
-"fetched": "2026-12-13 07:17 KST",
+"fetched": "2026-12-13 18:37 KST",
 "items": [
+{
+"t": "치킨 6조각 7900원, 피자 한 조각 2990원…혼밥족 잡으려 작아진 외식 메뉴",
+"src": "세계일보",
+"d": "2026-12-13",
+"q": "\"국내 첫 매장\" 외식",
+"u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE14Tkl2WDJyX2VxZkExVkFnOXh3LU9iUG1lNTRlN0NZSGJ4emxrRkpWZTl4YUNXaGxyaTFDVHlWUlZUZ0VJUjhOLV9pYWFKVW1FMlE2NTJlOGPSAVRBVV95cUxNOWF1UVUtUi1EMndpTGdtRGhBWGwxb1lNSFNQQWFtSWhiVko4WDNMRElxZ29UR2tzSG51RERCU080cDB2dERkdklic1VRMkdiaWxWWF8?oc=5"
+},
 {
 "t": "나란히 미국 버거 들여왔는데…쉐이크쉑과 파이브가이즈의 다른 길",
 "src": "Daum",
@@ -17,18 +24,18 @@
 "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UVmhhWW1Kb1NYT3hwNGotbHVkdmJjeXA4bWx0ZVB0R2VTQmZDeFQ5bnhwR0JkeGFINXEzRzFMb2NabXRTeklVRXc2SHlQd1VWbGd5TFk3b2hRQ1Z1bElHcUFSSnJOTjdGRHhLNQ?oc=5"
 },
 {
+"t": "오니기리 고리짱, 부산에 국내 2호점 오픈",
+"src": "이넷뉴스",
+"d": "2026-12-09",
+"q": "\"국내 1호점\" 오픈",
+"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBLMWpldXdRbjNTdE5aNWVlNFpwa2k1OGVTNzRuOWF1RWU1RG9vMFBPM2djbXRlQ1FHZ0I1VTJsTHpyV2EwSVBCRDRVYkNMaGpXN2stU1l0Z1JSSm85V3J0UjBjMEs2cFlQclJketIBcEFVX3lxTFB6VE9DT3BZbm5oQWliNEgwZFdvLVp5R3BzV18xR3JaRkN6clZnQkZHdmVqeUF4XzAtOWVXdUtYLTZMYVdKVEg5LVV0ZmpHNDNJMEhTc2toYjMxTlV2bC1PX2JheFd5RWlzT2w0X2dFdW4?oc=5"
+},
+{
 "t": "연말 K푸드 체험으로 승부",
 "src": "중소기업신문",
 "d": "2026-12-09",
 "q": "팝업 레스토랑 성수",
 "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1WaFJHcERlTDFBdXdIbFZqeVBKVG1YT3VUcnU5d0xSazdDdjVMUWw5QU1VTGV1c01pSUptWHVsM2V6R05ySHVMendkLU9pdWZ0clk0SFJkcjdsbS1wZzNYNkJkTHVXTUIzT3pSamVB?oc=5"
-},
-{
-"t": "[굿모닝! 9일 식품업계 소식] 농심·롯데웰푸드·삼양식품·오뚜기·풀무원·매일유업",
-"src": "굿모닝경제",
-"d": "2026-12-09",
-"q": "팝업 레스토랑 성수",
-"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9lYWVjV0YxWWFNQ2NIQkNkaVhCUklaU3lwdk1JOXZidDRUSEJxWGVuTklqX0JJOGZrOXVURWtjdTZXNFZkZnBsT0ZqMGJnam41RGZqUEJFa1JlVmlNdWtJVW5tRWdEVTRXakNuaQ?oc=5"
 },
 {
 "t": "[현장POP] 치폴레도 커먼이츠도 강남으로…외식기업 1호점은 왜 '강남대로'를 선택할까?",
@@ -73,18 +80,18 @@
 "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5TbGNGZ1EzMGt0dDJ0eDlxbTVEN3JYRWszbm5DNERyTU9hNUpiWkJfWjNWc2RDVkJBT1FSZmpweU15bGhvbkZwbGhSNGJBd0otUnFDeHZB?oc=5"
 },
 {
-"t": "외식업계 ‘아침 전쟁’… 버거부터 샌드위치까지 조식 시장 각축전",
-"src": "식품외식경제",
-"d": "2026-12-03",
-"q": "강남역 1호점 오픈",
-"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVRjhBVDczZEVKeVZpM3JwR1pPcmpjR1p0ZGpsVEFhckxCejM1RGR2bmxqekc1Y1EtbW1GeEJ4eVBydFhfQkZrWndPbmZiOXB4ZFduNkQyS3M5eGQwQjJKZG1GMElvNVBvODhkag?oc=5"
-},
-{
 "t": "“맛있고 건강한 한끼를 가장 쉬운 루틴으로” CJ푸드빌, 신규브랜드 ‘COMMON EATS(커먼이츠)’로 라이트밀 새 시장 연다",
 "src": "CJ 뉴스룸",
 "d": "2026-12-03",
 "q": "강남대로 1호점",
 "u": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPTXJQWTBrOWg1RDZEeWRtMmhYTl9KT2t6N1ZYSWlKMmVoNmZvY1MxOE5TREhkQ2p0ZTMxTExXUmZrR0FCbXdHaFF5aW9qdllqZVBWcG1OUWo1SlRKSUtGYUk5VlMxRXkxakkxWF9qNGI3aHR1RUlTb0dGUllWcG1nQUl3SlptQ2FmU1FBUDNMdHdIaW95OWJxUkplaHdiRlRsaldNTHRBN1U5WUU2RkRiWThMVkdJRDBjWXpPQ29xaUdMa3E3S2VudWZVZ2xuM3pvNDJXejZzU0FhTkhGUFlzQkJ4bHRyd3lvalM3dUQ1SWJZX2FyUXRsRjl2NHZ6cmhtSDM1ZFdEUjlGRjk1VHdUT29FNk0weDNCdzluRENiMy1UM1BrRGxMeGFR?oc=5"
+},
+{
+"t": "외식업계 ‘아침 전쟁’… 버거부터 샌드위치까지 조식 시장 각축전",
+"src": "식품외식경제",
+"d": "2026-12-03",
+"q": "성수 1호점 오픈",
+"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVRjhBVDczZEVKeVZpM3JwR1pPcmpjR1p0ZGpsVEFhckxCejM1RGR2bmxqekc1Y1EtbW1GeEJ4eVBydFhfQkZrWndPbmZiOXB4ZFduNkQyS3M5eGQwQjJKZG1GMElvNVBvODhkag?oc=5"
 },
 {
 "t": "쉑쉑버거 옆에 오렌지 간판… CJ푸드빌, 따뜻한 샌드위치로 강남역 직장인 잡는다",
@@ -150,6 +157,13 @@
 "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5RUjFsTUxPN2ZjQW95V0FKM1dlNUJ5WWRwUEJYT1BpV2oxbmhfeGVzZS12cVo2Nks3TGdheFZZNy1GYjhrV093a3JYbmY5T0ZMZ1dOYlY0VGlrMHc2WXUw?oc=5"
 },
 {
+"t": "이디야커피, 토론토 출점…한국식 음료로 북미 공략 : 네이버 블로그",
+"src": "Naver Blog",
+"d": "2026-11-30",
+"q": "더현대 서울 1호점",
+"u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUjAyMkViZTFwNTRpTmgxRUN6TExzNVhaMEQxVlJybGpQcTNHLUNyQjN1T1pPVlNYQU9vUFpFT1JSc0lQTW05Qk1WTENFY0w5cW04aGs2X29TeXNqcnpfUnlsazlmSmpOa0tvRkYtendFMHJPODdPdDZEVXF0OC15OEdtVWMxcy1jdjVranZB?oc=5"
+},
+{
 "t": "CJ푸드빌, 왜 ‘커먼이츠’ 꺼냈나…강남 격전지서 ‘웰니스 점심’ 승부수",
 "src": "마이데일리",
 "d": "2026-11-28",
@@ -197,6 +211,13 @@
 "d": "2026-11-24",
 "q": "더현대 서울 1호점",
 "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBLTHlLeV9QNmxJVU44cEtQdFlOeVZpamVRcm5mTXhkaVZLNUxfNVFVamRyVHdrdk5EaVRQcDF4MWJQdmNmbFY0aWJQenFwSU1iZVVvY09rNUdSUDhWdVBKRF9kLW8?oc=5"
+},
+{
+"t": "[포토]현대백화점, 자체 카페 브랜드 ‘틸화이트’ 판교점 오픈… “다양한 산도 맛보세요”",
+"src": "브릿지경제",
+"d": "2026-11-24",
+"q": "더현대 서울 1호점",
+"u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Bc3JiTkxrVVN3SXp6U3FzMTFRdG00c3gwcmxsSlkzSjVfbkE2TXl1QWplNW1VOTVYQUtRTWdtaEEyR1JHWWtxdEN5VGRyQXp2ajRrTVhESQ?oc=5"
 },
 {
 "t": "신세계백화점 강남점, ‘대전 빵축제’ 출격…분수효과 극대화",
@@ -302,55 +323,6 @@
 "d": "2026-11-14",
 "q": "\"국내 첫 매장\" 외식",
 "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9zVFhOMFRZd3N3cVBzRUdUeHMwWFVPcVRRakZrVm5ldkc2M2NFLXFEcW82Sk9HZlk2Q1RwYXdYQlhYdlpmaDE5Rkd0RDdHNHRZMDBpRlRyQ3lzWEcwLVZCT1Z1QmplYm4xcVV0Wg?oc=5"
-},
-{
-"t": "아가트(agete), 신세계 사우스시티에 국내 1호점 오픈",
-"src": "세계일보",
-"d": "2026-11-13",
-"q": "\"국내 1호점\" 오픈",
-"u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBpc2V5YkEwYVJFZHNnWGNTRE9GM0l6NURPVW15V01mYmRkcVYwSER5MUZWd0J0OGR0ZGRXTksteEtPQmJBX29DQ0xCZHdQTjdmVkY4RXRHNHbSAVRBVV95cUxNcFV4eHNOZlZRM0tlMHIzVW9EdW5FckJ5MEppUVdoLVVzUUs3aFdDdW4zY1JZdGJSSEZWOTBiRzc5RGc5V1RxbmtQclJEVGFFY3dnNXA?oc=5"
-},
-{
-"t": "일본 주얼리 ‘아가트’, 신세계 사우스시티에 국내 1호점 첫선",
-"src": "테넌트뉴스",
-"d": "2026-11-13",
-"q": "\"국내 1호점\" 오픈",
-"u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90bWUyUVVKM1ZIUUQ2SUpmQXVLVGdDVmRhZXlpVGR4YkdCTGhaVnFHY1UtRi1GYkdxNmdzV0VuM0Z4U25MU2FXemRnOFY?oc=5"
-},
-{
-"t": "일본 주얼리 브랜드 ‘아가트’, 신세계 사우스시티 오픈",
-"src": "내외경제TV",
-"d": "2026-11-13",
-"q": "\"국내 1호점\" 오픈",
-"u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9OUUNfOWVwZndILVNGMWlSUm12M1Z4THNSN2NFcW5JN1VoUEVPSWhfMnFtTXhtSnZ2NXZLYjN5bVhMb2ZIUmdXX2VNdjZsN0hBbDJ5eEp6SC0xYm5UMW00eFV5b2VndFFTQ09N?oc=5"
-},
-{
-"t": "일본 주얼리 브랜드 아가트, 신세계백화점 사우스시티에 국내 첫 매장 오픈",
-"src": "뉴스플릭스",
-"d": "2026-11-13",
-"q": "\"국내 1호점\" 오픈",
-"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9KZ25wdGVJQzlTaWVwY1RpY0JXS1pBRGEteE1TYVVOcVIzVVhmZU5MUTlBQ2hpMTVVZE82eXgzZXVCNjBMNnplYzFsZnpTQ0pWYWZpdFI4d0FnTFVoUDMzTFpmTFRvZWVIZUY2bA?oc=5"
-},
-{
-"t": "무라카미 셰프, 9년 만의 귀환…그랜드 머큐어 임피리얼 팰리스 ‘스시21’[미각지대]",
-"src": "뉴시스",
-"d": "2026-11-13",
-"q": "미쉐린 셰프 레스토랑 오픈",
-"u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5sZk9aZUtqTFZDRG9DNHhYRkpMeXBxUFJ0b3Z6Z1F3UElNNkJsdXhKNHhqbm1sa0RNV0tSZ2NGbGFDcVowRXhUUVVlZXR6bW5lWEVWcTF5QjBwMkYxRHJKQ9IBeEFVX3lxTE5MbWVlWlduejduRUlZT0Q5eE9zd3VwX01uOEVhVXU5Sk9iWkdWNUVzVkZaN3ByVFRMQkVwYVpiNk92WERwblF1a19GQ29jZ2N0ZW55VUVnTmVZNjNvSFJVS2tXNS1UVnJLaTM2ak5rT0ptTWl5cHRmZw?oc=5"
-},
-{
-"t": "韓서 ‘쉐이크쉑’ 키운 허희수…‘치폴레’로 아시아 외식 시장 공략",
-"src": "이코노미스트",
-"d": "2026-11-13",
-"q": "강남대로 1호점",
-"u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE45M2J1NGMzd3ZaVENGUEZpVW1GYlN5RVU4cDcyU284MElvZVU0bHIxUmNsNjlQa2N3OHRJOHRvX0VqNEg2QkJUcVM1Vk5wNmJDaThOVEl1U1B6ZjRERXRLcnl3?oc=5"
-},
-{
-"t": "아가트, 신세계백화점 사우스시티에 지난 10일 매장 오픈",
-"src": "피앤피뉴스",
-"d": "2026-11-13",
-"q": "성수 1호점 오픈",
-"u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4xUHQwdmlBZHJDWjR6VTNkMnhnbEtHTDB5TWs0VnZRUFdUVXBnZVlSUXJtSHFTSGZHRzkyMmlwSmxsbF9QcmhaNlQ3SUFLSzlFWGloTW9LWFp6aDlhMnc?oc=5"
 }
 ]
 }
