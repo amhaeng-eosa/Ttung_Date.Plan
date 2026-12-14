@@ -179,9 +179,9 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .ticket{border:0;border-radius:24px;box-shadow:var(--shadow);overflow:visible;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;transition:transform .25s ease,opacity .25s ease;touch-action:pan-y}
 .ticket.out{opacity:0;transform:translateX(-40px) rotate(-3deg)}
 .ticket.in{opacity:0;transform:translateX(40px) rotate(3deg)}
-.eyebrow{display:flex;gap:6px;flex-wrap:wrap}
+.eyebrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .pill{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
-.pill.hot{background:var(--soft);color:var(--accent)}
+.pill.hot{background:var(--soft);color:var(--accent);padding:3px 9px;border:0;border-radius:99px;margin:0}
 .pill.due{background:var(--ink);color:var(--paper);font-weight:700}.pill.soon{background:var(--chip);color:var(--ink)}
 .cmpwrap{overflow-x:auto;margin:10px 0 4px;border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;background:var(--paper)}.cmp{border-collapse:collapse;font-size:.8rem;min-width:100%}.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:110px}.cmp thead th{font-weight:700;color:var(--ink)}.cmp tbody th{position:sticky;left:0;background:var(--paper);color:var(--muted);font-weight:600;min-width:64px;white-space:nowrap}.cmp tr:last-child>*{border-bottom:0}.cmp .lo{color:var(--accent);font-weight:700}
 .pill.new{background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:.04em}
@@ -279,7 +279,8 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 .shops{display:grid;gap:6px;margin:0 0 12px}.shops .h{font-size:.78rem;color:var(--muted);margin:2px 0 0}
 .shop{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--paper)}
 .shop b{font-size:.92rem}.shop small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}.shop span{color:var(--muted);font-size:.75rem;white-space:nowrap}
-.more{margin:10px 0 0}.more summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:8px 0}.more .hot{margin-top:10px}
+.more{margin:10px 0 0}.more summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:8px 0}
+.fold{margin-top:4px;border-top:1px solid var(--line)}.fold summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:10px 0}.fold .move{margin:0 0 6px}.more .hot{margin-top:10px}
 .hot-h{font-size:.85rem;color:var(--muted);margin:16px 0 0}
 .m-top{display:flex;align-items:flex-start;gap:10px}.m-top .t{flex:1;min-width:0}.m-top .eat-menu{font-size:2rem;margin:2px 0 4px}
 .m-ok{flex:none;border:1px solid var(--accent);color:var(--accent);background:var(--paper);font:inherit;font-weight:700;font-size:.85rem;padding:8px 12px;border-radius:999px;margin-top:14px;cursor:pointer}
@@ -837,13 +838,13 @@ function renderPlan(x){
     ${wxLine(x)}
     <div class="cardrow"><button class="more" id="more-btn" aria-expanded="${detailOpen}">${detailOpen?'접기':'일정·이용 정보 보기'}</button><button class="heart nope" id="hide-btn" aria-label="별로예요, 다시 안 보기" title="별로예요"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4.1M6.6 6.6C4.4 8 2.8 10.2 2 12c1 2.5 5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button class="heart" id="save-btn" aria-pressed="${isSaved}" aria-label="${isSaved?'찜 취소':'찜하기'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
     <div class="detail" ${detailOpen?'':'hidden'}>
-      <div class="move">${moveLine(x)}</div>
       <ol class="steps">${stepsHtml(x)}</ol>
+      <div class="links">${links(x)}</div>
       <div class="tip">${esc(x.tip)}</div>
       ${infoHtml(x)}
-      ${revHtml(x)}
       ${extras(x)}
-      <div class="links">${links(x)}</div>
+      ${revHtml(x)}
+      <details class="fold"><summary>가는 길·차비 자세히</summary><div class="move">${moveLine(x)}</div></details>
       ${x.src?`<div class="src">출처: <a href="${SRC[x.src][1]}" target="_blank" rel="noopener">${esc(SRC[x.src][0])}</a> (${SRC[x.src][2]}) · 확인 ${CHECKED}</div>`:''}
       ${x.v&&VER[x.v]?`<div class="src">근거: <a href="${VER[x.v][1]}" target="_blank" rel="noopener">${esc(VER[x.v][0])}</a>${VER[x.v][2]?' ('+VER[x.v][2]+')':''} · 확인 ${VCHECK}</div>`:''}
       ${x.g?'<div class="src">특정 가게가 아니라 지도에서 골라 가는 활동이에요.</div>':''}
