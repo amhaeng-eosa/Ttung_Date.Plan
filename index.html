@@ -732,6 +732,9 @@ function links(x){
     return `<a href="${map}" target="_blank" rel="noopener">지도: ${esc(q)}</a>`}).join('')+
     `<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(x.t+' 데이트 후기')}" target="_blank" rel="noopener">블로그 후기 보기</a>`;
 }
+// 코스 근처 음식점에서 데이트 식사와 거리가 먼 곳(해장국·국밥류, 뷔페, 패스트푸드, 빵·간식집)은 뺌. 데이터 만드는 eat_build.py도 같은 기준
+const NOTDATE=/해장국|순대|국밥|설렁탕|곰탕|감자탕|뷔페|애슐리|쿠우쿠우|맥도날드|KFC|롯데리아|버거킹|맘스터치|베이커리|떡,한과|도넛|아이스크림|배스킨|기사식당|구내식당|도시락/;
+const isPhone=v=>/^[\d\s()-]{9,}$/.test(v||'');
 function extras(x){
   const abr=x.c==='abr', places=x.q.slice(0,2);
   const food=places.map(q=>{const u=abr?`https://www.google.com/maps/search/${encodeURIComponent('restaurants near '+q)}`:KMAP(q+' 맛집');
@@ -741,10 +744,10 @@ function extras(x){
   const e=!abr&&EAT[x.t];
   const dist=d=>d?(d<1000?d+'m':(d/1000).toFixed(1)+'km'):'';
   const kli=i=>`<li><a href="${i.u}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.cat,dist(i.d),BLOG(i.n,addrArea(i.a))].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${i.u}" target="_blank" rel="noopener">카카오맵 리뷰</a></span></li>`;
-  const kk=e&&e.kakao;
-  const kakaoHtml=kk?`<div class="extra"><span class="flabel">카카오맵 · ${esc(kk.near)} 근처 음식점·카페</span><ul class="eat">${kk.food.map(kli).join('')}${kk.cafe.map(kli).join('')}</ul><div class="src">출처: 카카오맵 장소 검색(카카오 추천순) · 확인 ${EATCHECK}. 별점·리뷰는 카카오맵 리뷰 버튼에서 볼 수 있어요.</div></div>`:'';
+  const kk=e&&e.kakao&&{...e.kakao,food:(e.kakao.food||[]).filter(i=>!NOTDATE.test(i.cat||'')),cafe:e.kakao.cafe||[]};
+  const kakaoHtml=kk&&(kk.food.length||kk.cafe.length)?`<div class="extra"><span class="flabel">카카오맵 · ${esc(kk.near)} 근처 음식점·카페</span><ul class="eat">${kk.food.map(kli).join('')}${kk.cafe.map(kli).join('')}</ul><div class="src">출처: 카카오맵 장소 검색(카카오 추천순, 해장국·뷔페·패스트푸드 등은 뺌) · 확인 ${EATCHECK}. 별점·리뷰는 카카오맵 리뷰 버튼에서 볼 수 있어요.</div></div>`:'';
   const tour=e&&e.items&&e.items.length?`<div class="extra"><span class="flabel">관광공사 추천 맛집</span><ul class="eat">${e.items.map(i=>{const gu=addrArea(i.a);
-    return `<li><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&('휴무 '+i.rest),dist(i.d),BLOG(i.n,gu)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener">카카오맵</a></span></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
+    return `<li><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a><small>${[i.menu&&('대표 '+i.menu),i.rest&&!isPhone(i.rest)&&('휴무 '+i.rest),dist(i.d),BLOG(i.n,gu)].filter(Boolean).map(esc).join(' · ')}</small><span class="maps"><a href="${KMAP(i.n+' '+gu)}" target="_blank" rel="noopener">카카오맵</a></span></li>`}).join('')}</ul><div class="src">출처: 한국관광공사 음식점 정보 (${e.items.map(i=>i.m).sort().pop().replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')} 수정) · 확인 ${EATCHECK}. 영업 여부는 지도에서 한 번 더 확인하세요.</div></div>`:'';
   const eat=kakaoHtml+tour;
   return `${eat}<div class="extra"><span class="flabel">${eat?'더 찾아보기':'근처 맛집'}${stay?' · 숙소':''}</span><div class="links">${food}${cafe}${stay}</div></div>`;
 }

@@ -57,6 +57,8 @@ def kakao(path, **kw):
             time.sleep(2)
     return []
 
+NOTDATE = re.compile(r"> 간식|> 패스트푸드|뷔페|해장국|순대|국밥|설렁탕|곰탕|감자탕|기사식당|구내식당|도시락|애슐리|쿠우쿠우")
+
 def kakao_picks(q):
     """카카오맵: 대표 장소 좌표 → 주변 음식점(FD6) 3곳 + 카페(CE7) 2곳, 카카오 정확도(관련도) 순"""
     if not KKEY: return None
@@ -70,7 +72,11 @@ def kakao_picks(q):
         for rad in (800, 2000):
             docs = kakao("category", category_group_code=code, x=a["x"], y=a["y"], radius=rad, sort="accuracy", size=15)
             # 데이트와 거리가 먼 키즈·보드게임·만화·스터디 카페, 휴게소 등은 뺌
-            docs = [d for d in docs if not re.search(r"키즈|보드|만화|스터디|룸카페|PC방|휴게소", d["category_name"] + d["place_name"]) and not re.search(r"놀숲|벌툰|레드버튼|홈즈앤루팡", d["place_name"])][:n]
+            docs = [d for d in docs if not re.search(r"키즈|보드|만화|스터디|룸카페|PC방|휴게소", d["category_name"] + d["place_name"]) and not re.search(r"놀숲|벌툰|레드버튼|홈즈앤루팡", d["place_name"])]
+            # 음식점은 데이트 식사에 안 맞는 해장국·국밥류, 뷔페, 패스트푸드, 빵·간식집도 뺌 (앱 index.html NOTDATE와 같은 기준)
+            if code == "FD6":
+                docs = [d for d in docs if not NOTDATE.search(d["category_name"])]
+            docs = docs[:n]
             if docs: break
         res[key] = [{"n": d["place_name"], "cat": d["category_name"].split(" > ")[-1], "d": int(d["distance"] or 0),
                      "u": d["place_url"].replace("http://", "https://"), "a": d["road_address_name"] or d["address_name"]} for d in docs]
