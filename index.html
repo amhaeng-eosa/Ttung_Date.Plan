@@ -981,7 +981,10 @@ let RG=null;function posArea(p){if(!RG||!p)return null;const r=Math.round((p[0]-
 const KMAP=q=>'https://map.kakao.com/link/search/'+encodeURIComponent(String(q).replace(/\s+/g,' ').trim());
 // 가게 검색어에 붙일 지역: '경기 화성시 …'→'화성시', '서울 중구 …'→'서울 중구'
 const addrArea=a=>{const t=(a||'').split(' ');if(t.length<2)return'';const em=t.slice(2,4).find(x=>/[읍면]$/.test(x));return /[시군]$/.test(t[1])?t[1]+(em?' '+em:''):t[0].replace(/특별시|광역시|특별자치시|특별자치도|도$/,'')+' '+t[1]};
-const hotUrl=h=>h.u||KMAP(h.q||h.n);
+const hotUrl=h=>(h.u||KMAP(h.q||h.n)).replace(/^http:\/\//,'https://');
+// 메뉴 뽑기의 '요즘 핫한 곳': 고른 동네와 같은 권역만(서울 / 경기 남부·천안). 서울이면 그 동네 이름이 들어간 곳을 먼저, 위치를 모르면 집 근처 권역
+function hotFor(menu,an){const seoul=!!an&&an.startsWith('서울'),key=seoul?an.replace('서울 ',''):'';
+  const c=HOT.filter(h=>h.m.includes(menu)&&(seoul?!h.near:h.near));return c.find(h=>key&&(h.b+' '+(h.q||'')).includes(key))||c[0]||null}
 
 let eatSub=load('dateplan.eatSub','menu');
 let hotArea=load('dateplan.hotArea','동탄');
@@ -1059,7 +1062,7 @@ function renderEat(){
   const an=areaNow(),mi=MENUS.indexOf(eatCur),sh=(an&&NEAR[an]&&NEAR[an][mi])||[];
   $('eat-links').className='m-map'+(sh.length?'':' big');$('eat-links').innerHTML=eatLinks(!sh.length);
   $('eat-shops').innerHTML=sh.length?`<div class="sec-h" style="margin-top:0"><span>${esc(an)}${eatArea==='지금 근처'?' (가까운 동네)':''} · 카카오맵 검색 상위 ${sh.length}곳</span></div><div class="r-list">`+sh.map(x=>`<a class="r" href="https://place.map.kakao.com/${x[2]}" target="_blank" rel="noopener"><div class="t"><b>${esc(x[0])}</b>${shopBadges(x,an)}<small>${esc(x[1])} · ${esc(x[3])}</small>${BLINE(x[0],an.replace('서울 ',''))}</div><span class="rt">${x[4]>=1000?(x[4]/1000).toFixed(1)+'km':x[4]+'m'}</span></a>`).join('')+'</div>':'';
-  const hm=HOT.filter(h=>h.m.includes(eatCur[1])).sort((a,b)=>(b.near||0)-(a.near||0))[0],he=$('eat-hot');
+  const hm=hotFor(eatCur[1],an),he=$('eat-hot');
   const kw=(QK[eatCur[1]]||eatCur[1].split('·')[0]),tm=an&&(TEAT[an]||[]).find(t=>(t.m+' '+t.n).includes(kw));
   if(!hm&&tm){he.hidden=false;he.href='https://ktriptips.com/kor/food/'+tm.id;he.target='_blank';he.rel='noopener';he.textContent=`관광공사 소개 맛집: ${tm.n}${tm.m?' · '+tm.m:''}`}
   else if(hm){he.hidden=false;he.href=hotUrl(hm);he.target='_blank';he.rel='noopener';he.textContent=`요즘 핫한 곳: ${hm.n} · ${hm.b}`}else he.hidden=true;
