@@ -1,24 +1,51 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261215 1400",
-"fetched": "2026-12-15 14:39 KST",
+"base": "20261216 0500",
+"fetched": "2026-12-16 07:15 KST",
 "regions": {
 "서울": {
 "city": "서울",
 "days": {
-"2026-12-15": {
-"text": "흐림",
-"pop": 30,
-"wet": false,
-"tmin": 4,
-"tmax": 9,
-"dust": "좋음"
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
 "wet": true,
+"tmin": 4,
+"tmax": 6,
+"dust": "좋음"
+},
+"2026-12-17": {
+"text": "맑음",
+"pop": 30,
+"wet": false,
 "tmin": 3,
+"tmax": 5,
+"dust": "보통"
+},
+"2026-12-18": {
+"text": "맑음",
+"pop": 30,
+"wet": false,
+"tmin": -3,
+"tmax": 3
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": -5,
+"tmax": 1
+}
+}
+},
+"경기 남부": {
+"city": "수원",
+"days": {
+"2026-12-16": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 4,
 "tmax": 7,
 "dust": "좋음"
 },
@@ -26,34 +53,34 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 2,
-"tmax": 6
+"tmin": 3,
+"tmax": 5,
+"dust": "보통"
 },
 "2026-12-18": {
 "text": "맑음",
-"pop": 20,
+"pop": 30,
 "wet": false,
 "tmin": -2,
-"tmax": 2
-}
-}
+"tmax": 3
 },
-"경기 남부": {
-"city": "수원",
-"days": {
-"2026-12-15": {
+"2026-12-19": {
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 5,
-"tmax": 9,
-"dust": "좋음"
+"tmin": -4,
+"tmax": 1
+}
+}
 },
+"화성·오산·평택": {
+"city": "화성",
+"days": {
 "2026-12-16": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
+"tmin": 5,
 "tmax": 7,
 "dust": "좋음"
 },
@@ -61,43 +88,9 @@
 "text": "구름많음",
 "pop": 30,
 "wet": false,
-"tmin": 2,
-"tmax": 6
-},
-"2026-12-18": {
-"text": "맑음",
-"pop": 30,
-"wet": false,
-"tmin": -2,
-"tmax": 2
-}
-}
-},
-"화성·오산·평택": {
-"city": "화성",
-"days": {
-"2026-12-15": {
-"text": "흐림",
-"pop": 30,
-"wet": false,
-"tmin": 6,
-"tmax": 9,
-"dust": "좋음"
-},
-"2026-12-16": {
-"text": "비",
-"pop": 60,
-"wet": true,
 "tmin": 4,
-"tmax": 7,
-"dust": "좋음"
-},
-"2026-12-17": {
-"text": "흐림",
-"pop": 30,
-"wet": false,
-"tmin": 4,
-"tmax": 6
+"tmax": 5,
+"dust": "보통"
 },
 "2026-12-18": {
 "text": "맑음",
@@ -105,20 +98,19 @@
 "wet": false,
 "tmin": -2,
 "tmax": 4
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": -5,
+"tmax": 1
 }
 }
 },
 "천안·아산": {
 "city": "천안",
 "days": {
-"2026-12-15": {
-"text": "흐림",
-"pop": 30,
-"wet": false,
-"tmin": 5,
-"tmax": 9,
-"dust": "좋음"
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
@@ -132,34 +124,34 @@
 "pop": 60,
 "wet": true,
 "tmin": 4,
-"tmax": 6
+"tmax": 6,
+"dust": "보통"
 },
 "2026-12-18": {
 "text": "맑음",
-"pop": 20,
+"pop": 30,
 "wet": false,
 "tmin": -1,
 "tmax": 4
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": -4,
+"tmax": 1
 }
 }
 },
 "충남 서해안": {
 "city": "서산",
 "days": {
-"2026-12-15": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 6,
-"tmax": 9,
-"dust": "좋음"
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
-"tmax": 7,
+"tmin": 5,
+"tmax": 6,
 "dust": "좋음"
 },
 "2026-12-17": {
@@ -167,7 +159,8 @@
 "pop": 60,
 "wet": true,
 "tmin": 4,
-"tmax": 6
+"tmax": 6,
+"dust": "보통"
 },
 "2026-12-18": {
 "text": "맑음",
@@ -175,20 +168,19 @@
 "wet": false,
 "tmin": -1,
 "tmax": 5
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": -4,
+"tmax": 0
 }
 }
 },
 "충청 내륙": {
 "city": "대전",
 "days": {
-"2026-12-15": {
-"text": "흐림",
-"pop": 30,
-"wet": false,
-"tmin": 6,
-"tmax": 8,
-"dust": "좋음"
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
@@ -202,102 +194,102 @@
 "pop": 30,
 "wet": false,
 "tmin": 3,
-"tmax": 6
+"tmax": 6,
+"dust": "보통"
 },
 "2026-12-18": {
 "text": "맑음",
-"pop": 20,
+"pop": 30,
 "wet": false,
 "tmin": -1,
-"tmax": 4
+"tmax": 5
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": -3,
+"tmax": 2
 }
 }
 },
 "강원": {
 "city": "강릉",
 "days": {
-"2026-12-15": {
-"text": "비·눈",
-"pop": 60,
-"wet": true,
-"tmin": 1,
-"tmax": 2
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 0,
-"tmax": 4
+"tmin": 1,
+"tmax": 5
 },
 "2026-12-17": {
 "text": "구름많음",
-"pop": 30,
+"pop": 20,
 "wet": false,
 "tmin": 2,
-"tmax": 6
+"tmax": 5
 },
 "2026-12-18": {
 "text": "맑음",
-"pop": 10,
+"pop": 30,
 "wet": false,
 "tmin": -2,
-"tmax": 3
+"tmax": 4
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": -5,
+"tmax": 2
 }
 }
 },
 "경상": {
 "city": "부산",
 "days": {
-"2026-12-15": {
-"text": "맑음",
-"pop": 30,
-"wet": false,
-"tmin": 8,
-"tmax": 10,
-"dust": "좋음"
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 8,
+"tmin": 7,
 "tmax": 11,
 "dust": "좋음"
 },
 "2026-12-17": {
 "text": "맑음",
-"pop": 20,
+"pop": 0,
 "wet": false,
 "tmin": 5,
-"tmax": 11
+"tmax": 11,
+"dust": "좋음"
 },
 "2026-12-18": {
 "text": "맑음",
-"pop": 20,
+"pop": 30,
 "wet": false,
 "tmin": 3,
 "tmax": 10
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": 2,
+"tmax": 8
 }
 }
 },
 "전라": {
 "city": "전주",
 "days": {
-"2026-12-15": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 6,
-"tmax": 9,
-"dust": "좋음"
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 5,
-"tmax": 9,
+"tmin": 6,
+"tmax": 8,
 "dust": "좋음"
 },
 "2026-12-17": {
@@ -305,7 +297,8 @@
 "pop": 60,
 "wet": true,
 "tmin": 4,
-"tmax": 7
+"tmax": 7,
+"dust": "보통"
 },
 "2026-12-18": {
 "text": "맑음",
@@ -313,25 +306,24 @@
 "wet": false,
 "tmin": 1,
 "tmax": 6
+},
+"2026-12-19": {
+"text": "흐림",
+"pop": 30,
+"wet": false,
+"tmin": -2,
+"tmax": 3
 }
 }
 },
 "제주": {
 "city": "제주",
 "days": {
-"2026-12-15": {
-"text": "비",
-"pop": 60,
-"wet": true,
-"tmin": 12,
-"tmax": 12,
-"dust": "좋음"
-},
 "2026-12-16": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 11,
+"tmin": 10,
 "tmax": 15,
 "dust": "좋음"
 },
@@ -339,15 +331,23 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 9,
-"tmax": 11
+"tmin": 8,
+"tmax": 10,
+"dust": "보통"
 },
 "2026-12-18": {
-"text": "구름많음",
-"pop": 20,
+"text": "맑음",
+"pop": 30,
 "wet": false,
 "tmin": 7,
 "tmax": 10
+},
+"2026-12-19": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 6,
+"tmax": 7
 }
 }
 }
