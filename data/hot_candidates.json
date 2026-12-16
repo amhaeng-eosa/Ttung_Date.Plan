@@ -1,6 +1,13 @@
 [
  {
   "k": "news",
+  "t": "K저가커피 '컴포즈커피', 日 첫 진출…24일 도쿄 신주쿠에 1호점 연다 (네이버 뉴스)",
+  "u": "https://www.theguru.co.kr/news/article.html?no=111116",
+  "d": "2026-12-16",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
   "t": "피자 프랜차이즈 ‘피자먹다’, 우즈베키스탄 타슈켄트 1호점 오픈… 중... (네이버 뉴스)",
   "u": "https://www.socialvalue.kr/news/view/1065590132154818",
   "d": "2026-12-15",
@@ -124,13 +131,6 @@
   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA2bG14NFdQSnRERVgwSjQ4ajZCcnN0WXpOeGdjNEZvbkEzeFF0OHdfTUczNXJGazJja1JWU19leUVGVml0SDVfeV85QVFCRmp0eW1wUWdfYTFFdjlJNjdJcTBKWG9xV1hOaU9DZTI4QTU4RWJZaVE?oc=5",
   "d": "2026-12-04",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "H마트 북가주 확장… 새크라멘토점 17일 그랜드 오픈 (네이버 뉴스)",
-  "u": "https://www.koreatimes.com/article/11633864?utm_source=naver",
-  "d": "2026-12-04",
-  "c": "원문 기사 주소"
  },
  {
   "k": "news",
@@ -302,13 +302,6 @@
  },
  {
   "k": "news",
-  "t": "\"간편하면서도 건강한 한끼\"…CJ푸드빌, 강남역서 '커먼이츠' 첫선 [현장... (네이버 뉴스)",
-  "u": "https://www.sisaon.co.kr/news/articleView.html?idxno=206617",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
   "t": "현대백화점 카페 '틸화이트', 판교점에 4호점 '오픈'...'경험 중심의 앵커 콘텐츠' (베타뉴스)",
   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBLTHlLeV9QNmxJVU44cEtQdFlOeVZpamVRcm5mTXhkaVZLNUxfNVFVamRyVHdrdk5EaVRQcDF4MWJQdmNmbFY0aWJQenFwSU1iZVVvY09rNUdSUDhWdVBKRF9kLW8?oc=5",
   "d": "2026-11-24",
@@ -355,6 +348,13 @@
   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4tRnZXT3dXNUN0bXNRVzV4aHZUTjNaem0wVU5IM2I1ZXQ0cVF6ZzlJYnp0YWZXVkVxWGpiWlJTUVhzUDFyR1RjeHREU3R4WWRxeXRLQXVFN3h0LUpGbmw4TGNrUkJJUQ?oc=5",
   "d": "2026-11-17",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+ },
+ {
+  "k": "blog",
+  "t": "올랜도 H마트 총정리, 플로리다 첫 매장 위치·영업시간·푸드홀 17곳",
+  "u": "https://orangekimchi.tistory.com/16",
+  "d": "2026-12-17",
+  "c": "미국 1호점으로 같은 매장 안에 문을 열었습니다. ■ 푸드홀 17곳, 뭘 먹어야 하나? 푸드홀은 &#34;H Market Eatery&#34;라는 이름으로, 장보기 전후로 식사하기...마지막 주문은 오후 8시 30분입니다. 개장 때부터 있던 11곳은 Myung Ga(한국 바비큐·순두부)"
  },
  {
   "k": "blog",
