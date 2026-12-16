@@ -59,6 +59,8 @@ jobs:
           url="${{ steps.deploy.outputs.url }}"
           # 새 workers.dev 주소는 퍼지는 데 잠깐 걸릴 수 있어서 몇 번 기다려 봄
           for i in 1 2 3 4 5 6; do curl -fsS "$url/vapid" | jq -e .key > /dev/null && break; sleep 10; test $i -lt 6; done
+          # 배포 때 KV id를 채운 wrangler.toml은 되돌려야 아래 pull --rebase가 돼요
+          git checkout -- worker/wrangler.toml
           printf '{"url":"%s"}\n' "$url" > data/push.json
           git add data/push.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
