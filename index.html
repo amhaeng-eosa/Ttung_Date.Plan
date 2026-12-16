@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="c0mment01"</script>
+<script>window.FB_LAZY=1;window.APP_VER="notif01"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -134,6 +134,9 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 .group>button::after{content:"›";color:var(--muted);font-size:1.3rem;margin-left:4px}
 .group small{color:var(--muted);font-size:.85rem;margin-left:auto;text-align:right}
 .group.static>div{cursor:default}
+.group.static>label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-top:1px solid var(--line);font-size:1rem;cursor:pointer}
+.group.static>label:first-child{border-top:0}
+.group.static>label input{width:20px;height:20px;accent-color:var(--accent);margin:0}
 .set-page .brandbox{border:0;padding:0;background:none;margin:0}
 .set-page .sync-in-row{display:flex;gap:8px;flex-wrap:wrap}
 .share-banner{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:8px}
@@ -464,6 +467,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
       <div class="group">
         <button data-page="account"><span>내 계정</span><small id="sub-account"></small></button>
         <button data-page="couple"><span>커플 연결</span><small id="sub-couple"></small></button>
+        <button data-page="notif"><span>알림</span><small id="sub-notif"></small></button>
       </div>
       <div class="group">
         <button data-page="brand"><span>앱 이름/아이콘 변경</span><small id="sub-brand"></small></button>
@@ -486,6 +490,16 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     </div>
     <div id="set-account" class="set-page" data-title="내 계정" hidden><p class="note" id="acc-info"></p></div>
     <div id="set-couple" class="set-page" data-title="커플 연결" hidden><p class="note">둘이 같은 커플 코드로 연결하면 찜이 실시간으로 맞춰져요.</p></div>
+    <div id="set-notif" class="set-page" data-title="알림" hidden>
+      <p class="note">상대가 한마디를 남기거나 찜을 하면, 그리고 그날 새 코스가 추가되면 폰 알림으로 알려 줘요. 폰마다 한 번씩 켜 주세요.</p>
+      <div class="group static" id="notif-kinds">
+        <label><span>상대의 한마디</span><input type="checkbox" data-k="cmt" checked></label>
+        <label><span>상대의 찜</span><input type="checkbox" data-k="save" checked></label>
+        <label><span>오늘 새 코스 (아침·낮·저녁 확인)</span><input type="checkbox" data-k="course" checked></label>
+      </div>
+      <div class="actions"><button class="btn draw small" id="notif-on">알림 켜기</button><button class="btn ghost" id="notif-off" hidden>알림 끄기</button></div>
+      <p class="note" id="notif-status"></p>
+    </div>
     <div id="set-brand" class="set-page" data-title="앱 이름/아이콘 변경" hidden></div>
     <div id="set-share" class="set-page" data-title="찜 목록 보내기" hidden><p class="note">로그인 없이 링크로 내 찜을 보내는 방법이에요. 커플 연결을 했다면 자동으로 맞춰지니 안 보내도 돼요.</p></div>
     <div id="set-about" class="set-page" data-title="앱 정보" hidden>
@@ -715,7 +729,7 @@ $('ticket').addEventListener('click',e=>{
 $('ticket').addEventListener('submit',e=>{const f=e.target.closest('.cmt-form');if(!f)return;e.preventDefault();
   const b=f.closest('[data-k]'),inp=f.querySelector('.cmt-in'),x=inp.value.trim().slice(0,100);if(!x){inp.focus();return}
   const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),k:b.dataset.k,t:b.dataset.t,x,at:Date.now()};if(b.dataset.n)c.n=b.dataset.n;
-  cmtOpen='';cmtDraft='';setCmt(mergeCmt(CMT,[c]))});
+  cmtOpen='';cmtDraft='';setCmt(mergeCmt(CMT,[c]));if(typeof notifyPartner==='function')notifyPartner('cmt',{t:c.t,n:c.n||'',x:c.x})});
 // 찜 탭 '최근 한마디': 둘의 한마디 최근 5개, 누르면 그 코스로. 상대가 새로 남기면 찜 탭에 점
 function renderCmtFeed(){const box=$('cmt-feed');if(!box)return;
   const all=[...CMT.map(c=>({...c,me:1})),...partnerCmt.map(c=>({...c,me:0}))].filter(c=>P.some(p=>p.t===c.t)).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
@@ -782,7 +796,7 @@ function renderPlan(x){
   {const ni=t.querySelector('.cmt-in');if(ni){ni.value=cmtDraft;if(renderPlan.f)ni.focus({preventScroll:true})}}
   $('more-btn').onclick=()=>{detailOpen=!detailOpen;if(detailOpen)loadData(['review_sum']);renderPlan(x)};if(detailOpen)loadData(['review_sum']);
   $('hide-btn').onclick=()=>hideCourse(x);$('went-btn').onclick=()=>openLogForm(x.t);
-  $('save-btn').onclick=()=>{const was=saved.includes(x.t);saved=was?saved.filter(s=>s!==x.t):[x.t,...saved];save('dateplan.saved',saved);renderPlan(x);renderSaved();if(!was)$('save-btn').classList.add('pop');if(typeof pushMine==='function')pushMine()};
+  $('save-btn').onclick=()=>{const was=saved.includes(x.t);saved=was?saved.filter(s=>s!==x.t):[x.t,...saved];save('dateplan.saved',saved);renderPlan(x);renderSaved();if(!was)$('save-btn').classList.add('pop');if(typeof pushMine==='function')pushMine();if(!was&&typeof notifySave==='function')notifySave(x.t)};
 }
 const APP_URL='https://amhaeng-eosa.github.io/Ttung_Date.Plan/';
 const pid=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
@@ -1075,7 +1089,7 @@ function listen(){
   },()=>setStatus('연결이 끊겼어요. 새로고침해 주세요'));
 }
 async function useCouple(code){
-  sync.code=code;await sync.db.doc(`users/${sync.user.uid}`).set({couple:code},{merge:true});
+  sync.code=code;setTimeout(()=>{if(typeof notifResync==='function')notifResync()},1500);await sync.db.doc(`users/${sync.user.uid}`).set({couple:code},{merge:true});
   $('c-show').textContent=code;show('sync-nocouple',false);show('sync-in',true);
   // 내 기존 찜을 합쳐서 올림
   try{const mine=await sync.db.doc(`couples/${code}/saves/${sync.user.uid}`).get();if(mine.exists){const t=mine.data().titles||[];saved=[...new Set([...saved,...t])];save('dateplan.saved',saved);renderSaved();hidden=[...new Set([...hidden,...(mine.data().hidden||[])])];save('dateplan.hidden',hidden);setDel([...new Set([...LOGDEL,...(mine.data().logDel||[])])]);LOG=mergeLog(LOG,mine.data().log||[]);save('dateplan.log',LOG);setCmtDel([...new Set([...CMTDEL,...(mine.data().cmtDel||[])])]);CMT=mergeCmt(CMT,mine.data().cmt||[]);save('dateplan.cmt',CMT)}}catch(e){}
@@ -1111,7 +1125,7 @@ function initSync(){
       if(ra&&!anniv){anniv=ra;save('dateplan.anniv',anniv);renderAnniv()}else if(anniv&&!ra){sync.db.doc(`users/${u.uid}`).set({anniv},{merge:true}).catch(()=>{})}
       if(rb&&(rb.name||rb.icon)){brand=rb;save('dateplan.brand',brand);applyBrand()}
       else if(brand){sync.db.doc(`users/${u.uid}`).set({brand},{merge:true}).catch(()=>{})}
-      if(code){await useCouple(code)}else{show('sync-nocouple',true);setStatus('커플 코드를 만들거나 받은 코드를 입력하세요')}}catch(e){show('sync-nocouple',true);setStatus('')}
+      if(code){await useCouple(code)}else{show('sync-nocouple',true);setStatus('커플 코드를 만들거나 받은 코드를 입력하세요');setTimeout(()=>{if(typeof notifResync==='function')notifResync()},1500)}}catch(e){show('sync-nocouple',true);setStatus('')}
   });
 }
 // ── 우리 기념일 (D-day)
@@ -1148,20 +1162,64 @@ moveInto('set-couple',$('sync-status'),$('sync-nocouple'),$('sync-in'));
 moveInto('set-brand',$('brandbox'));$('brandbox').hidden=false;
 {const sb=document.querySelector('.sharebar'),sl=$('share-link'),nt=sl&&sl.nextElementSibling;moveInto('set-share',sb,sl,nt)}
 $('sync').remove();
+// ── 알림: 상대의 한마디·찜, 오늘 새 코스를 폰 알림으로 (알림 서버 주소는 data/push.json, 서버 코드는 worker/)
+// 아이폰은 홈 화면에 추가한 앱(iOS 16.4 이상)에서만 돼요. 켜면 이 폰의 구독을 서버에 맡기고, 커플이 바뀌면 다시 맡겨요.
+let PUSH_URL='',NOTIF=load('dateplan.notif',{on:false,prefs:{cmt:true,save:true,course:true},sent:''});
+fetch('data/push.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{PUSH_URL=(d&&d.url)||'';if(!$('set-notif').hidden)renderNotif()}).catch(()=>{});
+const notifCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const notifOn=()=>NOTIF.on&&notifCan()&&Notification.permission==='granted';
+function notifLabel(){return notifOn()?'켜짐':'꺼짐'}
+function renderNotif(msg){const st=$('notif-status');
+  document.querySelectorAll('#notif-kinds input').forEach(i=>{i.checked=NOTIF.prefs[i.dataset.k]!==false});
+  $('notif-on').hidden=notifOn();$('notif-off').hidden=!notifOn();
+  const u=typeof sync!=='undefined'&&sync.user;
+  st.textContent=msg||(!window.FB_LAZY?'알림은 홈 화면 앱(github.io 주소)에서 켤 수 있어요.'
+    :!notifCan()?'이 브라우저는 알림을 못 받아요. 아이폰은 Safari에서 홈 화면에 추가한 앱(iOS 16.4 이상)으로 열어야 해요.'
+    :Notification.permission==='denied'?'폰 설정에서 이 앱의 알림이 꺼져 있어요. 설정 > 알림에서 허용한 뒤 다시 눌러 주세요.'
+    :!PUSH_URL?'알림 서버를 준비하는 중이에요. 준비되면 여기서 켤 수 있어요.'
+    :!u?'내 계정에서 로그인한 뒤 켤 수 있어요.'
+    :notifOn()?(sync.code?'켜져 있어요. 상대도 자기 폰에서 켜야 서로 알림이 가요.':'켜져 있어요. 커플 연결을 하면 상대의 한마디·찜 알림도 와요.'):'');
+  $('notif-on').disabled=!window.FB_LAZY||!notifCan()||!PUSH_URL||!u}
+async function notifSub(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+  if(!s){const k=(await (await fetch(PUSH_URL+'/vapid')).json()).key;
+    const raw=atob(k.replace(/-/g,'+').replace(/_/g,'/'));s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}
+  return s}
+async function notifPost(path,body){const r=await fetch(PUSH_URL+path,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:await sync.user.getIdToken(),code:sync.code||'',...body})});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json()}
+async function notifRegister(){const s=await notifSub();await notifPost('/sub',{sub:s.toJSON(),prefs:NOTIF.prefs});
+  NOTIF.sent=todayK()+'|'+(sync.code||'')+'|'+JSON.stringify(NOTIF.prefs);save('dateplan.notif',NOTIF)}
+$('notif-on').onclick=async()=>{renderNotif('켜는 중…');
+  try{if(await Notification.requestPermission()!=='granted'){renderNotif();return}
+    NOTIF.on=true;save('dateplan.notif',NOTIF);await notifRegister();renderNotif();refreshSubs();toast('알림을 켰어요')}
+  catch(e){NOTIF.on=false;save('dateplan.notif',NOTIF);renderNotif('켜지 못했어요: 잠시 뒤 다시 눌러 주세요 ('+(e.message||e)+')')}};
+$('notif-off').onclick=async()=>{NOTIF.on=false;save('dateplan.notif',NOTIF);
+  try{const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s){if(PUSH_URL&&sync.user)await notifPost('/unsub',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}catch(e){}
+  renderNotif();refreshSubs();toast('알림을 껐어요')};
+document.querySelectorAll('#notif-kinds input').forEach(i=>i.onchange=()=>{NOTIF.prefs[i.dataset.k]=i.checked;save('dateplan.notif',NOTIF);if(notifOn()&&PUSH_URL&&sync.user)notifRegister().catch(()=>{})});
+// 커플 정보가 정해지면(앱 열 때) 하루 한 번, 또는 커플·설정이 바뀌었을 때만 서버에 다시 맡김
+async function notifResync(){if(!notifOn()||!sync.user)return;
+  for(let i=0;i<20&&!PUSH_URL;i++)await new Promise(r=>setTimeout(r,500));if(!PUSH_URL)return;
+  if(NOTIF.sent===todayK()+'|'+(sync.code||'')+'|'+JSON.stringify(NOTIF.prefs))return;notifRegister().catch(()=>{})}
+// 상대에게 알림 보내기 (커플 연결 + 로그인일 때만). 상대가 알림을 안 켰으면 서버가 아무것도 안 보냄
+function notifyPartner(kind,data){if(!PUSH_URL||typeof sync==='undefined'||!sync.user||!sync.code)return;notifPost('/notify',{kind,...data}).catch(()=>{})}
+let saveQ=[],saveT=0;// 찜은 15초 모아서 한 번에 (앱을 닫으면 바로 보냄)
+function saveFlush(){clearTimeout(saveT);const l=saveQ.filter(x=>saved.includes(x));saveQ=[];if(l.length)notifyPartner('save',{t:l})}
+function notifySave(t){saveQ=[t,...saveQ.filter(x=>x!==t)];clearTimeout(saveT);saveT=setTimeout(saveFlush,15000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveQ.length)saveFlush()});
 const fbOn=()=>!!(window.firebase&&firebase.apps&&firebase.apps.length);
 function refreshSubs(){
   renderAnniv();renderHidden();
   const u=typeof sync!=='undefined'&&sync.user;
   $('sub-account').textContent=!fbOn()?'앱에서만 가능':u?(u.displayName||'로그인됨'):'로그인 안 됨';
   $('sub-couple').textContent=!fbOn()?'앱에서만 가능':!u?'로그인 필요':sync.code?(partner.length||$('sync-status').textContent.includes('연결됨')?'연결됨':'상대 기다리는 중'):'연결 안 됨';
-  $('sub-brand').textContent=(brand&&brand.name)||'기본';
+  $('sub-brand').textContent=(brand&&brand.name)||'기본';if(typeof notifLabel==='function')$('sub-notif').textContent=notifLabel();
   $('acc-info').textContent=!fbOn()?'로그인은 홈 화면 앱(github.io 주소)에서 할 수 있어요.':u?`${u.displayName||''} 계정으로 로그인돼 있어요. 찜·커플 연결·앱 이름/아이콘이 이 계정에 저장돼요.`:'Google로 로그인하면 찜, 커플 연결, 앱 이름/아이콘이 계정에 저장돼서 다른 기기나 Safari에서도 그대로 불러와져요.';
   $('g-logout').hidden=!u;
   if(!fbOn()){$('sync-out').hidden=true;$('sync-nocouple').hidden=true;$('sync-in').hidden=true;$('sync-status').textContent='커플 연결은 홈 화면 앱(github.io 주소)에서 할 수 있어요.'}
   $('about-name').textContent=(brand&&brand.name)||'오늘의 데이트 뽑기';$('about-count').textContent=P.length+'개';$('about-checked').textContent=CHECKED;
 }
 function openPage(page){document.querySelectorAll('.set-page').forEach(e=>e.hidden=true);const el=$('set-'+page);el.hidden=false;
-  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();if(page==='hidden')renderHidden();$('settings').scrollTop=0;$('settings').dataset.page=page}
+  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();if(page==='hidden')renderHidden();if(page==='notif')renderNotif();$('settings').scrollTop=0;$('settings').dataset.page=page}
 $('settings-open').onclick=()=>tab('set');
 $('set-back').onclick=()=>{if($('settings').dataset.page!=='home'){openPage('home')}else{tab('home')}};
 document.querySelectorAll('#set-home [data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));

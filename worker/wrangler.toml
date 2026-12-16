@@ -1,0 +1,13 @@
+# 뚱플랜 알림 서버 설정. KV id는 배포 작업(.github/workflows/push-worker.yml)이 채워 넣어요.
+name = "ttung-push"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 오늘 새 코스 확인: 08:40, 12:40, 19:40 (KST). 데이트 플랜 아침 갱신·화제 확인 뒤
+[triggers]
+crons = ["40 23 * * *", "40 3 * * *", "40 10 * * *"]
+
+[[kv_namespaces]]
+binding = "PUSH"
+id = "KV_ID"
