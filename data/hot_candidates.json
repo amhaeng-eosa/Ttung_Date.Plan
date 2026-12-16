@@ -141,6 +141,13 @@
  },
  {
   "k": "news",
+  "t": "CJ푸드빌, ‘커먼이츠’ 강남 1호점 개점···‘따뜻한 건강식’으로 직장인 공략 (캠페인 인사이트)",
+  "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5vX0pmSTRrc0lwdVFWcmdpUzltQlgwMVJXamdLX21YX1B3OEVndEFTSmM1UWpjbzhmYW1WYi1PN2hKc19sYmlkTy1yMXo3N25OU0VwbWo5Mkd1UEVzT1RicmRVRnYxZ1JFYlFwT0E3YlhfYVZM?oc=5",
+  "d": "2026-12-03",
+  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+ },
+ {
+  "k": "news",
   "t": "CJ푸드빌, 강남역에 건강 간편식 브랜드 '커먼이츠' 1호점 개점 (서울경제TV)",
   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB1Q2VhWlhRSE1FOE1KS0hEN1ZrN3FLdHlXR3pLZ3MwRnJaNTUybTVlWDlsZ004bkdSNlJoaHZlSGNGcTBpWXpVWWxLc2luM2t2VzhyWTdscnFNYkl1WWkyR2tmZUI?oc=5",
   "d": "2026-12-03",
@@ -183,15 +190,29 @@
  },
  {
   "k": "news",
-  "t": "[현장] 오후까지 든든하게, 회의 전엔 빠르게...CJ푸드빌 '커먼이츠' 첫선 (우먼타임스)",
-  "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zZkZiYjVaZjZjNFRGNWlsWk9kVE5TS1lXSDF1QlcwNDhJRUFLcnVzdnI3cjk2UEkteXV2SDhNVUQtb3licUpycjVNMUdkcXZoT1lDUFJNZzdHZXBaNGoydjBORkY3UlBEQTZmYlF4RXPSAXRBVV95cUxPaFdMa25DbGRCVUNrR29RVk1wRnQ4NXZnZkJhcE95LVhJRWNxbndXNlFyVnV2aENGb3BEWm55eTFMQkdWVW02d3NVSUFBU3Y4N1FVbW1mOGdzLVk4OXljdlhLdVJHZ0JoM0xxSjczTlRpbkdGbg?oc=5",
+  "t": "CJ푸드빌, ‘커먼이츠’ 론칭…강남역 1호점서 웰니스 외식 시장 정조준 (스마트경제)",
+  "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8zYl94ZXFLb05yOEhRRDh0NTdOQ3hTUHZJQm50czRWc0N6YkVneDRLUi0xcmZxZ2pxT1gwa080WEszQm02dE93aXpCS2dmM0NmVnpsNkRPSi1XRnM1ZkpyRTh3WjJlMVJRZFVoQk5oSQ?oc=5",
   "d": "2026-12-02",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
  {
   "k": "news",
-  "t": "CJ푸드빌, '커먼이츠' 강남 오픈…\"일상서 즐기는 건강한 한끼\" (문화저널21)",
-  "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE93UEZzNDBHOVRpbUlCYU1Ma3FqdEZjVmlKRmFTdTcwOGlFVzFaQ3ZQd0dHU1pTLWVYSUhwa3lFQlVfWUcxTWZrT0llTWZ1VDF6Q3U1b0Y1OUc2VWZEWVh2ajVXR2Rnb0E?oc=5",
+  "t": "[현장] CJ푸드빌 '커먼이츠' 강남역 첫선…\"가장 높은 기준으로 보통의 식사를\" (핀포인트뉴스)",
+  "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBzTU4wSzJIVnlBZmNNZmkxaFMzRl9Td1p6V0FNbU14MHkxdVFKaDBNQkRheXhac3ZaVmhFUXpuZFdZTVlINE1oY1dheG5DTmF6Ui1qZ19IUXh0OUpjeXUyMUp1ay1YckIzVlRoOG1UMlQ0RE0?oc=5",
+  "d": "2026-12-02",
+  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+ },
+ {
+  "k": "news",
+  "t": "CJ푸드빌, 신규 라이트밀 브랜드 '커먼이츠' 강남역에 1호점 (스트레이트뉴스)",
+  "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8wdWdQVjZFMnJOZUt1c0lVMzlpMzlCazNfUWhjc05aRVpIUWI0STFic2dKSmVaRW51MEVFWlh6X0hFbTlwNUxLX3gzQkU5SlJILUZfMXN4ckZreTVTWTRiWHY1cFM2T2RIQXFrdVEwakljUEXSAXdBVV95cUxNa1pnZmpBM204UHo5bEFxZUx5S2wtTGVIV19aSG9RdHNEeW1qaW93ZEFtcEFmVU1qY1Y2ZUVibGNOMTZueEZyX3NwOVlyQVNPdVZNeUQ0Zkxpd210SGRKd2hFeWJKQXVreERJRmRONTFCSm5qS3IzYw?oc=5",
+  "d": "2026-12-02",
+  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+ },
+ {
+  "k": "news",
+  "t": "CJ푸드빌, 라이트밀 브랜드 커먼이츠 강남 1호점 개점 (싱글리스트)",
+  "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1paXZLUWxhUTdBZFN1ZzZ5UWFLekU3elYzZmVROHc4S1ktbEE2RGs4U0tjWV84eHdwMDh2STdIT1pXclcxUF9hT0tST2s2ZV9BX1I3TjBSTlh5N3RoWEtuZ0dZNkI5Zw?oc=5",
   "d": "2026-12-02",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
@@ -336,18 +357,53 @@
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
  {
-  "k": "news",
-  "t": "\"할랄 싸이버거로 실크로드 뚫는다\"...맘스터치, 우즈벡에 1호점 개점 (파이낸셜뉴스)",
-  "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE11TzB0Q0FKOXBjTXBlLUVHc3R4b1NqSkhycmQ1aUlyUVV6OHZVNGFmeUduUFVVdG9mRmVuM0RSX3RfR3RYOHVlTjRvb21qN0k1YVNCYV9zMGpHQQ?oc=5",
-  "d": "2026-11-16",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+  "k": "blog",
+  "t": "서울호랭이 명동 1호점 오픈, 팥 디저트 '호과'부터 선물 고르는 법까지",
+  "u": "https://blog.naver.com/bitchu_/224516845262",
+  "d": "2026-12-16",
+  "c": "론칭 보도 내용을 기준으로 정리했어요. 1. 서울호랭이, 어떤 디저트 브랜드인가요 서울호랭이(SEOUL HORANG-EE)는 12월 11일 서울 명동에 1호점을 연 디저트 브랜드예요. 한국 전통 식재료인 팥과 민화 속 호랑이 캐릭터를 결합했어요. ​ &#39;개화기 시절 별궁에 과자점을"
  },
  {
   "k": "blog",
-  "t": "이게 뭐라고~ ㄷㄷ 맥도날드 해피밀 치이카와 2차 출시일 우사기 오픈런 1차 새벽 실물 후기 구매제한...",
-  "u": "https://blog.naver.com/nkh9475/224517863596",
+  "t": "한국의 커피문화, 뉴욕에서 통할까 ? 메가MGC커피 뉴욕 1호점 아메리카노 3.95달러, 서울의 2.6배",
+  "u": "https://blog.naver.com/with_art_official/224518666556",
+  "d": "2026-12-16",
+  "c": "커피, 맨해튼 1호점, 맨해튼의 다른 커피 체인 순서로 놓았고, 마지막에는 투썸플레이스와 이디야커피 같은 다른 한국 카페 브랜드의 북미 진출 상황을 붙였어요. ​ ​ 뉴욕 1호점은 어디에 어떻게 열렸나 1호점은 맨해튼 플랫아이언지구 웨스트 23번가에 있어요. 플랫아이언 빌딩과 매디슨스퀘"
+ },
+ {
+  "k": "blog",
+  "t": "한남동 맛집 다운타우너 한남｜이태원역 아보카도버거 메뉴·가격·웨이팅·주차 총정리",
+  "u": "https://loveskynara.tistory.com/7",
+  "d": "2026-12-16",
+  "c": "매장으로, 국내에 아보카도 버거를 처음 소개한 곳으로 알려진 수제버거 전문점입니다. 지금은 전국에 매장이 여럿 있지만, 한남점은 브랜드가 시작된 자리라 주말이면 외국인 손님까지 섞여 줄이 늘어서는 곳입니다. 이 글은 직접 다녀온 후기가 아니라 방문 전에 알아두면 좋은 정보를 정리한 가이"
+ },
+ {
+  "k": "blog",
+  "t": "맘스터치, 일본 11호점 개점…내년 100개 매장 목표",
+  "u": "https://blog.naver.com/weekly-cnb/224518790902",
+  "d": "2026-12-16",
+  "c": "일상적인 외식 수요를 겨냥한 교외 생활 상권 매장입니다. 이달 4일에는 가나가와현 요코스카시에 9호점인 ‘요코스카중앙점’을 오픈했습니다. 32석 규모로 조성된 이 매장은 일본의 대표적인 군항 도시인 요코스카의 중심 상권에 자리 잡았습니다. 지역 주민과 관광객은 물론 미 해군 등 다양한 "
+ },
+ {
+  "k": "blog",
+  "t": "동두천 맛집 삼성수산 2호점 지행역 횟집 스끼다시 ㅣ 웨이팅 ㅣ 주차 내돈내산",
+  "u": "https://blog.naver.com/smile210703/224518614819",
+  "d": "2026-12-16",
+  "c": "​ ​ 동두천 지행역 삼성수산 2호점 새로 오픈했다고 해서 다녀왔어요 원래는 1호점 가려고 했는데 기가정이 2호점 오픈했다고 해서 오~ 해서 바로 달려갔는데 웨이팅 40분 기다리고 들어가서 음식 받는 데까지 1시간 30분 정도 기다렸어요! (저희는 평일 저녁 7시에 방문했어요) ​ ​ "
+ },
+ {
+  "k": "blog",
+  "t": "서울호랭이 명동 1호점 팥 디저트 카페, 호과 가격과 영업시간 총정리",
+  "u": "https://chuchuu.tistory.com/212",
+  "d": "2026-12-16",
+  "c": "새로 문을 열었어요. 이름은 서울호랭이, 2026년 12월 11일 명동 1호점으로 첫발을 뗀 브랜드랍니다. 마켓오와 비비고를 키워낸 노희영 총괄 기획자가 브랜드...팥과 민화 속 호랑이를 현대적으로 풀어낸 프리미엄 코리안 디저트 브랜드예요. 동짓날 팥죽을 나눠 먹고 팥시루떡으로 복을 빌"
+ },
+ {
+  "k": "blog",
+  "t": "범계 맛집 -김주방장중화제육-신라호텔 출신 불맛나는 중화제육 맛집, 범계 웨이팅 맛집",
+  "u": "https://blog.naver.com/swwww1202/224517422582",
   "d": "2026-12-15",
-  "c": "캐릭터로, 국내에서는 먼가 작고 귀여운 녀석을 줄인 먼작귀라는 이름으로 잘 알려져 있어요. 어린이뿐 아니라 2030 성인 팬덤까지 두텁게 형성되어 있어 외식 브랜드와 협업할 때마다 오픈런 현상이 이어지곤 하죠. ​ 탄탄한 팬층을 보유한 캐릭터인 만큼 이번 맥도날드 해피밀 역시 첫날부터 "
+  "c": "범계 중화제육 맛집 김주방장 중화제육 다녀왔어요. 예전에 오픈해서 지금까지 줄서는 범계 맛집이에요. 김주방장중화제육 경기도 안양시 동안구 평촌대로227번...분들은 안양시청 추천해요. 유명한 분들이 정말 많이 오셨더라고요. 예전엔 웨이팅이 계단 아래쪽까지 서있었다는데 이런 사진들 보고 "
  },
  {
   "k": "blog",
@@ -396,7 +452,7 @@
   "t": "마억두의 치히로 과자점 연남 후기, 오사카 휘낭시에 맛집 한국 1호점",
   "u": "https://blog.naver.com/gpdus508500/224516523515",
   "d": "2026-12-15",
-  "c": "마치에서 시작한 휘낭시에 전문 브랜드입니다! ​ 일본에만 매장이 25개나 있는데 그 한국 첫 매장이 바로 연남동에 생긴 거임 ㄷㄷ ​ 프랑스산 밀가루랑 소금...치히로 과자점 연남으로 오세요! ​ ​ 치히로 과자점 연남 웨이팅 저는 가오픈 때 가서 웨이팅 없이 바로 들어갔습니다. 근데 "
+  "c": "지금은 오픈했어요~ ​ 바로 치히로 과자점 연남 입니다! ​ 치히로 과자점은 일본 오사카 신마치에서 시작한 휘낭시에 전문 브랜드입니다! ​ 일본에만 매장이 25개나...열어서 헛걸음할 일이 없음! 연남동맛집, 연남동구움과자맛집, 홍대디저트맛집을 찾으셨다면 치히로 과자점 연남으로 오세요!"
  },
  {
   "k": "blog",
@@ -407,31 +463,10 @@
  },
  {
   "k": "blog",
-  "t": "메가커피 미국 뉴욕 1호점 진출 현황",
-  "u": "https://blog.naver.com/jumpominkook/224516405375",
-  "d": "2026-12-15",
-  "c": "미국에서도 가맹사업을 검토하고 있다는 것입니다. ​ 회사는 현지 1호점을 미국 시장 진출의 교두보로 활용하고, 향후 프랜차이즈 사업 가능성도 검토하겠다는...대비 저렴한 포지션을 확보할 수 있습니다. ​ * 메뉴 경쟁력: 한국식 음료와 디저트가 현지 고객에게 얼마나 지속적으로 통할지가 "
- },
- {
-  "k": "blog",
   "t": "서울호랭이 명동 1호점, 노희영 팥디저트 호과 가격·위치·메뉴 총정리 (한국의 도쿄바나나?)",
   "u": "https://blog.naver.com/imp0123/224515174100",
   "d": "2026-12-14",
   "c": "명동 1호점은 원래 팥고당 명동본점이 있던 자리예요. ​ ​ 왜 하필 팥과 호랑이일까 브랜드 이름은 서울, 팥, 호랑이 세 가지를 합쳤어요. 동짓날 팥죽으로 액운을...자수 키링, 볼캡 같은 굿즈 코너도 따로 있습니다. ​ 대표 메뉴와 가격 메뉴는 국내산 팥으로 만든 팥앙금 중심이고, "
- },
- {
-  "k": "blog",
-  "t": "[대전 빵집 투어] 몽심 대흥점 웨이팅부터 밀키연유 마들렌 & 휘낭시에 포장 리뷰",
-  "u": "https://blog.naver.com/mminkhh/224516323598",
-  "d": "2026-12-14",
-  "c": "대전 중구 중교로 32 1층 (마음편한병원 1층 위치) • 찾아가는 길: 대전 지하철 1호선 중구청역 1번 출구에서 도보 약 389m 거리 • 영업: 매일 11:00 ~ 18:00...우리가 토요일 3시에 방문했을때 이미 웨이팅 100번째라 1차 웨이팅 마감이었고 ​ 2차 웨이팅 오픈은"
- },
- {
-  "k": "blog",
-  "t": "삿포로 마사징 2호점 후기, 웨이팅 없이 즐긴 징기스칸 양고기 맛집 :)",
-  "u": "https://blog.naver.com/della_s/224516103926",
-  "d": "2026-12-14",
-  "c": "하나인 징기스칸! 저희도 맛있기로 유명한 마사징 본점을 찾아갔어요~ 처음에는 1호점으로 방문했는데 역시 유명한 맛집답게 대기 줄이 있더라구요 ㅜㅜ 마사징...싶기도 하고요ㅋㅋ 마사진 2호점 지하 매장 모습입니다 :) 알고 보니 재오픈한 매장이었는데, 오히려 저희가 묵었던 카락사 호텔 삿"
  },
  {
   "k": "web",
@@ -439,13 +474,6 @@
   "u": "https://www.mk.co.kr/news/business/12233454",
   "d": "2026-12-14",
   "c": "크루아상 같은 한국식 메뉴를 들고 세계 최대 커피 소비 시장 한복판에 뛰어든 것이다. K커피 브랜드들의 해외 진출 무대가 아시아를 넘어 북미로 넓어지고 있다. 14일 유통업계에 따르면 메가MGC커피는 지난 10..."
- },
- {
-  "k": "blog",
-  "t": "서울호랭이 명동 1호점 오픈! 노희영이 만든 K디저트, 팥으로 만든 호과·호랭이팥식빵 메뉴",
-  "u": "https://blog.naver.com/psm737373/224516066455",
-  "d": "2026-12-14",
-  "c": "팥칩과 콩칩 등 스낵류, 팥차와 음료 제품을 중심으로 유럽과 미주 시장 진출도 모색하고 있습니다. ​ K팝과 K뷰티처럼 한국을 대표하는 K디저트 브랜드를...서울호랭이 오픈 소식 정리 ​ 서울호랭이는 노희영이 브랜드 개발을 총괄한 새로운 프리미엄 팥 디저트 브랜드입니다. ​ 명동 1호점"
  },
  {
   "k": "blog",
@@ -474,13 +502,6 @@
   "u": "https://blog.naver.com/chukday/224513080616",
   "d": "2026-12-12",
   "c": "다이닝 레스토랑을 여는 거였어요. 돈이 없어서 그 전에 뭔가 빨리 돈이 되는 일을 해야 했고, 그때 떠오른 게 미션 지구의 타케리아에서 먹던 큼직한 부리또였어요. 1993년 7월 13일, 덴버대학교 근처 이스트 에번스가 1644번지에 문을 열었어요. 원래 아이스크림 가게였던 80제곱미터"
- },
- {
-  "k": "web",
-  "t": "“코스트코 보고 있나” 빗속에도 1000명 오픈런…트레이더스의 대반격",
-  "u": "https://biz.heraldcorp.com/article/10967325",
-  "d": "2026-12-12",
-  "c": "자체 브랜드 ‘T 스텐다드’의 3분기 매출은 전년 동기 대비 16.6%, T카페 매출은 15.5% 증가했다...생각하면 고무적이다. 2010년 11월 트레이더스 1호점인 용인 구성점 오픈 당시 신세계그룹의 창고형 할인점..."
  },
  {
   "k": "blog",
@@ -537,13 +558,6 @@
   "u": "https://blog.naver.com/dadiho/224507854952",
   "d": "2026-12-07",
   "c": "이곳 1호점(본점)은 철판 닭갈비, 숯불은 2호점 ​ ​ ​ ​ 출입구 옆 벽이 블루리본 스티커로 채워져 있었어요. ​ 얼핏 지나가면서 봐도 이 곳이 얼마나 소문난 맛집인지 느껴지더라고요. ​ 네이버 플레이스 소개에 따르면 블루리본 서베이에 13년 연속 선정됐다고 합니다! ​ ​ ​ ​"
- },
- {
-  "k": "blog",
-  "t": "[맛집] 망원 기요한 내돈내산 후기, 카이센동 먹는 순서·웨이팅 팁 + 츠지한 비교",
-  "u": "https://blog.naver.com/addy___/224506614641",
-  "d": "2026-12-07",
-  "c": "먹는다 ​ 📍 웨이팅 줄이는 팁 평일 점심이나 저녁 재오픈(5시) 15분 전쯤 가서 명단 먼저 적어두기! 혼자 오는 손님도 많아서 혼밥하기에도 전혀 어색하지 않다...조개, 문어, 청어알, 연어알, 생새우, 오이, 파! 두부, 쌀, 오징어는 국내산이다 ​ 나는 늘 기본 기요한동파! 기본"
  },
  {
   "k": "blog",
