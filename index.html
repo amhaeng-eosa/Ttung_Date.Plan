@@ -614,9 +614,11 @@ function toast(html,undo){const el=$('toast');el.innerHTML=html+(undo?' <button 
 function setHidden(list){hidden=list;save('dateplan.hidden',hidden);if(typeof pushMine==='function')pushMine();renderFilters();renderHidden()}
 function hideCourse(x){if(!hidden.includes(x.t))setHidden([x.t,...hidden]);draw();
   toast(`"${esc(x.t)}" 다시 안 나와요`,()=>{setHidden(hidden.filter(t=>t!==x.t));st.cur=x;renderPlan(x)})}
+// 코스 데이터에서 빠진 코스(예: 예전 해외여행 코스)는 숨긴 목록에 보여 주지 않음. 저장된 값은 그대로 두어서 코스가 돌아와도 숨김이 유지돼요.
 function renderHidden(){const box=$('hidden-list');if(!box)return;
-  const mine=hidden.map(t=>[t,1]),theirs=partnerHidden.filter(t=>!hidden.includes(t)).map(t=>[t,0]);
-  $('sub-hidden').textContent=(hidden.length+theirs.length)?(hidden.length+theirs.length)+'개':'';
+  const live=new Set(P.map(x=>x.t));
+  const mine=hidden.filter(t=>live.has(t)).map(t=>[t,1]),theirs=partnerHidden.filter(t=>live.has(t)&&!hidden.includes(t)).map(t=>[t,0]);
+  $('sub-hidden').textContent=(mine.length+theirs.length)?(mine.length+theirs.length)+'개':'';
   box.innerHTML=[...mine,...theirs].map(([t,m])=>`<li><span>${esc(t)}<small>${m?'내가 숨김':'상대가 숨김'}</small></span>${m?`<button class="btn ghost tiny" data-t="${esc(t)}">다시 보기</button>`:''}</li>`).join('')||'<li class="note">숨긴 코스가 없어요. 카드에서 눈 아이콘을 누르면 그 코스는 다시 안 나와요.</li>';
   box.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>setHidden(hidden.filter(t=>t!==b.dataset.t)))}
 // ── 기록: 다녀온 데이트 (날짜·코스·평가·한 줄 메모). 이 기기에 저장하고, 로그인하면 계정에, 커플 연결이면 상대 화면에도 보임

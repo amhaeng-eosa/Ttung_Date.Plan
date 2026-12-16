@@ -13,6 +13,8 @@ const seen = new Set();
 (P || []).forEach((x, i) => {
   const at = `P[${i}] ${x && x.t || ''}`;
   for (const k of ['c', 't', 'r', 's', 'd']) if (typeof (x || {})[k] !== 'string' || !x[k]) errs.push(`${at}: ${k} 없음`);
+  // 국내 코스만 (12/16 쩡밍 요청: 해외여행 제외). 해외여행(abr)이 다시 들어오면 배포를 막아요.
+  if (x && x.c && !['act', 'dom'].includes(x.c)) errs.push(`${at}: 분류 c='${x.c}' — 국내 코스(act·dom)만 넣을 수 있어요 (해외여행 제외)`);
   for (const k of ['h', 'n', 'b']) if (typeof (x || {})[k] !== 'number') errs.push(`${at}: ${k}가 숫자가 아님`);
   if (x && x.s && x.s !== 'all' && !x.s.split(' ').every(v => ['sp', 'su', 'fa', 'wi'].includes(v))) errs.push(`${at}: 계절 s='${x.s}'`);
   if (x && seen.has(x.t)) errs.push(`${at}: 같은 이름 코스가 또 있음 (찜·숨김이 이름으로 묶임)`);
