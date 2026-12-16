@@ -1188,9 +1188,14 @@ function initSync(){
   $('c-create').onclick=async()=>{const code=newCode();
     try{await sync.db.doc(`couples/${code}`).set({members:[sync.user.uid],createdAt:firebase.firestore.FieldValue.serverTimestamp()});await useCouple(code);setStatus('코드를 상대에게 보내 주세요')}catch(e){setStatus('코드 만들기 실패: '+(e.code||e.message))}};
   $('c-join').onclick=async()=>{const code=$('c-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<8){setStatus('코드 8자리를 확인해 주세요');return}
-    const ref=sync.db.doc(`couples/${code}`);
+    const ref=sync.db.doc(`couples/${code}`);setStatus('연결하는 중…');
+    // 없는 코드는 연결하지 않음 (예전엔 오타 코드도 문서 읽기만 되면 '연결된 것처럼' 보였음)
     try{await ref.update({members:firebase.firestore.FieldValue.arrayUnion(sync.user.uid)});await useCouple(code)}
-    catch(e){try{await ref.get();await useCouple(code)}catch(e2){setStatus('코드가 맞지 않거나 이미 두 명이 연결돼 있어요')}}};
+    catch(e){if(e&&e.code==='not-found'){setStatus('없는 코드예요. 상대에게 받은 8자리를 다시 확인해 주세요');return}
+      let snap=null;try{snap=await ref.get()}catch(e2){}
+      const mem=snap&&snap.exists?((snap.data()||{}).members||[]):null;
+      if(mem&&mem.includes(sync.user.uid)){await useCouple(code);return}
+      setStatus(mem?'이미 두 명이 연결된 코드예요':'코드가 맞지 않거나 이미 두 명이 연결돼 있어요')}};
   $('c-copy').onclick=async()=>{try{await navigator.clipboard.writeText(sync.code);$('c-copy').textContent='복사됨'}catch(e){}};
   firebase.auth().onAuthStateChanged(async u=>{
     sync.user=u;if(sync.unsub){sync.unsub();sync.unsub=null}sync.code=null;
