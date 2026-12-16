@@ -45,16 +45,20 @@ jobs:
           test -n "$id" && test "$id" != "null"
           sed -i "s/KV_ID/$id/" worker/wrangler.toml
       - name: 배포
+        id: deploy
         if: steps.keys.outputs.skip != 'true'
         working-directory: worker
-        run: npx --yes wrangler@4 deploy
+        run: |
+          npx --yes wrangler@4 deploy | tee /tmp/deploy.log
+          url=$(grep -oE 'https://ttung-push\.[a-z0-9-]+\.workers\.dev' /tmp/deploy.log | head -1)
+          test -n "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: 알림 서버 주소를 data/push.json에 적기
         if: steps.keys.outputs.skip != 'true'
         run: |
-          sub=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain')
-          test -n "$sub" && test "$sub" != "null"
-          url="https://ttung-push.$sub.workers.dev"
-          curl -fsS "$url/vapid" | jq -e .key > /dev/null
+          url="${{ steps.deploy.outputs.url }}"
+          # 새 workers.dev 주소는 퍼지는 데 잠깐 걸릴 수 있어서 몇 번 기다려 봄
+          for i in 1 2 3 4 5 6; do curl -fsS "$url/vapid" | jq -e .key > /dev/null && break; sleep 10; test $i -lt 6; done
           printf '{"url":"%s"}\n' "$url" > data/push.json
           git add data/push.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
