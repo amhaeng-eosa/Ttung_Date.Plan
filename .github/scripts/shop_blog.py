@@ -55,8 +55,8 @@ for area, lst in jl("data/teat.json")["d"].items():
     for h in lst: shops[key(h["n"], short(area))] = h["n"]
 for area, lst in jl("data/neweat.json")["d"].items():
     for h in lst: shops[key(h["n"], short(area))] = h["n"]
-src = open("index.html", encoding="utf-8").read()
-for m in re.finditer(r"\{n:'([^']+)',(?:q:'([^']+)',)?", src[src.find("const HOT=["):src.find("const hotUrl")]):
+src = (open("index.html", encoding="utf-8").read() + "\n" + open("data/courses.js", encoding="utf-8").read())  # HOT은 12/16부터 data/courses.js
+for m in re.finditer(r"\{n:'([^']+)',(?:q:'([^']+)',)?", src[src.find("const HOT=["):src.find("}];", src.find("const HOT=[")) + 3]):
     shops[key(m.group(2) or m.group(1))] = m.group(1)
 
 try: old = jl("data/shop_blog.json")["d"]

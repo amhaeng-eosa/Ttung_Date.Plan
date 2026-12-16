@@ -37,7 +37,7 @@ def anchor(q):
                 return kw, x
     return None, None
 
-src = (here / "index.html").read_text(encoding="utf-8")
+src = (here / "index.html").read_text(encoding="utf-8") + "\n" + (here / "data" / "courses.js").read_text(encoding="utf-8")  # 코스는 12/16부터 data/courses.js
 courses = []
 for m in re.finditer(r"\{c:'(act|dom)',t:'([^']*)',(.*?)q:\[([^\]]*)\]", src):
     body = m.group(3)

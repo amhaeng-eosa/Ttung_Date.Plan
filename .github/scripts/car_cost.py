@@ -50,7 +50,7 @@ res = dict(old.get('d') or {})
 date = old.get('date', TODAY)
 orig = {k: os.environ.get('ORIGIN_' + k.upper(), '') for k in ('h', 'n')}
 if KK and all(orig.values()):
-    P = json.loads(subprocess.run(['node', '-e', r'''const s=require("fs").readFileSync("index.html","utf8");
+    P = json.loads(subprocess.run(['node', '-e', r'''const fs=require("fs"),s=fs.readFileSync("index.html","utf8")+"\n"+fs.readFileSync("data/courses.js","utf8");
 const P=eval(s.match(/const P=(\[[\s\S]*?\n\]);/)[1]);console.log(JSON.stringify(P.map(x=>({t:x.t,tr:x.tr,q:x.q,h:x.h,n:x.n,g:x.g||0}))))'''],
                               capture_output=True, text=True, check=True).stdout)
     fix = json.load(open('data/toll_dest.json')) if os.path.exists('data/toll_dest.json') else {}

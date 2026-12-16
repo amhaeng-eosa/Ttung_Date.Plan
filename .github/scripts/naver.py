@@ -81,7 +81,7 @@ for q in DISC_Q:
     time.sleep(0.2)
 
 # 3) 이름별 블로그 글 수
-names = re.findall(r"\{n:'([^']+)'", open("index.html", encoding="utf-8").read())
+names = re.findall(r"\{n:'([^']+)'", (open("index.html", encoding="utf-8").read() + "\n" + open("data/courses.js", encoding="utf-8").read()))
 try: names += json.load(open("data/naver_watch.json", encoding="utf-8")).get("names", [])
 except Exception: pass
 names = list(dict.fromkeys(n.strip() for n in names if n.strip()))[:60]
