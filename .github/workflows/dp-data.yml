@@ -2,7 +2,7 @@ name: Date planner data
 
 on:
   schedule:
-    - cron: '2 22 * * *'   # 매일 07:02 KST (월요일은 맛집·이용 정보 전체)
+    - cron: '2 */3 * * *'   # 3시간마다 시도, 오늘(KST) 이미 돌았으면 건너뜀 (월요일 묶음은 run.py가 7일 지났는지로 판단)
   workflow_dispatch:
     inputs:
       task:
@@ -23,15 +23,22 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: 이미 최신이면 건너뛰기 (예약 실행만)
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: python3 .github/scripts/fresh.py data/neweat.json date today
       - name: Install pyproj (new_eat 좌표 변환)
+        if: steps.fresh.outputs.skip != 'true'
         run: pip install -q pyproj
       - name: Build data
+        if: steps.fresh.outputs.skip != 'true'
         run: python3 .github/scripts/dp/run.py
         env:
           TASK: ${{ github.event.inputs.task }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
       - name: Commit if changed
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           for f in eat near teat neweat info review_sum hot_candidates region_grid; do [ -f data/$f.json ] && git add data/$f.json; done
           if git diff --cached --quiet; then echo "no change"; exit 0; fi

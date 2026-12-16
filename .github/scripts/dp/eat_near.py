@@ -2,7 +2,7 @@
 # 뭐 먹지: 동네×메뉴별 카카오맵 검색 상위 가게 3곳을 미리 받아 data/near.json 에 저장
 import json,re,os,urllib.request,urllib.parse,time
 K=os.environ['KAKAO_REST_KEY'].strip()
-s=open('index.html').read()
+s=open('index.html',encoding='utf-8').read()  # MENUS는 앱 코드(index.html)에 있음
 menus=json.loads('['+re.search(r"const MENUS=\[(.*?)\];",s,re.S).group(1).replace("'",'"')+']')
 AREAS={'동탄':(127.09573,37.19994,2500),'수원 행궁동':(127.01404,37.28191,1500),'광교':(127.06692,37.28422,2000),'오산':(127.06681,37.14552,2500),
 '병점':(127.03320,37.20675,2000),'천안 불당동':(127.10850,36.81737,2000),'평택':(127.08557,36.99064,2000),

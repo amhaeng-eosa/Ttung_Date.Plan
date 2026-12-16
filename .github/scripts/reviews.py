@@ -41,7 +41,7 @@ def sentences(text):
         if 10 <= len(s) <= 70 and not JUNK.search(s):
             yield s
 
-html = open("index.html", encoding="utf-8").read()
+html = (open("index.html", encoding="utf-8").read() + "\n" + open("data/courses.js", encoding="utf-8").read())  # 코스 데이터는 12/16부터 data/courses.js
 ver = {}
 m = re.search(r"^const VER=(\{.*\});", html, re.M)
 if m:

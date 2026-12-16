@@ -46,7 +46,7 @@ F = {
 FEE = re.compile(r'요금|입장료|이용료|관람료|체험료|이용 요금|입 장 료')
 RSV = re.compile(r'예약|예매')
 
-src = open(D + 'index.html', encoding='utf-8').read()
+src = open(D + 'index.html', encoding='utf-8').read() + '\n' + open(D + 'data/courses.js', encoding='utf-8').read()  # 코스는 12/16부터 data/courses.js
 ver = json.loads(re.search(r'^const VER=(\{.*\});', src, re.M).group(1))
 body = src[src.index('const P=['):src.index('\n];', src.index('const P=['))]
 courses = [(t, re.search(r"v:'(\w+)'", l).group(1) if re.search(r"v:'(\w+)'", l) else '') for l in body.split('\n') if l.startswith('{') for t in [re.search(r"t:'((?:[^'\\]|\\.)*)'", l).group(1)]]

@@ -1,0 +1,34 @@
+name: Courses check
+
+# 코스 데이터(data/courses.js)나 앱(index.html)이 바뀔 때마다 앱이 깨지지 않는지 검사.
+# 실패하면 Actions에 빨간 표시가 남고, 주간 점검이 알려 줘요. (Pages 배포를 막지는 않아요)
+on:
+  push:
+    branches: [main]
+    paths: ['data/courses.js', 'index.html', 'sw.js', '.github/scripts/check_courses.js']
+  pull_request:
+    paths: ['data/courses.js', 'index.html', 'sw.js', '.github/scripts/check_courses.js']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 코스 데이터 검사
+        run: node .github/scripts/check_courses.js
+      - name: 앱 스크립트 문법 검사
+        run: |
+          node --check data/courses.js
+          node --check sw.js
+          python3 - <<'PY'
+          import re, subprocess, pathlib
+          html = pathlib.Path('index.html').read_text(encoding='utf-8')
+          for i, s in enumerate(re.findall(r'<script>(.*?)</script>', html, re.S)):
+              p = pathlib.Path(f'/tmp/app{i}.js'); p.write_text(s, encoding='utf-8')
+              subprocess.run(['node', '--check', str(p)], check=True)
+          print('inline scripts OK')
+          PY

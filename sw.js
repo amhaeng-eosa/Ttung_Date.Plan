@@ -1,4 +1,4 @@
-// 뚱플랜 오프라인 저장(v2, 12/9): 앱 화면과 데이터는 열 때마다 새 버전을 먼저 받고(3.5초 안에 안 오거나 오프라인이면 저장본),
+// 뚱플랜 오프라인 저장(v2, 12/9; 12/16 data/courses.js도 최신 우선): 앱 화면과 데이터는 열 때마다 새 버전을 먼저 받고(3.5초 안에 안 오거나 오프라인이면 저장본),
 // 아이콘·글꼴·라이브러리처럼 잘 안 바뀌는 파일만 저장본 먼저. 캐시 이름을 바꾸면 예전 저장본은 지움.
 const C = 'ttung-v2';
 self.addEventListener('install', () => self.skipWaiting());
@@ -27,8 +27,8 @@ self.addEventListener('fetch', e => {
   const same = u.origin === location.origin;
   const ext = /^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(u.host);
   if (!same && !ext) return; // 로그인·Firestore 등은 그대로
-  // 앱 화면(index.html)·데이터(json)·manifest는 최신 우선
-  if (same && (r.mode === 'navigate' || /\.(html|json|webmanifest)$/.test(u.pathname) || u.pathname.endsWith('/'))) return fresh(e, r);
+  // 앱 화면(index.html)·데이터(json, data/courses.js)·manifest는 최신 우선
+  if (same && (r.mode === 'navigate' || /\.(html|json|webmanifest)$/.test(u.pathname) || /\/data\/[^/]+\.js$/.test(u.pathname) || u.pathname.endsWith('/'))) return fresh(e, r);
   // 나머지(아이콘·글꼴·라이브러리)는 저장본 먼저, 뒤에서 갱신
   e.respondWith(caches.open(C).then(async x => {
     const hit = await x.match(r);

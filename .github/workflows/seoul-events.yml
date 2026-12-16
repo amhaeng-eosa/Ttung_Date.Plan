@@ -2,7 +2,7 @@ name: Seoul events
 
 on:
   schedule:
-    - cron: '17 22 * * *'   # 매일 07:17 KST (아침 업데이트 전)
+    - cron: '17 */3 * * *'   # 3시간마다 시도, 오늘(KST) 이미 받았으면 건너뜀
   workflow_dispatch:
 
 concurrency:
@@ -17,11 +17,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 이미 최신이면 건너뛰기 (예약 실행만)
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: python3 .github/scripts/fresh.py data/seoul-events.json fetched today
       - name: Fetch Seoul cultural events
+        if: steps.fresh.outputs.skip != 'true'
         env:
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
         run: python3 .github/scripts/seoul_events.py
       - name: Commit if changed
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           git add data/seoul-events.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
