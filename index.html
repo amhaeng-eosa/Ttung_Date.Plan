@@ -182,7 +182,7 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .eyebrow{display:flex;gap:6px;flex-wrap:wrap}
 .pill{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
 .pill.hot{background:var(--soft);color:var(--accent)}
-.pill.due{background:var(--ink);color:var(--paper);font-weight:700}.pill.soon{background:var(--chip);color:var(--ink)}
+.pill.due{background:var(--ink);color:var(--paper);font-weight:700}.pill.off{background:none;border:1px dashed var(--line,#ddd);color:var(--muted)}.pill.soon{background:var(--chip);color:var(--ink)}
 .cmpwrap{overflow-x:auto;margin:10px 0 4px;border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;background:var(--paper)}.cmp{border-collapse:collapse;font-size:.8rem;min-width:100%}.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:110px}.cmp thead th{font-weight:700;color:var(--ink)}.cmp tbody th{position:sticky;left:0;background:var(--paper);color:var(--muted);font-weight:600;min-width:64px;white-space:nowrap}.cmp tr:last-child>*{border-bottom:0}.cmp .lo{color:var(--accent);font-weight:700}
 .pill.new{background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:.04em}
 .ticket h2.ttl{font-family:var(--body);font-weight:700;font-size:1.6rem;line-height:1.25;letter-spacing:-.02em;margin:0}
@@ -680,6 +680,8 @@ const TRNAME={car:'차로',train:'차+기차로',transit:'차+전철/기차로',
 const m=new Date().getMonth()+1;
 const NOW=m>=3&&m<=5?'sp':m>=6&&m<=8?'su':m>=9&&m<=11?'fa':'wi';
 
+// 지금 계절에 어울리는지 (s: all 또는 sp su fa wi)
+const inSeason=x=>x.s==='all'||x.s.split(' ').includes(NOW);
 const st={from:'h',time:0,cat:'all',budget:0,region:'all',len:'all',season:false,hot:false,when:null,cur:null};
 const LENS=[['all','전체'],['short','반나절·저녁'],['day','하루'],['1n','1박2일'],['2n','2박3일 이상']];
 const lenOf=d=>d==='반나절'||d==='저녁'?'short':d==='하루'?'day':d==='1박2일'?'1n':'2n';
@@ -706,7 +708,7 @@ function rainOut(x){if(st.when==null)return false;const w=wxOf(x,st.when);return
 function loadWx(){if(!/^https?:/.test(location.protocol)||!/(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))return;
   fetch('data/weather.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.regions)return;WX=d;renderFilters();if(st.cur)renderPlan(st.cur)}).catch(()=>{})}
 // 해외는 공항까지 시간이라 이동시간 필터에서 제외
-function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||x.s==='all'||x.s.split(' ').includes(NOW))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x)&&!ended(x)&&(!st.fresh||isNew(x)))}
+function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||inSeason(x))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x)&&!ended(x)&&(!st.fresh||isNew(x)))}
 function regions(){const set=[];P.forEach(x=>{if((st.cat==='all'||x.c===st.cat)&&!set.includes(x.r))set.push(x.r)});return set}
 
 function chips(el,items,val,on){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',String(v===val));b.onclick=()=>on(v);el.appendChild(b)})}
@@ -838,7 +840,7 @@ function renderPlan(x){
   const isSaved=saved.includes(x.t);
   const seasons=x.s==='all'?'사계절':x.s.split(' ').map(s=>SEASONNAME[s]).join('·');
   const mv=x.tr==='air'?dur(Math.min(x.h,x.n)):dur(x[st.from]);
-  t.innerHTML=`<div class="eyebrow">${isNew(x)?'<span class="pill new">NEW</span>':''}${duePill(x)}<span class="pill">${CATNAME[x.c]}</span><span class="pill">${esc(x.r)}</span><span class="pill">${seasons}</span>${x.ind?'<span class="pill">실내</span>':''}${x.src?'<span class="pill hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="pill hot">상대도 찜</span>':''}</div>
+  t.innerHTML=`<div class="eyebrow">${isNew(x)?'<span class="pill new">NEW</span>':''}${duePill(x)}<span class="pill">${CATNAME[x.c]}</span><span class="pill">${esc(x.r)}</span><span class="pill${inSeason(x)?'':' off'}">${inSeason(x)?seasons:seasons+' 추천 · 지금은 제철 아님'}</span>${x.ind?'<span class="pill">실내</span>':''}${x.src?'<span class="pill hot">요즘 핫함</span>':''}${partner.includes(x.t)?'<span class="pill hot">상대도 찜</span>':''}</div>
     <h2 class="ttl">${esc(x.t)}</h2>
     <p class="pitch">${esc(x.p)}</p>
     <dl class="facts"><div><dt>${x.tr==='air'?'공항까지':'편도 이동'}</dt><dd>${mv}</dd></div><div><dt>2인 비용</dt><dd>${x.b}만원</dd></div><div><dt>기간</dt><dd>${esc(x.d)}</dd></div></dl>
@@ -918,6 +920,8 @@ function draw(){
   // 한 바퀴 다 볼 때까지 이미 본 코스는 다시 안 뽑음 (조건 안 코스를 다 보면 그 조건만 초기화)
   let fresh=p.filter(x=>!seen.includes(x.t)&&x!==st.cur);
   if(!fresh.length){const ts=new Set(p.map(x=>x.t));seen=seen.filter(t=>!ts.has(t));fresh=p.length>1&&st.cur?p.filter(x=>x!==st.cur):p}
+  // 계절 필터를 꺼 둬도 지금 계절에 맞는 코스를 먼저 뽑고, 그걸 다 본 뒤에야 철 지난 코스가 나옴
+  {const ok=fresh.filter(inSeason);if(ok.length)fresh=ok}
   const pick=fresh[Math.floor(Math.random()*fresh.length)];
   seen=[...seen.filter(t=>t!==pick.t),pick.t];save('dateplan.seen',seen);
   const t=$('ticket');detailOpen=false;
