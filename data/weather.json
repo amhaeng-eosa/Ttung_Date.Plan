@@ -1,7 +1,7 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261216 0500",
-"fetched": "2026-12-16 07:15 KST",
+"base": "20261216 1100",
+"fetched": "2026-12-16 12:56 KST",
 "regions": {
 "서울": {
 "city": "서울",
@@ -10,7 +10,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
+"tmin": 5,
 "tmax": 6,
 "dust": "좋음"
 },
@@ -45,7 +45,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
+"tmin": 5,
 "tmax": 7,
 "dust": "좋음"
 },
@@ -115,7 +115,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
+"tmin": 5,
 "tmax": 7,
 "dust": "좋음"
 },
@@ -185,7 +185,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 4,
+"tmin": 6,
 "tmax": 7,
 "dust": "좋음"
 },
@@ -220,7 +220,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 1,
+"tmin": 4,
 "tmax": 5
 },
 "2026-12-17": {
@@ -253,7 +253,7 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 7,
+"tmin": 11,
 "tmax": 11,
 "dust": "좋음"
 },
@@ -263,7 +263,7 @@
 "wet": false,
 "tmin": 5,
 "tmax": 11,
-"dust": "좋음"
+"dust": "보통"
 },
 "2026-12-18": {
 "text": "맑음",
