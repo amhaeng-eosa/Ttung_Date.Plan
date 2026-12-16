@@ -703,5 +703,36 @@
    "2026-12-15",
    "2026-12-16"
   ]
+ },
+ "답십리 미디어아트 전시 〈익숙한 세계, 낯선 감각〉": {
+  "price": "무료",
+  "s": [
+   "서울시 문화행사 정보·동대문문화재단 안내",
+   "http://ddmac.or.kr/sub04/sub01.php?type=view&uid=9610",
+   "2026-12-17",
+   "2026-12-17"
+  ]
+ },
+ "둘리뮤지엄 〈둘리가 사는 동네〉 전시 + 쌍문동": {
+  "price": "평일 4,000원 · 주말·공휴일 5,000원",
+  "hours": "10:00~18:00(17:00 입장 마감)",
+  "rest": "매주 월요일(공휴일이면 다음 날), 1월 1일, 설·추석 연휴",
+  "s": [
+   "한국관광공사 정보: 둘리뮤지엄",
+   "https://www.ktriptips.com/kor/culture/2033802",
+   "2026-12-17",
+   "2026-12-17"
+  ]
+ },
+ "세종문화회관 유니버설발레단 〈호두까기인형〉 + 광화문 야경": {
+  "price": "VIP 140,000원 · R 120,000원 · S 90,000원 · A 60,000원 · B 30,000원",
+  "rsv": "예매 필요",
+  "ru": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37726&menuNo=200320",
+  "s": [
+   "세종문화회관: 유니버설발레단 호두까기인형",
+   "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37726&menuNo=200320",
+   "2026-12-17",
+   "2026-12-17"
+  ]
  }
 }
