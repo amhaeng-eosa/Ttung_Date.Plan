@@ -2,7 +2,7 @@ name: Car cost
 
 on:
   schedule:
-    - cron: '12 22 * * *'   # 매일 07:12 KST (휘발유값 매일, 통행료는 새 코스만·월요일 전체)
+    - cron: '12 */3 * * *'   # 3시간마다 시도, 오늘(KST) 기름값을 이미 받았으면 건너뜀 (통행료 전체 계산은 월요일 또는 7일 지났을 때)
   workflow_dispatch:
     inputs:
       full:
@@ -22,7 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 이미 최신이면 건너뛰기 (예약 실행만)
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: python3 .github/scripts/fresh.py data/toll.json fuel.pdate today
       - name: Toll (Kakao Mobility) and fuel price (Opinet)
+        if: steps.fresh.outputs.skip != 'true'
         run: python3 .github/scripts/car_cost.py
         env:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
@@ -31,6 +36,7 @@ jobs:
           ORIGIN_N: ${{ secrets.ORIGIN_N }}
           FULL: ${{ github.event.inputs.full }}
       - name: Commit if changed
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           git add data/toll.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi

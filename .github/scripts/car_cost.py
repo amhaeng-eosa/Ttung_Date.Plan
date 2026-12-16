@@ -1,6 +1,6 @@
 """코스별 이동 비용 → data/toll.json
 - 통행료: 카카오모빌리티 길찾기 추천 경로 통행료 × 50%(경차 감면). 화성(h)·천안(n) 출발.
-  새 코스만 계산, FULL=1 이거나 월요일이면 전체 다시 계산. 도착지 고정은 data/toll_dest.json.
+  새 코스만 계산, FULL=1 이거나 월요일이거나 마지막 전체 계산(full)이 7일 지났으면 전체 다시 계산. 도착지 고정은 data/toll_dest.json.
 - 기름값 기준: 오피넷 보통휘발유 평균(경기=화성 출발, 충남=천안 출발) + data/fuel_base.json 연비.
 비밀값: KAKAO_REST_KEY, OPINET_KEY, ORIGIN_H, ORIGIN_N("경도,위도"). 출발 좌표는 결과 파일에 넣지 않음.
 """
@@ -12,6 +12,12 @@ KK = os.environ.get('KAKAO_REST_KEY', '')
 H = {'Authorization': 'KakaoAK ' + KK}
 OUT = 'data/toll.json'
 old = json.load(open(OUT)) if os.path.exists(OUT) else {'d': {}}
+# 예약 실행이 늦어 월요일을 넘겨도 주 1회 전체 계산이 빠지지 않게 마지막 전체 계산 날짜로도 판단
+try:
+    FULL_STALE = (time.mktime(time.strptime(TODAY, '%Y-%m-%d')) - time.mktime(time.strptime(old.get('full', '2000-01-01'), '%Y-%m-%d'))) / 86400 >= 7
+except Exception:
+    FULL_STALE = True
+last_full = old.get('full')
 
 
 def get(u, headers=None):
@@ -48,7 +54,9 @@ if KK and all(orig.values()):
 const P=eval(s.match(/const P=(\[[\s\S]*?\n\]);/)[1]);console.log(JSON.stringify(P.map(x=>({t:x.t,tr:x.tr,q:x.q,h:x.h,n:x.n,g:x.g||0}))))'''],
                               capture_output=True, text=True, check=True).stdout)
     fix = json.load(open('data/toll_dest.json')) if os.path.exists('data/toll_dest.json') else {}
-    full = os.environ.get('FULL') == '1' or MONDAY
+    full = os.environ.get('FULL') == '1' or MONDAY or FULL_STALE
+    if full:
+        last_full = TODAY
     names = {x['t'] for x in P}
     res = {t: v for t, v in res.items() if t in names}  # 지운 코스 정리
     for x in P:
@@ -76,6 +84,6 @@ const P=eval(s.match(/const P=(\[[\s\S]*?\n\]);/)[1]);console.log(JSON.stringify
 else:
     print('toll skipped: KAKAO_REST_KEY/ORIGIN_* not set')
 
-json.dump({'date': date, 'src': '카카오맵 길찾기(추천 경로) 통행료에 경차 50% 감면 적용', 'fuel': fuel, 'd': res},
+json.dump({'date': date, 'src': '카카오맵 길찾기(추천 경로) 통행료에 경차 50% 감면 적용', 'fuel': fuel, **({'full': last_full} if last_full else {}), 'd': res},
           open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('courses', len(res))

@@ -2,7 +2,7 @@ name: Weather
 
 on:
   schedule:
-    - cron: '43 20,2,8,14 * * *'   # 05:43, 11:43, 17:43, 23:43 KST
+    - cron: '43 */2 * * *'   # 2시간마다 시도, 3시간 안에 받았으면 건너뜀 (예약 실행이 자주 빠져서 하루 4번이 안 지켜졌음)
   workflow_dispatch:
 
 permissions:
@@ -17,11 +17,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 이미 최신이면 건너뛰기 (예약 실행만)
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: python3 .github/scripts/fresh.py data/weather.json fetched 3
       - name: Fetch KMA short-term forecast
+        if: steps.fresh.outputs.skip != 'true'
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python3 .github/scripts/weather.py
       - name: Commit if changed
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           git add data/weather.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
