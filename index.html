@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="notif01"</script>
+<script>window.FB_LAZY=1;window.APP_VER="notif02"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -497,8 +497,9 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
         <label><span>상대의 찜</span><input type="checkbox" data-k="save" checked></label>
         <label><span>오늘 새 코스 (아침·낮·저녁 확인)</span><input type="checkbox" data-k="course" checked></label>
       </div>
-      <div class="actions"><button class="btn draw small" id="notif-on">알림 켜기</button><button class="btn ghost" id="notif-off" hidden>알림 끄기</button></div>
+      <div class="actions"><button class="btn draw small" id="notif-on">알림 켜기</button><button class="btn ghost" id="notif-test" hidden>테스트 알림</button><button class="btn ghost" id="notif-off" hidden>알림 끄기</button></div>
       <p class="note" id="notif-status"></p>
+      <p class="note" id="notif-server"></p>
     </div>
     <div id="set-brand" class="set-page" data-title="앱 이름/아이콘 변경" hidden></div>
     <div id="set-share" class="set-page" data-title="찜 목록 보내기" hidden><p class="note">로그인 없이 링크로 내 찜을 보내는 방법이에요. 커플 연결을 했다면 자동으로 맞춰지니 안 보내도 돼요.</p></div>
@@ -1179,7 +1180,21 @@ function renderNotif(msg){const st=$('notif-status');
     :!PUSH_URL?'알림 서버를 준비하는 중이에요. 준비되면 여기서 켤 수 있어요.'
     :!u?'내 계정에서 로그인한 뒤 켤 수 있어요.'
     :notifOn()?(sync.code?'켜져 있어요. 상대도 자기 폰에서 켜야 서로 알림이 가요.':'켜져 있어요. 커플 연결을 하면 상대의 한마디·찜 알림도 와요.'):'');
-  $('notif-on').disabled=!window.FB_LAZY||!notifCan()||!PUSH_URL||!u}
+  $('notif-on').disabled=!window.FB_LAZY||!notifCan()||!PUSH_URL||!u;$('notif-test').hidden=!notifOn()||!u||!PUSH_URL;notifServer()}
+// 서버가 마지막으로 새 코스를 확인한 결과 (등록된 폰 수, 보낸 수). 알림이 안 올 때 원인 찾기용
+function notifServer(){const el=$('notif-server');if(!PUSH_URL){el.textContent='';return}
+  const t=x=>new Date(x).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  fetch(PUSH_URL+'/status',{cache:'no-store'}).then(r=>r.json()).then(d=>{const c=d.course,k=d.courseSent;
+    el.textContent='서버에 등록된 폰 '+d.phones+'대'+(c?' · 마지막 새 코스 확인 '+t(c.at)+(c.error?' (오류: '+c.error+')':', 오늘 새 코스 '+(c.found||0)+'개'):'')
+      +(k?' · 마지막 새 코스 알림 '+t(k.at)+', '+k.phones+'대 중 '+k.sent+'대에 보냄':'')}).catch(()=>{el.textContent=''})}
+$('notif-test').onclick=async()=>{renderNotif('테스트 알림 보내는 중…');
+  try{const s=await notifSub();let r=await notifPost('/test',{endpoint:s.endpoint});
+    if(!r.registered){await notifRegister();r=await notifPost('/test',{endpoint:s.endpoint})}
+    const codes=Object.keys(r.codes||{}).join(', ');
+    renderNotif(!r.registered?'이 폰이 서버에 등록되지 않았어요. 알림을 껐다가 다시 켜 주세요.'
+      :r.sent?'테스트 알림을 보냈어요. 몇 초 안에 안 뜨면 폰 설정 > 알림 > 뚱플랜에서 알림 허용을 확인해 주세요.'
+      :'보내지 못했어요 ('+(codes||'응답 없음')+'). 이 문구를 그대로 알려 주세요.')}
+  catch(e){renderNotif('테스트 알림을 못 보냈어요 ('+(e.message||e)+')')}};
 async function notifSub(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
   if(!s){const k=(await (await fetch(PUSH_URL+'/vapid')).json()).key;
     const raw=atob(k.replace(/-/g,'+').replace(/_/g,'/'));s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}

@@ -2,6 +2,7 @@
 //  1) 폰마다 '알림 켜기'를 누르면 그 폰의 푸시 구독을 KV에 저장 (/sub, /unsub)
 //  2) 한마디를 쓰거나 찜을 하면 앱이 /notify를 불러서 같은 커플의 상대 폰에만 알림
 //  3) 매일 아침·낮·저녁 data/courses.js에서 오늘(KST) 추가된 코스(add)를 세서, 새로 늘었으면 모두에게 알림
+//  4) /status: 등록된 폰 수와 마지막 새 코스 확인·알림 결과(숫자·상태 코드만), /test: 그 폰에만 테스트 알림
 // 누가 불렀는지는 Firebase 로그인 토큰으로 확인하고, 커플 멤버인지는 그 사람 권한으로 Firestore를 읽어 확인해요.
 // 비밀키(VAPID)는 처음 쓸 때 스스로 만들어 KV에 넣어 둬요. 그래서 따로 넣을 비밀값이 없어요.
 import { makeVapid, sendPush } from './push.js';
@@ -67,18 +68,24 @@ async function who(req) {
 }
 
 async function deliver(env, keys, msg) {
-  const v = await vapid(env); let sent = 0;
+  const v = await vapid(env); let sent = 0; const codes = {};
   for (const k of keys) {
     const rec = await env.PUSH.get(k, 'json');
     if (!rec || !rec.sub) continue;
-    if (rec.prefs && rec.prefs[msg.kind] === false) continue;
+    if (rec.prefs && rec.prefs[msg.kind] === false) { codes.off = (codes.off || 0) + 1; continue; }
+    let c;
     try {
-      const s = await sendPush(rec.sub, JSON.stringify(msg), v, APP);
-      if (s === 404 || s === 410) await env.PUSH.delete(k); else if (s < 300) sent++;
-    } catch (e) { }
+      const r = await sendPush(rec.sub, JSON.stringify(msg), v, APP);
+      if (r.status === 404 || r.status === 410) await env.PUSH.delete(k); else if (r.status < 300) sent++;
+      c = String(r.status) + (r.reason ? ' ' + r.reason : '');
+    } catch (e) { c = 'err ' + String(e.message || e).slice(0, 30); }
+    codes[c] = (codes[c] || 0) + 1;
   }
-  return sent;
+  return { sent, codes };
 }
+
+// 마지막 결과를 남겨서 /status로 볼 수 있게 (개인정보 없이 숫자·상태 코드만)
+const logPut = (env, name, o) => env.PUSH.put('log:' + name, JSON.stringify({ at: new Date().toISOString(), ...o }), { expirationTtl: 30 * 86400 }).catch(() => {});
 
 async function listAll(env, prefix) {
   const out = []; let cursor;
@@ -88,23 +95,30 @@ async function listAll(env, prefix) {
 
 // ── 아침 새 코스: 오늘 add 날짜인 코스가 지난번 알림 때보다 늘었으면 알림
 async function morning(env) {
-  const r = await fetch(APP + 'data/courses.js?t=' + Date.now(), { cf: { cacheTtl: 0 } });
-  if (!r.ok) return;
-  const day = todayK(), titles = [];
-  for (const line of (await r.text()).split('\n')) {
-    if (!line.startsWith('{c:') || !line.includes(`add:'${day}'`)) continue;
-    const m = line.match(/[{,]t:'((?:[^'\\]|\\.)*)'/);
-    if (m) titles.push(m[1].replace(/\\'/g, "'"));
-  }
-  const before = Number(await env.PUSH.get('course:' + day) || 0);
-  if (titles.length <= before) return;
-  const fresh = titles.slice(before);
-  await env.PUSH.put('course:' + day, String(titles.length), { expirationTtl: 3 * 86400 });
-  const keys = [...new Set(await listAll(env, 's:'))];
-  await deliver(env, keys, {
-    kind: 'course', title: `새 데이트 코스 ${fresh.length}개`,
-    body: clip(fresh.slice(0, 3).join(' · ') + (fresh.length > 3 ? ` 외 ${fresh.length - 3}개` : ''), 120), url: APP, tag: 'course-' + day,
-  });
+  const day = todayK();
+  try {
+    const r = await fetch(APP + 'data/courses.js?t=' + Date.now(), { cf: { cacheTtl: 0 } });
+    if (!r.ok) return logPut(env, 'course', { day, error: 'courses ' + r.status });
+    const titles = [];
+    for (const line of (await r.text()).split('\n')) {
+      if (!line.startsWith('{c:') || !line.includes(`add:'${day}'`)) continue;
+      const m = line.match(/[{,]t:'((?:[^'\\]|\\.)*)'/);
+      if (m) titles.push(m[1].replace(/\\'/g, "'"));
+    }
+    const before = Number(await env.PUSH.get('course:' + day) || 0);
+    const keys = [...new Set(await listAll(env, 's:'))];
+    if (titles.length <= before) return logPut(env, 'course', { day, found: titles.length, before, phones: keys.length, sent: 0 });
+    // 등록된 폰이 없으면 '보냄' 표시를 안 남겨서, 나중에 켠 폰도 그날 다음 확인 때 받게
+    if (!keys.length) return logPut(env, 'course', { day, found: titles.length, before, phones: 0, sent: 0 });
+    const fresh = titles.slice(before);
+    await env.PUSH.put('course:' + day, String(titles.length), { expirationTtl: 3 * 86400 });
+    const res = await deliver(env, keys, {
+      kind: 'course', title: `새 데이트 코스 ${fresh.length}개`,
+      body: clip(fresh.slice(0, 3).join(' · ') + (fresh.length > 3 ? ` 외 ${fresh.length - 3}개` : ''), 120), url: APP, tag: 'course-' + day,
+    });
+    const o = { day, found: titles.length, before, phones: keys.length, ...res };
+    await logPut(env, 'course', o); await logPut(env, 'coursesent', o);
+  } catch (e) { await logPut(env, 'course', { day, error: String(e.message || e).slice(0, 60) }); }
 }
 
 export default {
@@ -114,6 +128,10 @@ export default {
     try {
       if (req.method === 'GET' && u.pathname === '/vapid') return json({ key: (await vapid(env)).pub });
       if (req.method === 'GET' && u.pathname === '/') return json({ ok: true });
+      if (req.method === 'GET' && u.pathname === '/status') {
+        const keys = await listAll(env, 's:');
+        return json({ phones: keys.length, course: await env.PUSH.get('log:course', 'json'), courseSent: await env.PUSH.get('log:coursesent', 'json'), notify: await env.PUSH.get('log:notify', 'json'), test: await env.PUSH.get('log:test', 'json') });
+      }
       if (req.method !== 'POST') return json({ error: 'not found' }, 404);
       if (u.pathname === '/sub') {
         const { b, user, group } = await who(req);
@@ -132,6 +150,16 @@ export default {
         for (const k of await listAll(env, 's:')) if (k.endsWith(`:${user.uid}:${h}`)) await env.PUSH.delete(k);
         return json({ ok: true });
       }
+      if (u.pathname === '/test') {
+        // 이 폰에만 테스트 알림. 서버에 이 폰이 없으면 registered:false
+        const { b, user } = await who(req);
+        const h = await hashEndpoint(String(b.endpoint || ''));
+        const keys = (await listAll(env, 's:')).filter(k => k.endsWith(`:${user.uid}:${h}`));
+        if (!keys.length) return json({ registered: false, sent: 0 });
+        const res = await deliver(env, keys, { kind: 'test', title: '뚱플랜 테스트 알림', body: '이 알림이 보이면 잘 되고 있어요', url: APP, tag: 'test' });
+        await logPut(env, 'test', { phones: keys.length, ...res });
+        return json({ registered: true, ...res });
+      }
       if (u.pathname === '/notify') {
         const { b, user, group } = await who(req);
         if (group === 'solo') return json({ ok: true, sent: 0 });
@@ -143,7 +171,9 @@ export default {
         else return json({ error: 'kind' }, 400);
         msg.url = APP; msg.tag = msg.kind + '-' + Date.now();
         const keys = (await listAll(env, `s:${group}:`)).filter(k => !k.startsWith(`s:${group}:${user.uid}:`));
-        return json({ ok: true, sent: await deliver(env, keys, msg) });
+        const res = await deliver(env, keys, msg);
+        await logPut(env, 'notify', { kind: msg.kind, phones: keys.length, ...res });
+        return json({ ok: true, ...res });
       }
       return json({ error: 'not found' }, 404);
     } catch (e) {
