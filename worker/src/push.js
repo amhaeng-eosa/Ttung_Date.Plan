@@ -41,12 +41,14 @@ export async function encrypt(sub, payload) {
   return cat(salt, rs, new Uint8Array([asPub.length]), asPub, ct);
 }
 
-// 보내고 상태 코드를 돌려줌. 404/410이면 그 구독은 없어진 것.
+// 보내고 {status, reason}을 돌려줌. 404/410이면 그 구독은 없어진 것. reason은 푸시 서버가 알려 준 실패 이유(예: BadJwtToken)
 export async function sendPush(sub, payload, vapid, subject) {
   const res = await fetch(sub.endpoint, {
     method: 'POST',
     headers: { Authorization: await vapidAuth(sub.endpoint, vapid, subject), TTL: '86400', 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', Urgency: 'normal' },
     body: await encrypt(sub, payload),
   });
-  return res.status;
+  let reason = '';
+  if (res.status >= 300) { const t = await res.text().catch(() => ''); try { reason = JSON.parse(t).reason || ''; } catch (_) { reason = t.slice(0, 40); } }
+  return { status: res.status, reason };
 }
