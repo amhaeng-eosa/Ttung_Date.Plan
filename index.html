@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="wish01"</script>
+<script>window.FB_LAZY=1;window.APP_VER="wish02"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -311,6 +311,11 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 .wish-btns button:disabled{opacity:.4;cursor:default}
 .wish-form{display:flex;flex-direction:column;gap:8px}
 .wish-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wish-form .col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wish-p .wl{font-size:.75rem;font-weight:700;color:var(--muted);background:var(--paper);border-radius:99px;padding:2px 8px}
+.wish-p .wl.soon{color:var(--accent)}
+.wish-p .wl.over{text-decoration:line-through}
+.wish-h span{font-size:.85rem;color:var(--muted)}
 .wish-form label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:700}
 .wish-form input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
 .wish-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -779,43 +784,67 @@ function renderCmtFeed(){const box=$('cmt-feed');if(!box)return;
     const el=[...$('ticket').querySelectorAll('.cmts')].find(d=>d.dataset.k===b.dataset.k);if(el)setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),50)})}
 function seeCmt(){const last=Math.max(0,...partnerCmt.map(c=>c.at||0));if(last>CMTSEEN){CMTSEEN=last;save('dateplan.cmtSeen',CMTSEEN)}$('cmt-dot').hidden=true}
 // ── 소원권(12/20): 내기로 얻은 소원권 개수. 둘 다 +/- 할 수 있고, 커플 연결이면 내 saves 문서(wish)에 올려 두 폰이 같은 숫자를 봐요.
-// 기록 {id,m,d?,s?,at,c?}: m=1이면 누른 사람 자신의 소원권, m=0이면 그 상대의 소원권. d는 +1/-1, s는 '이 개수로 맞춤'. c=1은 정리용(기록에 안 보임)
-// 개수 = 마지막 s 이후 d를 더한 값(0 아래로는 안 내려감). 둘이 동시에 눌러도 둘 다 반영돼요. 되돌린 기록 id는 WISHDEL(다른 기기에서 다시 살아나지 않게)
-let WISH=load('dateplan.wish',[]),partnerWish=load('dateplan.partnerWish',[]),WISHDEL=load('dateplan.wishDel',[]),wishMode='',wishHist=false;
-const wishOk=e=>e&&e.id&&(e.m===0||e.m===1)&&(e.d===1||e.d===-1||(Number.isInteger(e.s)&&e.s>=0))&&e.at;
+// 기록 {id,m,at,...}: m=1이면 누른 사람 자신의 소원권, m=0이면 그 상대의 소원권. d는 +1/-1, s는 '이 개수로 맞춤', e는 기간(YYYY-MM-DD, ''=없음), nm은 이름. c=1은 정리용(기록에 안 보임)
+// 개수 = 마지막 s 이후 d를 더한 값(0 아래로는 안 내려감). 이름·기간은 가장 최근 것. 둘이 동시에 눌러도 둘 다 반영돼요. 되돌린 기록 id는 WISHDEL(다른 기기에서 다시 살아나지 않게)
+let WISH=load('dateplan.wish',[]),partnerWish=load('dateplan.partnerWish',[]),WISHDEL=load('dateplan.wishDel',[]),wishMode='',wishHist=false,wishTimer=0;
+const wishOk=e=>e&&e.id&&(e.m===0||e.m===1)&&e.at&&(e.d===1||e.d===-1||(Number.isInteger(e.s)&&e.s>=0)||(typeof e.e==='string'&&/^(\d{4}-\d{2}-\d{2})?$/.test(e.e))||(typeof e.nm==='string'&&e.nm.trim()&&e.nm.length<=12));
+const isCnt=e=>e.d===1||e.d===-1||(e.s!=null&&Number.isInteger(e.s));
 function mergeWish(a,b){const m=new Map();[...a,...b].forEach(e=>{if(wishOk(e)&&!m.has(e.id)&&!WISHDEL.includes(e.id))m.set(e.id,e)});return[...m.values()].sort((x,y)=>x.at-y.at)}
 function setWishDel(l){WISHDEL=l.slice(0,300);save('dateplan.wishDel',WISHDEL)}
 // mine: 내가 누른 기록인지, me: 내 소원권에 대한 기록인지
-function wishAll(){return[...WISH.map(e=>({...e,mine:1,me:e.m===1})),...partnerWish.filter(wishOk).map(e=>({...e,mine:0,me:e.m!==1}))].sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1))}
-function wishCount(me){let c=null;wishAll().filter(e=>e.me===me).forEach(e=>{c='s' in e&&e.s!=null?e.s:Math.max(0,(c||0)+e.d)});return c}
-const wishReady=()=>wishAll().some(e=>'s' in e&&e.s!=null);
+function wishAll(){return[...WISH.filter(wishOk).map(e=>({...e,mine:1,me:e.m===1})),...partnerWish.filter(wishOk).map(e=>({...e,mine:0,me:e.m!==1}))].sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1))}
+function wishCount(me){let c=null;wishAll().filter(e=>e.me===me&&isCnt(e)).forEach(e=>{c=e.s!=null&&Number.isInteger(e.s)?e.s:Math.max(0,(c||0)+e.d)});return c}
+const wishLast=(me,k)=>{const l=wishAll().filter(e=>e.me===me&&typeof e[k]==='string');return l.length?l[l.length-1][k]:null};
+const wishReady=()=>wishAll().some(e=>e.s!=null&&Number.isInteger(e.s));
+// 이름: 정한 이름이 없으면 우리 커플 기본값(쩡밍·또용), 그 밖엔 나/상대 이름
+const NICK={'김서영':'또용'};
+function wishDefNames(){const mine=((typeof sync!=='undefined'&&sync.user&&sync.user.displayName)||'').split(' ')[0],pt=pName();
+  if(NICK[pt])return{me:'쩡밍',pt:NICK[pt]};if(NICK[mine])return{me:NICK[mine],pt:'쩡밍'};return{me:'나',pt}}
+function wishName(me){const n=wishLast(me,'nm');return n&&n.trim()?n.trim():wishDefNames()[me?'me':'pt']}
+// 기간: 고른 날 밤 12시(한국 시간)까지. 마지막 날엔 시간·분까지 남은 시간을 보여 줌
+function wishEnd(d){const [y,m,dd]=d.split('-').map(Number);return Date.UTC(y,m-1,dd+1)-9*36e5}
+function wishLeft(d){if(!d)return'';const [,m,dd]=d.split('-').map(Number),left=wishEnd(d)-Date.now(),md=`${m}/${dd}`;
+  if(left<=0)return`<span class="wl over">기간 끝남 (${md})</span>`;
+  const days=Math.round((Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))-kstToday())/864e5);
+  if(left<864e5){const h=Math.floor(left/36e5),mi=Math.floor(left%36e5/6e4);return`<span class="wl soon">오늘까지 · ${h?h+'시간 ':''}${mi}분 남음</span>`}
+  return`<span class="wl${days<=3?' soon':''}">D-${days} · ${md}까지</span>`}
 function setWish(list){WISH=list;
-  // 오래 쓰면 기록이 쌓이니 200개를 넘으면 지금 개수로 맞춘 뒤 최근 60개만 남김
-  if(WISH.length>200){const a=wishCount(true)||0,b=wishCount(false)||0,at=Date.now();WISH=[...WISH.slice(-60),{id:at.toString(36)+'c1',m:1,s:a,at,c:1},{id:at.toString(36)+'c0',m:0,s:b,at,c:1}]}
+  // 오래 쓰면 기록이 쌓이니 200개를 넘으면 지금 개수·이름·기간으로 맞춘 뒤 최근 60개만 남김
+  if(WISH.length>200){const at=Date.now(),keep=[];
+    [true,false].forEach(me=>{const m=me?1:0,n=wishLast(me,'nm'),e=wishLast(me,'e');keep.push({id:at.toString(36)+'c'+m,m,s:wishCount(me)||0,at,c:1});
+      if(n)keep.push({id:at.toString(36)+'n'+m,m,nm:n,at,c:1});if(e)keep.push({id:at.toString(36)+'e'+m,m,e,at,c:1})});
+    WISH=[...WISH.slice(-60),...keep]}
   save('dateplan.wish',WISH);if(typeof pushMine==='function')pushMine();renderWish()}
 const wid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function wishAdd(me,d){const e={id:wid(),m:me?1:0,d,at:Date.now()};setWish([...WISH,e]);
-  const who=me?'내':esc(pName())+'의';toast(`${who} 소원권 ${d>0?'+1':'-1'} → ${wishCount(me)}개`,()=>{setWishDel([e.id,...WISHDEL]);setWish(WISH.filter(z=>z.id!==e.id))})}
-function renderWish(){const box=$('wish');if(!box)return;const pn=esc(pName());
-  if(wishMode==='set'||!wishReady()){const a=wishCount(true),b=wishCount(false),first=!wishReady();
+  toast(`${esc(wishName(me))} 소원권 ${d>0?'+1':'-1'} → ${wishCount(me)}개`,()=>{setWishDel([e.id,...WISHDEL]);setWish(WISH.filter(z=>z.id!==e.id))})}
+function wishTick(){clearInterval(wishTimer);wishTimer=0;if(wishLast(true,'e')||wishLast(false,'e'))wishTimer=setInterval(()=>{if(curTab==='log'&&!$('wish-form'))renderWish()},60e3)}
+function renderWish(){const box=$('wish');if(!box)return;const na=esc(wishName(true)),nb=esc(wishName(false));
+  if(wishMode==='set'||!wishReady()){const a=wishCount(true),b=wishCount(false),ea=wishLast(true,'e')||'',eb=wishLast(false,'e')||'',first=!wishReady();
+    const col=(k,name,n,e)=>`<div class="col"><label>이름<input type="text" id="wish-n${k}" maxlength="12" value="${esc(name)}" required></label><label>개수<input type="number" id="wish-${k}" min="0" max="9999" inputmode="numeric" value="${n==null?'':n}" required></label><label>기간 (없으면 비워 두기)<input type="date" id="wish-e${k}" value="${esc(e)}"></label></div>`;
     box.innerHTML=`<div class="wish-h"><b>소원권</b>${first?'':'<button class="wish-link" type="button" id="wish-cancel">닫기</button>'}</div>
-      <form class="wish-form" id="wish-form"><p class="note" style="margin:0">${first?'내기로 얻은 소원권을 여기 적어 두고 +/-로 관리해요. 지금 몇 개씩 있는지 넣어 주세요. 둘 중 한 사람만 넣으면 상대 폰에도 같이 보여요.':'개수를 직접 맞춰요. 지금까지의 +/-는 기록에 남고, 여기 넣은 숫자부터 다시 세요.'}</p>
-      <div class="two"><label>나<input type="number" id="wish-a" min="0" max="9999" inputmode="numeric" value="${a==null?'':a}" required></label><label>${pn}<input type="number" id="wish-b" min="0" max="9999" inputmode="numeric" value="${b==null?'':b}" required></label></div>
+      <form class="wish-form" id="wish-form"><p class="note" style="margin:0">${first?'내기로 얻은 소원권을 여기 적어 두고 +/-로 관리해요. 지금 몇 개씩 있는지 넣어 주세요. 둘 중 한 사람만 넣으면 상대 폰에도 같이 보여요.':'이름·개수·기간을 고쳐요. 개수를 바꾸면 지금까지의 +/-는 기록에 남고 그 숫자부터 다시 세요. 기간은 고른 날 밤 12시까지예요.'}</p>
+      <div class="two">${col('a',wishName(true),a,ea)}${col('b',wishName(false),b,eb)}</div>
       <div class="actions"><button class="btn draw small" type="submit">저장</button></div></form>`;
-    $('wish-form').onsubmit=ev=>{ev.preventDefault();const a=parseInt($('wish-a').value,10),b=parseInt($('wish-b').value,10);
-      if(!(a>=0&&b>=0&&a<1e4&&b<1e4))return;const at=Date.now();wishMode='';
-      setWish([...WISH,{id:wid(),m:1,s:a,at},{id:wid(),m:0,s:b,at}]);toast('소원권 개수를 저장했어요')};
+    $('wish-form').onsubmit=ev=>{ev.preventDefault();const at=Date.now(),add=[];
+      [[true,'a'],[false,'b']].forEach(([me,k])=>{const m=me?1:0,n=parseInt($('wish-'+k).value,10),nm=$('wish-n'+k).value.trim().slice(0,12),e=$('wish-e'+k).value||'';
+        if(!(n>=0&&n<1e4))return;
+        if(n!==wishCount(me))add.push({id:wid(),m,s:n,at});
+        if(nm&&nm!==wishName(me))add.push({id:wid(),m,nm,at});
+        if(e!==(wishLast(me,'e')||'')&&/^(\d{4}-\d{2}-\d{2})?$/.test(e))add.push({id:wid(),m,e,at})});
+      wishMode='';if(add.length)setWish([...WISH,...add]);else renderWish();toast('소원권을 저장했어요')};
     if($('wish-cancel'))$('wish-cancel').onclick=()=>{wishMode='';renderWish()};return}
   const a=wishCount(true)||0,b=wishCount(false)||0;
-  const card=(me,n,name)=>`<div class="wish-p"><span>${name}</span><div class="n">${n}<small>개</small></div><div class="wish-btns"><button type="button" data-me="${me}" data-d="-1" aria-label="${name} 소원권 하나 빼기"${n<=0?' disabled':''}>−</button><button type="button" class="plus" data-me="${me}" data-d="1" aria-label="${name} 소원권 하나 더하기">+</button></div></div>`;
-  const hist=wishAll().filter(e=>!e.c).reverse().slice(0,30);
-  box.innerHTML=`<div class="wish-h"><b>소원권</b><button class="wish-link" type="button" id="wish-hist-tg">${wishHist?'기록 닫기':'기록 보기'}</button></div>
-    <div class="wish-rows">${card(1,a,'나')}${card(0,b,pn)}</div>
-    ${wishHist?`<ul class="wish-hist">${hist.map(e=>`<li><span>${e.me?'내':pn+'의'} 소원권 ${'s' in e&&e.s!=null?`<span class="d m">${e.s}개로 맞춤</span>`:`<span class="d${e.d<0?' m':''}">${e.d>0?'+1':'-1'}</span>`}</span><small>${e.mine?'나':pn} · ${cmtAgo(e.at)}</small></li>`).join('')||'<li class="note">아직 기록이 없어요.</li>'}</ul>
-    <button class="wish-link" type="button" id="wish-fix" style="align-self:flex-start">개수 직접 맞추기</button>`:''}`;
+  const card=(me,n,name,e)=>`<div class="wish-p"><span>${name}</span><div class="n">${n}<small>개</small></div>${wishLeft(e)}<div class="wish-btns"><button type="button" data-me="${me}" data-d="-1" aria-label="${name} 소원권 하나 빼기"${n<=0?' disabled':''}>−</button><button type="button" class="plus" data-me="${me}" data-d="1" aria-label="${name} 소원권 하나 더하기">+</button></div></div>`;
+  const hist=wishAll().filter(e=>!e.c&&!('nm' in e&&typeof e.nm==='string')).reverse().slice(0,30);
+  const what=e=>e.s!=null&&Number.isInteger(e.s)?`<span class="d m">${e.s}개로 맞춤</span>`:typeof e.e==='string'?`<span class="d m">${e.e?'기간 '+(+e.e.slice(5,7))+'/'+(+e.e.slice(8))+'까지':'기간 없앰'}</span>`:`<span class="d${e.d<0?' m':''}">${e.d>0?'+1':'-1'}</span>`;
+  box.innerHTML=`<div class="wish-h"><b>소원권</b><span><button class="wish-link" type="button" id="wish-fix">고치기</button> · <button class="wish-link" type="button" id="wish-hist-tg">${wishHist?'기록 닫기':'기록 보기'}</button></span></div>
+    <div class="wish-rows">${card(1,a,na,wishLast(true,'e'))}${card(0,b,nb,wishLast(false,'e'))}</div>
+    ${wishHist?`<ul class="wish-hist">${hist.map(e=>`<li><span>${e.me?na:nb} 소원권 ${what(e)}</span><small>${e.mine?na:nb} · ${cmtAgo(e.at)}</small></li>`).join('')||'<li class="note">아직 기록이 없어요.</li>'}</ul>`:''}`;
   box.querySelectorAll('button[data-d]').forEach(bt=>bt.onclick=()=>wishAdd(bt.dataset.me==='1',+bt.dataset.d));
   $('wish-hist-tg').onclick=()=>{wishHist=!wishHist;renderWish()};
-  if($('wish-fix'))$('wish-fix').onclick=()=>{wishMode='set';renderWish()}}
+  $('wish-fix').onclick=()=>{wishMode='set';renderWish()};
+  if(!wishTimer)wishTick()}
 const NEWDAYS=1;
 const isNew=x=>!!x.add&&(Date.parse(dayKey(0))-Date.parse(x.add))/864e5<NEWDAYS;
 // 기간 한정: per 글에서 시작·마감일을 읽음(x.end가 있으면 그 날짜 우선). 마감 14일 이내면 'D-N 마감', 시작 전이면 'M.D 시작'
