@@ -114,7 +114,7 @@ async function morning(env) {
     await env.PUSH.put('course:' + day, String(titles.length), { expirationTtl: 3 * 86400 });
     const res = await deliver(env, keys, {
       kind: 'course', title: `새 데이트 코스 ${fresh.length}개`,
-      body: clip(fresh.slice(0, 3).join(' · ') + (fresh.length > 3 ? ` 외 ${fresh.length - 3}개` : ''), 120), url: APP, tag: 'course-' + day,
+      body: clip(fresh.slice(0, 3).join(' · ') + (fresh.length > 3 ? ` 외 ${fresh.length - 3}개` : ''), 120), url: APP + '#new', tag: 'course-' + day,
     });
     const o = { day, found: titles.length, before, phones: keys.length, ...res };
     await logPut(env, 'course', o); await logPut(env, 'coursesent', o);
