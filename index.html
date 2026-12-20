@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="wish02"</script>
+<script>window.FB_LAZY=1;window.APP_VER="names01"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -531,8 +531,8 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     <div id="set-notif" class="set-page" data-title="알림" hidden>
       <p class="note">상대가 한마디를 남기거나 찜을 하면, 그리고 그날 새 코스가 추가되면 폰 알림으로 알려 줘요. 폰마다 한 번씩 켜 주세요.</p>
       <div class="group static" id="notif-kinds">
-        <label><span>상대의 한마디</span><input type="checkbox" data-k="cmt" checked></label>
-        <label><span>상대의 찜</span><input type="checkbox" data-k="save" checked></label>
+        <label><span id="nk-cmt">상대의 한마디</span><input type="checkbox" data-k="cmt" checked></label>
+        <label><span id="nk-save">상대의 찜</span><input type="checkbox" data-k="save" checked></label>
         <label><span>오늘 새 코스 (아침·낮·저녁 확인)</span><input type="checkbox" data-k="course" checked></label>
       </div>
       <div class="actions"><button class="btn draw small" id="notif-on">알림 켜기</button><button class="btn ghost" id="notif-test" hidden>테스트 알림</button><button class="btn ghost" id="notif-off" hidden>알림 끄기</button></div>
@@ -701,7 +701,7 @@ function renderHidden(){const box=$('hidden-list');if(!box)return;
   const live=new Set(P.map(x=>x.t));
   const mine=hidden.filter(t=>live.has(t)).map(t=>[t,1]),theirs=partnerHidden.filter(t=>live.has(t)&&!hidden.includes(t)).map(t=>[t,0]);
   $('sub-hidden').textContent=(mine.length+theirs.length)?(mine.length+theirs.length)+'개':'';
-  box.innerHTML=[...mine,...theirs].map(([t,m])=>`<li><span>${esc(t)}<small>${m?'내가 숨김':'상대가 숨김'}</small></span>${m?`<button class="btn ghost tiny" data-t="${esc(t)}">다시 보기</button>`:''}</li>`).join('')||'<li class="note">숨긴 코스가 없어요. 카드에서 눈 아이콘을 누르면 그 코스는 다시 안 나와요.</li>';
+  box.innerHTML=[...mine,...theirs].map(([t,m])=>`<li><span>${esc(t)}<small>${esc(ig(m?meName():pName()))} 숨김</small></span>${m?`<button class="btn ghost tiny" data-t="${esc(t)}">다시 보기</button>`:''}</li>`).join('')||'<li class="note">숨긴 코스가 없어요. 카드에서 눈 아이콘을 누르면 그 코스는 다시 안 나와요.</li>';
   box.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>setHidden(hidden.filter(t=>t!==b.dataset.t)))}
 // ── 기록: 다녀온 데이트 (날짜·코스·평가·한 줄 메모). 이 기기에 저장하고, 로그인하면 계정에, 커플 연결이면 상대 화면에도 보임
 let LOG=load('dateplan.log',[]),partnerLog=load('dateplan.partnerLog',[]),LOGDEL=load('dateplan.logDel',[]);// LOGDEL: 지운 기록 id (다른 기기에서 다시 살아나지 않게)
@@ -723,11 +723,11 @@ function renderLog(){const box=$('log-list');if(!box)return;
   const gs=[...groups.values()];$('log-empty').hidden=gs.length>0;
   const yr=dayKey(0).slice(0,4),thisYear=gs.filter(g=>g[0].date.startsWith(yr)).length;
   $('log-stat').hidden=!gs.length;$('log-stat').innerHTML=gs.length?`함께 다녀온 데이트 <b>${gs.length}번</b> · 올해 <b>${thisYear}번</b>`:'';
-  const pname=(typeof pEat!=='undefined'&&pEat.name)||'상대';let html='',month='';
+  const pname=pName(),mname=meName();let html='',month='';
   gs.forEach(g=>{const d=g[0].date,[y,m,dd]=d.split('-').map(Number),mk=y+'년 '+m+'월';
     if(mk!==month){if(month)html+='</ul>';month=mk;html+=`<div class="logmonth">${mk}</div><ul class="loglist">`}
     const x=P.find(p=>p.t===g[0].t);const r=(g.find(e=>e.me)||g[0]).rate;
-    const memos=g.filter(e=>e.memo).map(e=>`<div class="memo">${theirs.length?`<span>${e.me?'나':esc(pname)}</span>`:''}${esc(e.memo)}</div>`).join('');
+    const memos=g.filter(e=>e.memo).map(e=>`<div class="memo">${theirs.length?`<span>${esc(e.me?mname:pname)}</span>`:''}${esc(e.memo)}</div>`).join('');
     const mineE=g.find(e=>e.me);
     html+=`<li><div class="lt">${x?`<button class="open" data-t="${esc(x.t)}">${esc(g[0].t)}</button>`:`<b>${esc(g[0].t)}</b>`}<small>${m}.${dd} (${DOW[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]})</small></div>
       <div>${r?`<span class="rate ${r}">${esc(RATENAME[r]||'')}</span>`:''}${x?`<small style="color:var(--muted)">${esc(x.r)}</small>`:''}</div>${memos}${mineE?`<button class="del" data-id="${esc(mineE.id)}">내 기록 지우기</button>`:''}</li>`});
@@ -752,7 +752,18 @@ const BUBBLE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 function mergeCmt(a,b){const m=new Map();[...a,...b].forEach(c=>{if(c&&c.id&&c.k&&c.x&&!m.has(c.id)&&!CMTDEL.includes(c.id))m.set(c.id,c)});return[...m.values()].sort((x,y)=>(x.at||0)-(y.at||0)).slice(-300)}
 function setCmt(list){CMT=list;save('dateplan.cmt',CMT);if(typeof pushMine==='function')pushMine();if(st.cur&&curTab==='home')renderPlan(st.cur);renderCmtFeed()}
 function setCmtDel(l){CMTDEL=l.slice(0,300);save('dateplan.cmtDel',CMTDEL)}
-const pName=()=>(typeof pEat!=='undefined'&&pEat.name)||'상대';
+// 이름(12/20): 앱 곳곳에서 '나'·상대 Google 이름 대신 우리 이름을 씀. 소원권 '고치기'에서 바꾼 이름이 있으면 그걸, 없으면 기본값(김서영→또용, 그 상대는 쩡밍)
+const NICK={'김서영':'또용'};
+function rawMe(){try{return((sync.user&&sync.user.displayName)||'').split(' ')[0]}catch(e){return''}}
+function rawPt(){try{return pEat.name||''}catch(e){return''}}
+function defNames(){const m=rawMe(),p=rawPt();if(NICK[p])return{me:'쩡밍',pt:NICK[p]};if(NICK[m])return{me:NICK[m],pt:'쩡밍'};return{me:'나',pt:p||'상대'}}
+function nameOf(me){let n=null;try{n=wishLast(me,'nm')}catch(e){}return n&&n.trim()?n.trim():defNames()[me?'me':'pt']}
+const meName=()=>nameOf(true),pName=()=>nameOf(false);
+// 받침에 따라 이/가 (나 → 내가)
+function wa(n){const c=n.charCodeAt(n.length-1)-0xAC00;return n+(c>=0&&c<11172&&c%28?'과':'와')}
+function ig(n){if(n==='나')return'내가';const c=n.charCodeAt(n.length-1)-0xAC00;return n+(c>=0&&c<11172&&c%28?'이':'가')}
+// 예전 알림 글에 남은 Google 이름을 지금 이름으로
+function nickText(t){let s=String(t||'');[[rawPt(),pName()],[rawMe(),meName()]].forEach(([r,n])=>{if(r&&n&&r!==n&&n!=='나'&&n!=='상대')s=s.split(r+'님').join(n).split(r).join(n)});return s}
 function cmtAgo(at){const s=(Date.now()-at)/1e3;if(s<60)return'방금';if(s<3600)return Math.floor(s/60)+'분 전';
   const d=new Date(at+9*36e5),n=new Date(Date.now()+9*36e5);
   if(d.toISOString().slice(0,10)===n.toISOString().slice(0,10))return d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0');
@@ -760,7 +771,7 @@ function cmtAgo(at){const s=(Date.now()-at)/1e3;if(s<60)return'방금';if(s<3600
 function cmtsOf(k){return[...CMT.map(c=>({...c,me:1})),...partnerCmt.map(c=>({...c,me:0}))].filter(c=>c.k===k).sort((a,b)=>(a.at||0)-(b.at||0))}
 // compact(가게): 한마디가 없고 입력창도 안 열렸으면 아무것도 안 그림(가게 줄의 '한마디' 버튼으로 엶)
 function cmtHtml(k,t,n,compact){const list=cmtsOf(k),open=cmtOpen===k;if(compact&&!list.length&&!open)return'';
-  const items=list.map(c=>`<li class="cmt${c.me?' me':''}"><span class="who">${c.me?'나':esc(pName())}</span><span class="txt">${esc(c.x)}</span><small>${cmtAgo(c.at)}</small>${c.me?`<button class="cdel" type="button" data-id="${esc(c.id)}" aria-label="내 한마디 지우기">지우기</button>`:''}</li>`).join('');
+  const items=list.map(c=>`<li class="cmt${c.me?' me':''}"><span class="who">${esc(c.me?meName():pName())}</span><span class="txt">${esc(c.x)}</span><small>${cmtAgo(c.at)}</small>${c.me?`<button class="cdel" type="button" data-id="${esc(c.id)}" aria-label="내 한마디 지우기">지우기</button>`:''}</li>`).join('');
   const form=open?`<form class="cmt-form"><input class="cmt-in" maxlength="100" autocomplete="off" enterkeyhint="send" aria-label="한마디" placeholder="${n?'이 가게 어때? 짧게 남겨요':'이 코스 어때? 짧게 남겨요'}"><button class="btn draw small" type="submit">남기기</button><button class="x" type="button">닫기</button></form>`
     :`<button class="cmt-add" type="button">${BUBBLE}${list.length?'답하기':'한마디 남기기'}</button>`;
   return `<div class="cmts" data-k="${esc(k)}" data-t="${esc(t)}"${n?` data-n="${esc(n)}"`:''}>${items?`<ul>${items}</ul>`:''}${form}</div>`}
@@ -778,7 +789,7 @@ $('ticket').addEventListener('submit',e=>{const f=e.target.closest('.cmt-form');
 function renderCmtFeed(){const box=$('cmt-feed');if(!box)return;
   const all=[...CMT.map(c=>({...c,me:1})),...partnerCmt.map(c=>({...c,me:0}))].filter(c=>P.some(p=>p.t===c.t)).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
   box.hidden=!all.length;$('cmt-dot').hidden=!partnerCmt.some(c=>(c.at||0)>CMTSEEN);if(!all.length)return;
-  box.innerHTML=`<span class="flabel">최근 한마디</span><ul>${all.map(c=>`<li><button type="button" data-k="${esc(c.k)}" data-t="${esc(c.t)}"><span class="w">${c.me?'나':esc(pName())} · <b>${esc(c.n||c.t)}</b>${c.n?` (${esc(c.t)} 근처)`:''} · ${cmtAgo(c.at)}${!c.me&&(c.at||0)>CMTSEEN?'<span class="pill new">NEW</span>':''}</span><span class="x">${esc(c.x)}</span></button></li>`).join('')}</ul>`;
+  box.innerHTML=`<span class="flabel">최근 한마디</span><ul>${all.map(c=>`<li><button type="button" data-k="${esc(c.k)}" data-t="${esc(c.t)}"><span class="w">${esc(c.me?meName():pName())} · <b>${esc(c.n||c.t)}</b>${c.n?` (${esc(c.t)} 근처)`:''} · ${cmtAgo(c.at)}${!c.me&&(c.at||0)>CMTSEEN?'<span class="pill new">NEW</span>':''}</span><span class="x">${esc(c.x)}</span></button></li>`).join('')}</ul>`;
   box.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const x=P.find(p=>p.t===b.dataset.t);if(!x)return;const r=b.dataset.k.startsWith('r:');
     st.cur=x;if(r){detailOpen=true;loadData(['review_sum'])}tab('home');renderPlan(x);
     const el=[...$('ticket').querySelectorAll('.cmts')].find(d=>d.dataset.k===b.dataset.k);if(el)setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),50)})}
@@ -796,11 +807,8 @@ function wishAll(){return[...WISH.filter(wishOk).map(e=>({...e,mine:1,me:e.m===1
 function wishCount(me){let c=null;wishAll().filter(e=>e.me===me&&isCnt(e)).forEach(e=>{c=e.s!=null&&Number.isInteger(e.s)?e.s:Math.max(0,(c||0)+e.d)});return c}
 const wishLast=(me,k)=>{const l=wishAll().filter(e=>e.me===me&&typeof e[k]==='string');return l.length?l[l.length-1][k]:null};
 const wishReady=()=>wishAll().some(e=>e.s!=null&&Number.isInteger(e.s));
-// 이름: 정한 이름이 없으면 우리 커플 기본값(쩡밍·또용), 그 밖엔 나/상대 이름
-const NICK={'김서영':'또용'};
-function wishDefNames(){const mine=((typeof sync!=='undefined'&&sync.user&&sync.user.displayName)||'').split(' ')[0],pt=pName();
-  if(NICK[pt])return{me:'쩡밍',pt:NICK[pt]};if(NICK[mine])return{me:NICK[mine],pt:'쩡밍'};return{me:'나',pt}}
-function wishName(me){const n=wishLast(me,'nm');return n&&n.trim()?n.trim():wishDefNames()[me?'me':'pt']}
+// 이름은 nameOf(위 '이름' 참고). 여기서 바꾸면 앱 전체 이름이 바뀌어요
+const wishName=me=>nameOf(me);
 // 기간: 고른 날 밤 12시(한국 시간)까지. 마지막 날엔 시간·분까지 남은 시간을 보여 줌
 function wishEnd(d){const [y,m,dd]=d.split('-').map(Number);return Date.UTC(y,m-1,dd+1)-9*36e5}
 function wishLeft(d){if(!d)return'';const [,m,dd]=d.split('-').map(Number),left=wishEnd(d)-Date.now(),md=`${m}/${dd}`;
@@ -915,7 +923,7 @@ function readShare(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   const both=titles.filter(t=>saved.includes(t)).length;
   const bn=$('share-banner');bn.hidden=false;
-  bn.textContent=`상대가 보낸 찜 ${titles.length}개를 받았어요.`+(both?` 그중 ${both}개는 나도 찜한 곳이에요!`:'');
+  bn.textContent=`${ig(pName())} 보낸 찜 ${titles.length}개를 받았어요.`+(both?` 그중 ${both}개는 ${meName()==='나'?'나':meName()}도 찜한 곳이에요!`:'');
   setTimeout(()=>tab('saved'),0);
 }
 async function shareMine(){
@@ -934,7 +942,7 @@ function renderSaved(){
   $('share-btn').disabled=!saved.length;
   $('partner-clear').hidden=!partner.length;
   list.forEach(x=>{const li=document.createElement('li');const b=document.createElement('button');
-    const r=rank(x.t),who=r===0?'<span class="who both">둘 다</span>':r===1?'<span class="who">나</span>':'<span class="who them">상대</span>';
+    const r=rank(x.t),who=r===0?'<span class="who both">둘 다</span>':r===1?`<span class="who">${esc(meName())}</span>`:`<span class="who them">${esc(pName())}</span>`;
     const dt=dueTag(x);b.innerHTML=`<span>${partner.length?who:''}${esc(x.t)}</span><small>${dt&&dt.over?'끝남':dt&&dt.txt?dt.txt+' · ':''}${dt&&dt.over?'':esc(x.r)+' · '+won(x.b)}</small>`;
     b.onclick=()=>{st.cur=x;detailOpen=true;tab('home');renderPlan(x)};li.appendChild(b);ul.appendChild(li)});
   renderCmp(list);
@@ -1099,9 +1107,9 @@ function renderEat(){
   const lb=$('eat-locate');if(lb)lb.onclick=e=>{e.preventDefault();if(!navigator.geolocation){$('eat-note').textContent='이 기기에선 위치를 쓸 수 없어요. 동네를 골라 주세요.';return}
     $('eat-note').textContent='위치 확인 중…';navigator.geolocation.getCurrentPosition(p=>{eatPos=[p.coords.latitude,p.coords.longitude];$('eat-note').textContent='';renderEat()},()=>{$('eat-note').textContent='위치 권한이 없어서 동네를 골라 주세요.'},{timeout:8000,maximumAge:600000})};
   const n=new Set([...(eatNo.d===todayK()?eatNo.l:[]),...(pEat.no&&pEat.no.d===todayK()?pEat.no.l:[])]).size;
-  const who=pEat.name||'상대';
+  const who=pName();
   if(!$('eat-note').textContent||/오늘 뺀|결정한 메뉴는|오늘 .+ 골랐어요/.test($('eat-note').textContent))$('eat-note').textContent=
-    (pAte&&pAte.m!==eatCur[1]?`${who}님이 오늘 ${pAte.m}(으)로 결정했어요. `:'')+(n?`오늘 뺀 메뉴 ${n}개${pEat.no&&pEat.no.d===todayK()&&pEat.no.l.length?' (둘이 합쳐)':''}. `:'')+'결정한 메뉴는 3일 동안 안 나와요.'}
+    (pAte&&pAte.m!==eatCur[1]?`${ig(who)} 오늘 ${pAte.m}(으)로 결정했어요. `:'')+(n?`오늘 뺀 메뉴 ${n}개${pEat.no&&pEat.no.d===todayK()&&pEat.no.l.length?' (둘이 합쳐)':''}. `:'')+'결정한 메뉴는 3일 동안 안 나와요.'}
 function eatPick(p){const cnt={};eatAte.forEach(a=>{const m=MENUS.find(x=>x[1]===a.m);if(m)cnt[m[0]]=(cnt[m[0]]||0)+1});
   const w=p.map(m=>1+Math.min(cnt[m[0]]||0,3)*.4);let r=Math.random()*w.reduce((a,b)=>a+b,0);
   for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}return p[p.length-1]}
@@ -1191,7 +1199,7 @@ function listen(){
      if(JSON.stringify(nx)!==JSON.stringify(pEat)){pEat=nx;save('dateplan.partnerEat',pEat);if(eatMode==='eat'&&eatSub==='menu'&&eatCur)renderEat()}}
     {let best=null;snap.docs.forEach(d=>{const a=d.data();if(a.annivAt&&(!best||a.annivAt>best.annivAt))best=a});
      if(best&&(best.anniv||null)!==anniv){anniv=best.anniv||null;save('dateplan.anniv',anniv);renderAnniv()}}
-    setStatus(other?`${other.data().name||'상대'}님과 연결됨`:'상대가 코드를 입력하면 연결돼요');
+    setStatus(other?`${wa(pName())} 연결됨`:'상대가 코드를 입력하면 연결돼요');
     renderSaved();if(st.cur)renderPlan(st.cur);
   },()=>setStatus('연결이 끊겼어요. 새로고침해 주세요'));
 }
@@ -1276,7 +1284,7 @@ fetch('data/push.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
 const notifCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const notifOn=()=>NOTIF.on&&notifCan()&&Notification.permission==='granted';
 function notifLabel(){return notifOn()?'켜짐':'꺼짐'}
-function renderNotif(msg){const st=$('notif-status');
+function renderNotif(msg){const st=$('notif-status');$('nk-cmt').textContent=pName()+'의 한마디';$('nk-save').textContent=pName()+'의 찜';
   document.querySelectorAll('#notif-kinds input').forEach(i=>{i.checked=NOTIF.prefs[i.dataset.k]!==false});
   $('notif-on').hidden=notifOn();$('notif-off').hidden=!notifOn();
   const u=typeof sync!=='undefined'&&sync.user;
@@ -1322,7 +1330,7 @@ async function notifResync(){if(!notifOn()||!sync.user)return;
   for(let i=0;i<20&&!PUSH_URL;i++)await new Promise(r=>setTimeout(r,500));if(!PUSH_URL)return;
   if(NOTIF.sent===todayK()+'|'+(sync.code||'')+'|'+JSON.stringify(NOTIF.prefs))return;notifRegister().catch(()=>{})}
 // 상대에게 알림 보내기 (커플 연결 + 로그인일 때만). 상대가 알림을 안 켰으면 서버가 아무것도 안 보냄
-function notifyPartner(kind,data){if(!PUSH_URL||typeof sync==='undefined'||!sync.user||!sync.code)return;notifPost('/notify',{kind,...data}).catch(()=>{})}
+function notifyPartner(kind,data){if(!PUSH_URL||typeof sync==='undefined'||!sync.user||!sync.code)return;notifPost('/notify',{kind,from:meName()==='나'?'':meName(),...data}).catch(()=>{})}
 let saveQ=[],saveT=0;// 찜은 15초 모아서 한 번에 (앱을 닫으면 바로 보냄)
 function saveFlush(){clearTimeout(saveT);const l=saveQ.filter(x=>saved.includes(x));saveQ=[];if(l.length)notifyPartner('save',{t:l})}
 function notifySave(t){saveQ=[t,...saveQ.filter(x=>x!==t)];clearTimeout(saveT);saveT=setTimeout(saveFlush,15000)}
@@ -1340,7 +1348,7 @@ function inboxDot(){$('inbox-dot').hidden=!inboxNew();if($('sub-inbox'))$('sub-i
 function renderInbox(){const box=$('inbox-list');let html='',day='';
   INBOX.forEach(n=>{const d=new Date(n.at+9*36e5),k=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+DOW[d.getUTCDay()]+')';
     if(k!==day){if(day)html+='</ul>';day=k;html+=`<div class="inboxday">${k===dayLabelK(0)?'오늘':k===dayLabelK(-1)?'어제':k}</div><ul class="inbox">`}
-    html+=`<li${n.at>INBOXSEEN?' class="new"':''}><span class="ik">${esc(INBOXKIND[n.kind]||'알림')}${n.at>INBOXSEEN?' · 새 알림':''}</span><div class="ih"><b>${esc(n.title)}</b><small>${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</small></div>${n.body?`<div class="ib">${esc(n.body)}</div>`:''}</li>`});
+    html+=`<li${n.at>INBOXSEEN?' class="new"':''}><span class="ik">${esc(INBOXKIND[n.kind]||'알림')}${n.at>INBOXSEEN?' · 새 알림':''}</span><div class="ih"><b>${esc(nickText(n.title))}</b><small>${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</small></div>${n.body?`<div class="ib">${esc(nickText(n.body))}</div>`:''}</li>`});
   if(day)html+='</ul>';
   box.innerHTML=html||`<p class="note">아직 받은 알림이 없어요. ${typeof notifOn==='function'&&notifOn()?'알림이 오면 여기 쌓여요.':'설정 > 알림에서 알림을 켜면 여기 쌓여요.'}</p>`;
   $('inbox-clear').hidden=!INBOX.length;
@@ -1356,7 +1364,7 @@ const fbOn=()=>!!(window.firebase&&firebase.apps&&firebase.apps.length);
 function refreshSubs(){
   renderAnniv();renderHidden();
   const u=typeof sync!=='undefined'&&sync.user;
-  $('sub-account').textContent=!fbOn()?'앱에서만 가능':u?(u.displayName||'로그인됨'):'로그인 안 됨';
+  $('sub-account').textContent=!fbOn()?'앱에서만 가능':u?(meName()!=='나'?meName():(u.displayName||'로그인됨')):'로그인 안 됨';
   $('sub-couple').textContent=!fbOn()?'앱에서만 가능':!u?'로그인 필요':sync.code?(partner.length||$('sync-status').textContent.includes('연결됨')?'연결됨':'상대 기다리는 중'):'연결 안 됨';
   $('sub-brand').textContent=(brand&&brand.name)||'기본';if(typeof notifLabel==='function')$('sub-notif').textContent=notifLabel();if(typeof inboxDot==='function')inboxDot();
   $('acc-info').textContent=!fbOn()?'로그인은 홈 화면 앱(github.io 주소)에서 할 수 있어요.':u?`${u.displayName||''} 계정으로 로그인돼 있어요. 찜·커플 연결·앱 이름/아이콘이 이 계정에 저장돼요.`:'Google로 로그인하면 찜, 커플 연결, 앱 이름/아이콘이 계정에 저장돼서 다른 기기나 Safari에서도 그대로 불러와져요.';

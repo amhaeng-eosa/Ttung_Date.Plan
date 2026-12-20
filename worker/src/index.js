@@ -163,11 +163,13 @@ export default {
       if (u.pathname === '/notify') {
         const { b, user, group } = await who(req);
         if (group === 'solo') return json({ ok: true, sent: 0 });
-        const name = user.name || '상대';
+        // 앱이 보낸 우리 이름(예: 쩡밍·또용)이 있으면 그걸, 없으면 Google 이름
+        const name = clip(b.from, 12) || user.name || '상대';
+        const ig = n => { const c = n.charCodeAt(n.length - 1) - 0xAC00; return n + (c >= 0 && c < 11172 && c % 28 ? '이' : '가'); };
         let msg;
-        if (b.kind === 'cmt') msg = { kind: 'cmt', title: `${name}님의 한마디`, body: clip(`${clip(b.n || b.t, 30)}: ${clip(b.x, 100)}`, 140) };
+        if (b.kind === 'cmt') msg = { kind: 'cmt', title: `${name}의 한마디`, body: clip(`${clip(b.n || b.t, 30)}: ${clip(b.x, 100)}`, 140) };
         else if (b.kind === 'save') { const t = (Array.isArray(b.t) ? b.t : [b.t]).map(x => clip(x, 40)).filter(Boolean).slice(0, 5); if (!t.length) return json({ error: 'empty' }, 400);
-          msg = { kind: 'save', title: `${name}님이 찜했어요`, body: clip(t.slice(0, 2).join(' · ') + (t.length > 2 ? ` 외 ${t.length - 2}개` : ''), 120) }; }
+          msg = { kind: 'save', title: `${ig(name)} 찜했어요`, body: clip(t.slice(0, 2).join(' · ') + (t.length > 2 ? ` 외 ${t.length - 2}개` : ''), 120) }; }
         else return json({ error: 'kind' }, 400);
         msg.url = APP; msg.tag = msg.kind + '-' + Date.now();
         const keys = (await listAll(env, `s:${group}:`)).filter(k => !k.startsWith(`s:${group}:${user.uid}:`));
