@@ -38,12 +38,35 @@ self.addEventListener('fetch', e => {
   }));
 });
 // 알림(12/16): 알림 서버(worker/)가 보낸 푸시를 알림창에 띄우고, 누르면 앱을 열기
+// 받은 알림 기록(12/20): 띄운 알림을 이 폰의 IndexedDB(ttung/inbox)에도 남겨서 앱의 '받은 알림'에서 다시 볼 수 있게. 최근 100개만
+function inboxSave(d) {
+  return new Promise(ok => {
+    let q;
+    try { q = indexedDB.open('ttung', 1); } catch (_) { return ok(); }
+    q.onupgradeneeded = () => { if (!q.result.objectStoreNames.contains('inbox')) q.result.createObjectStore('inbox', { keyPath: 'id' }); };
+    q.onerror = () => ok();
+    q.onsuccess = () => {
+      const db = q.result; const at = Date.now();
+      try {
+        const tx = db.transaction('inbox', 'readwrite'); const os = tx.objectStore('inbox');
+        os.put({ id: at.toString(36) + Math.random().toString(36).slice(2, 6), at, kind: String(d.kind || ''), title: String(d.title || '뚱플랜').slice(0, 80), body: String(d.body || '').slice(0, 200) });
+        const keys = os.getAllKeys();
+        keys.onsuccess = () => { const k = keys.result; if (k.length > 100) os.getAll().onsuccess = ev => ev.target.result.sort((a, b) => a.at - b.at).slice(0, ev.target.result.length - 100).forEach(r => os.delete(r.id)); };
+        tx.oncomplete = () => { db.close(); ok(); }; tx.onerror = tx.onabort = () => { db.close(); ok(); };
+      } catch (_) { db.close(); ok(); }
+    };
+  }).then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+    .then(ws => ws.forEach(w => w.postMessage({ type: 'inbox' }))).catch(() => {});
+}
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || '뚱플랜', {
-    body: d.body || '', tag: d.tag || undefined, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './' },
-  }));
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(d.title || '뚱플랜', {
+      body: d.body || '', tag: d.tag || undefined, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './' },
+    }),
+    inboxSave(d),
+  ]));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
