@@ -74,7 +74,7 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const w = wins.find(c => c.url.startsWith(self.registration.scope));
-    if (w) { await w.focus(); return; }
+    if (w) { await w.focus(); const h = new URL(url).hash.slice(1); if (h) w.postMessage({ type: 'nav', hash: h }); return; }
     await self.clients.openWindow(url);
   })());
 });

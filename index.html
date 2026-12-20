@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="names01"</script>
+<script>window.FB_LAZY=1;window.APP_VER="filter01"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -178,6 +178,19 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .toggle{justify-content:space-between;flex-direction:row-reverse;font-size:.92rem}
 .toggle input{width:22px;height:22px}
+.fresh-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 16px;border:1.5px solid var(--accent);border-radius:16px;background:var(--paper);color:var(--accent);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-align:left}
+.fresh-chip small{font-weight:600;font-size:.8rem;color:var(--muted)}
+.fresh-chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.fresh-chip[aria-pressed="true"] small{color:var(--accent-ink)}
+.fresh-chip:disabled{border-color:var(--line);color:var(--muted);cursor:default}
+.fresh-chip:focus-visible,.fmore:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#fbody.rest{opacity:.45}
+.fmore{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fmore-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fmore-t #fmore-sum{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmore-x{flex:none;font-size:.8rem;font-weight:700;color:var(--accent)}
+.chip.preset{border:1px dashed var(--line);background:var(--paper)}
+.chip.preset[aria-pressed="true"]{border-style:solid}
 .fdone{position:sticky;bottom:0;box-shadow:0 -12px 16px var(--paper);height:52px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 .ticket{border:0;border-radius:24px;box-shadow:var(--shadow);overflow:visible;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;transition:transform .25s ease,opacity .25s ease;touch-action:pan-y}
 .ticket.out{opacity:0;transform:translateX(-40px) rotate(-3deg)}
@@ -416,17 +429,22 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
   <div class="fscrim" id="fscrim" hidden></div>
   <div class="fsheet" id="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsheet-t" hidden><div class="grab"></div><div class="fsheet-in">
   <h3 id="fsheet-t">어떤 데이트가 좋아요?</h3>
-  <div class="filters">
-    <div class="frow"><span class="flabel">어디서 출발해요?</span><div class="chips" id="f-from"></div></div>
-    <div class="frow"><span class="flabel">편도 이동은 최대</span><div class="chips" id="f-time"></div></div>
-    <div class="frow"><span class="flabel">종류</span><div class="chips" id="f-cat"></div></div>
-    <div class="frow"><span class="flabel">예산 (2인)</span><div class="chips" id="f-budget"></div></div>
-    <div class="frow"><span class="flabel">기간</span><div class="chips" id="f-len"></div></div>
+  <button type="button" class="fresh-chip" id="f-fresh" aria-pressed="false"><span id="fresh-label">새 코스만 보기</span><small id="fresh-n"></small></button>
+  <p class="note" id="fresh-note" hidden>새 코스만 볼 땐 아래 조건은 쉬어요. 아래 조건을 누르면 다시 조건대로 골라요.</p>
+  <div class="filters" id="fbody">
+    <div class="frow"><span class="flabel">빠른 선택</span><div class="chips" id="f-preset"></div></div>
     <div class="frow" id="when-row" hidden><span class="flabel">언제 가요? (날씨 반영)</span><div class="chips" id="f-when"></div><p class="note" id="when-note"></p></div>
-    <div class="frow"><span class="flabel">지역</span><div class="chips" id="f-region"></div></div>
-    <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
-    <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
-    <label class="toggle" for="f-fresh"><input type="checkbox" id="f-fresh"> <span id="fresh-label">오늘 새로 추가된 코스만</span></label>
+    <div class="frow"><span class="flabel">기간</span><div class="chips" id="f-len"></div></div>
+    <button type="button" class="fmore" id="fmore" aria-expanded="false" aria-controls="fmore-body"><span class="fmore-t"><span class="flabel">출발·이동·예산 등</span><span id="fmore-sum"></span></span><span class="fmore-x" id="fmore-x">바꾸기</span></button>
+    <div class="filters" id="fmore-body" hidden>
+      <div class="frow"><span class="flabel">어디서 출발해요?</span><div class="chips" id="f-from"></div></div>
+      <div class="frow"><span class="flabel">편도 이동은 최대</span><div class="chips" id="f-time"></div></div>
+      <div class="frow"><span class="flabel">예산 (2인)</span><div class="chips" id="f-budget"></div></div>
+      <div class="frow"><span class="flabel">종류</span><div class="chips" id="f-cat"></div></div>
+      <div class="frow"><span class="flabel">지역</span><div class="chips" id="f-region"></div></div>
+      <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
+      <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
+    </div>
   </div>
   <button class="fdone" id="fdone"></button>
   </div></div>
@@ -570,14 +588,15 @@ const NOW=m>=3&&m<=5?'sp':m>=6&&m<=8?'su':m>=9&&m<=11?'fa':'wi';
 // 지금 계절에 어울리는지 (s: all 또는 sp su fa wi)
 const inSeason=x=>x.s==='all'||x.s.split(' ').includes(NOW);
 const st={from:'h',time:0,cat:'all',budget:0,region:'all',len:'all',season:false,hot:false,when:null,cur:null};
-const LENS=[['all','전체'],['short','반나절·저녁'],['day','하루'],['1n','1박2일'],['2n','2박3일 이상']];
+const LENS=[['all','전체'],['same','당일치기'],['short','반나절·저녁'],['day','하루'],['1n','1박2일'],['2n','2박3일 이상']];
+const lenOk=x=>{if(st.len==='all')return true;const l=lenOf(x.d);return st.len==='same'?l==='short'||l==='day':l===st.len};
 const lenOf=d=>d==='반나절'||d==='저녁'?'short':d==='하루'?'day':d==='1박2일'?'1n':'2n';
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let saved=load('dateplan.saved',[]);
 let seen=load('dateplan.seen',[]);let hidden=load('dateplan.hidden',[]),partnerHidden=load('dateplan.partnerHidden',[]);
 const isHidden=x=>hidden.includes(x.t)||partnerHidden.includes(x.t);
-Object.assign(st,load('dateplan.filters2',{}));st.cur=null;if(!CATS.some(c=>c[0]===st.cat))st.cat='all';
+Object.assign(st,load('dateplan.filters2',{}));st.cur=null;if(!CATS.some(c=>c[0]===st.cat))st.cat='all';if(!LENS.some(c=>c[0]===st.len))st.len='all';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -595,34 +614,68 @@ function rainOut(x){if(st.when==null)return false;const w=wxOf(x,st.when);return
 function loadWx(){if(!/^https?:/.test(location.protocol)||!/(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname))return;
   fetch('data/weather.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.regions)return;WX=d;renderFilters();if(st.cur)renderPlan(st.cur)}).catch(()=>{})}
 // 해외는 공항까지 시간이라 이동시간 필터에서 제외
-function pool(){return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||inSeason(x))&&(!st.hot||x.src)&&(st.len==='all'||lenOf(x.d)===st.len)&&!rainOut(x)&&!isHidden(x)&&!ended(x)&&(!st.fresh||isNew(x)))}
+// 새 코스만 보기(12/20): 켜면 다른 조건은 쉬고 오늘 새로 추가된 코스(숨김·끝난 것 빼고)를 전부 보여 줌. 오늘 새 코스가 없으면 저절로 꺼진 것처럼 동작
+const newList=()=>P.filter(x=>isNew(x)&&!isHidden(x)&&!ended(x));
+const freshOn=()=>!!st.fresh&&newList().length>0;
+function pool(){if(freshOn())return newList();return P.filter(x=>(st.cat==='all'||x.c===st.cat)&&(!st.budget||x.b<=st.budget)&&(st.region==='all'||x.r===st.region)&&(!st.time||x.c==='abr'||x[st.from]<=st.time)&&(!st.season||inSeason(x))&&(!st.hot||x.src)&&lenOk(x)&&!rainOut(x)&&!isHidden(x)&&!ended(x))}
+// 빠른 선택: 한 번 누르면 기간·이동시간·날짜를 채우고 종류·지역·핫플은 풀어 줌. 출발지·예산·계절은 그대로(마지막 선택 기억)
+// 날짜는 날씨 예보가 있는 날(오늘~3일 뒤)만 채움. 주말은 토요일(오늘이 토·일이면 오늘)
+const kstDow=()=>new Date(Date.now()+9*3600e3).getUTCDay();
+const wxHas=o=>!!WX&&o!=null&&o<=3&&Object.values(WX.regions).some(r=>r.days[dayKey(o)]);
+const wkOff=()=>{const d=kstDow();return d===6||d===0?0:6-d};
+const wkWhen=()=>wxHas(wkOff())?wkOff():null;
+const PRESETS=[
+  ['tonight','오늘 저녁',()=>({when:wxHas(0)?0:null,len:'short',time:60}),()=>kstDow()>=1&&kstDow()<=5],
+  ['wkhalf','이번 주말 반나절',()=>({when:wkWhen(),len:'short',time:60})],
+  ['wkday','주말 당일치기',()=>({when:wkWhen(),len:'same',time:120})],
+  ['1n','주말 1박2일',()=>({when:wkWhen(),len:'1n',time:0})]];
+const presetOn=f=>{const v=f();return !freshOn()&&st.cat==='all'&&st.region==='all'&&!st.hot&&st.len===v.len&&st.time===v.time&&(st.when??null)===v.when};
+function applyPreset(id){const pr=PRESETS.find(p=>p[0]===id);if(!pr)return;
+  if(presetOn(pr[2]))Object.assign(st,{len:'all',time:0,when:null});else Object.assign(st,pr[2](),{cat:'all',region:'all',hot:false});
+  st.fresh=false;changed()}
+let fmoreOpen=false;
+function setF(k,v){st[k]=v;st.fresh=false;changed()}
 function regions(){const set=[];P.forEach(x=>{if((st.cat==='all'||x.c===st.cat)&&!set.includes(x.r))set.push(x.r)});return set}
 
 function chips(el,items,val,on){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',String(v===val));b.onclick=()=>on(v);el.appendChild(b)})}
 function renderFilters(){
   const rs=regions();if(st.region!=='all'&&!rs.includes(st.region))st.region='all';
-  chips($('f-from'),FROM,st.from,v=>{st.from=v;changed()});
-  chips($('f-time'),TIMES,st.time,v=>{st.time=v;changed()});
-  chips($('f-cat'),CATS,st.cat,v=>{st.cat=v;changed()});
-  chips($('f-budget'),BUDGETS,st.budget,v=>{st.budget=v;changed()});
-  chips($('f-len'),LENS,st.len,v=>{st.len=v;changed()});
+  const nNew=newList().length,fo=freshOn();
+  const fb=$('f-fresh');fb.disabled=!nNew;fb.setAttribute('aria-pressed',String(fo));
+  $('fresh-label').textContent=nNew?(fo?'새 코스만 보는 중':'새 코스만 보기'):'오늘 새 코스는 아직 없어요';$('fresh-n').textContent=nNew?`오늘 ${nNew}개`:'';
+  $('fresh-note').hidden=!fo;$('fbody').classList.toggle('rest',fo);
+  const ps=PRESETS.filter(p=>!p[3]||p[3]());
+  chips($('f-preset'),ps.map(p=>[p[0],p[1]]),null,applyPreset);
+  $('f-preset').querySelectorAll('.chip').forEach((b,i)=>{b.classList.add('preset');b.setAttribute('aria-pressed',String(presetOn(ps[i][2])))});
+  chips($('f-from'),FROM,st.from,v=>setF('from',v));
+  chips($('f-time'),TIMES,st.time,v=>setF('time',v));
+  chips($('f-cat'),CATS,st.cat,v=>setF('cat',v));
+  chips($('f-budget'),BUDGETS,st.budget,v=>setF('budget',v));
+  chips($('f-len'),LENS,st.len,v=>setF('len',v));
   $('when-row').hidden=!WX;
-  if(WX){chips($('f-when'),[[null,'상관없음'],...[0,1,2,3].filter(o=>Object.values(WX.regions).some(r=>r.days[dayKey(o)])).map(o=>[o,dayLabel(o)])],st.when,v=>{st.when=v;changed()});
+  if(WX){chips($('f-when'),[[null,'상관없음'],...[0,1,2,3].filter(wxHas).map(o=>[o,dayLabel(o)])],st.when,v=>setF('when',v));
     $('when-note').textContent=st.when==null?'날짜를 고르면 비·눈이나 미세먼지 나쁨 예보가 있는 지역은 실내 코스만 나와요.':'비·눈이나 미세먼지 나쁨 예보가 있는 지역은 실내 코스만 보여 줘요. 기상청·에어코리아 '+WX.fetched.slice(5,16)+' 기준.'}
-  chips($('f-region'),[['all','전체'],...rs.map(r=>[r,r])],st.region,v=>{st.region=v;changed()});
-  $('f-season').checked=st.season;$('f-hot').checked=st.hot;$('f-fresh').checked=!!st.fresh;$('fresh-label').textContent=`오늘 새로 추가된 코스만 (${P.filter(isNew).length}개)`;
+  chips($('f-region'),[['all','전체'],...rs.map(r=>[r,r])],st.region,v=>setF('region',v));
+  $('f-season').checked=st.season;$('f-hot').checked=st.hot;
   $('season-label').textContent=`지금 계절(${SEASONNAME[NOW]})에 어울리는 것만`;
   const n=pool().length;$('count').textContent=n+'개';$('fdone').textContent=n?`코스 ${n}개 보기`:'조건에 맞는 코스가 없어요';
-  const sum=[st.from==='h'?'화성 출발':'천안 출발'];
   const pick=(arr,v,suf='')=>{const o=arr.find(a=>String(a[0])===String(v));return o?o[1]+suf:String(v)};
+  // 접힌 줄: 출발지·이동·예산은 늘 보여 주고, 종류·지역·계절·핫플은 고른 것만
+  const more=[st.from==='h'?'화성 출발':'천안 출발',st.time?'편도 '+pick(TIMES,st.time,' 이내'):'이동 상관없음',st.budget?'예산 '+pick(BUDGETS,st.budget):'예산 상관없음'];
+  if(st.cat!=='all')more.push(pick(CATS,st.cat));if(st.region!=='all')more.push(st.region);if(st.season)more.push(SEASONNAME[NOW]);if(st.hot)more.push('핫플');
+  $('fmore-sum').textContent=more.join(' · ');$('fmore').setAttribute('aria-expanded',String(fmoreOpen));$('fmore-body').hidden=!fmoreOpen;$('fmore-x').textContent=fmoreOpen?'접기':'바꾸기';
+  const sum=[st.from==='h'?'화성 출발':'천안 출발'];
   if(st.time)sum.push(pick(TIMES,st.time,' 이내'));if(st.cat!=='all')sum.push(pick(CATS,st.cat));if(st.budget)sum.push(pick(BUDGETS,st.budget));
-  if(st.len!=='all')sum.push(pick(LENS,st.len));if(st.region!=='all')sum.push(st.region);if(st.season)sum.push(SEASONNAME[NOW]);if(st.hot)sum.push('핫플');if(st.fresh)sum.push('NEW');if(WX&&st.when!=null)sum.push(dayLabel(st.when));
-  $('fsum-text').textContent=sum.join(' · ');
+  if(st.len!=='all')sum.push(pick(LENS,st.len));if(st.region!=='all')sum.push(st.region);if(st.season)sum.push(SEASONNAME[NOW]);if(st.hot)sum.push('핫플');if(WX&&st.when!=null)sum.push(dayLabel(st.when));
+  $('fsum-text').textContent=fo?`오늘 새 코스 ${nNew}개만 보는 중`:sum.join(' · ');
 }
 function changed(){save('dateplan.filters2',{from:st.from,time:st.time,cat:st.cat,budget:st.budget,region:st.region,season:st.season,hot:st.hot,len:st.len,when:st.when,fresh:st.fresh});renderFilters();if(st.cur)renderPlan(st.cur);if(cmpOpen)renderSaved()}
-$('f-season').onchange=e=>{st.season=e.target.checked;changed()};
-$('f-hot').onchange=e=>{st.hot=e.target.checked;changed()};
-$('f-fresh').onchange=e=>{st.fresh=e.target.checked;changed()};
+$('f-season').onchange=e=>setF('season',e.target.checked);
+$('f-hot').onchange=e=>setF('hot',e.target.checked);
+$('f-fresh').onclick=()=>{st.fresh=!freshOn();changed()};
+$('fmore').onclick=()=>{fmoreOpen=!fmoreOpen;renderFilters()};
+// 새 코스 알림을 누르거나 #new 주소로 열면 새 코스만 보기로 바로 들어감
+function showNew(){if(!newList().length)return;if(typeof tab==='function'&&curTab!=='home')tab('home');if(typeof setMode==='function'&&eatMode==='eat')setMode('do');st.fresh=true;changed();if(!st.cur||!pool().includes(st.cur))draw()}
 
 function links(x){
   return x.q.map(q=>{const e=encodeURIComponent(q);
@@ -1134,6 +1187,7 @@ function loadData(names){names=names.filter(n=>!DATA_ASKED[n]);if(!names.length)
       if(n==='eat'){EAT=j.d;EATCHECK=j.date}else if(n==='info')INFO=j.d;else if(n==='toll'){TOLL=j.d;TOLLDATE=j.date;FUEL=j.fuel||null}else if(n==='review_sum'){REV=j.d;REVDATE=j.date}else if(n==='near'){NEAR=j.d;NEAR_DATE=j.date}else if(n==='shop_blog'){SB=j.d}else if(n==='region_grid'){RG=j}else if(n==='naver_q'){NQ=Object.fromEntries(Object.entries(j.d).filter(([k,v])=>v))}else if(n==='teat')TEAT=j.d;else if(n==='neweat'){NEWEAT=j.d;NEWEAT_DATE=j.date}}
     if(names.some(n=>n==='eat'||n==='info'||n==='review_sum'||n==='shop_blog'||n==='toll')&&st.cur)renderPlan(st.cur);if(names.some(n=>n==='info'||n==='toll'))renderSaved();if(eatMode==='eat'&&names.some(n=>n!=='eat'))setEatSub(eatSub)})}
 readShare();renderFilters();renderSaved();renderCmtFeed();draw();loadWx();setMode(eatMode);loadData(['eat','info','shop_blog','toll']);$('cmp-btn').onclick=()=>{cmpOpen=!cmpOpen;renderSaved()};
+if(location.hash==='#new'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}showNew()}
 // ── 앱 꾸미기 (이름·아이콘, 이 기기에 저장)
 const ICON_COLORS=[['#C8385A','#2F6B5E'],['#2F6B5E','#C8385A'],['#2B3A67','#F2B134'],['#E8743B','#2B3A67'],['#1F1A22','#F0677F'],['#F2A7B8','#C8385A']];
 function ticketIcon(bg,dot,size=180){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),S=size;
@@ -1357,7 +1411,7 @@ function dayLabelK(off){const d=new Date(Date.now()+9*36e5+off*864e5);return(d.g
 $('inbox-clear').onclick=async()=>{const keep=INBOX.slice();try{await inboxTx('readwrite',os=>os.clear())}catch(e){}INBOX=[];renderInbox();
   toast('받은 알림을 지웠어요',async()=>{try{await inboxTx('readwrite',os=>{keep.forEach(n=>os.put(n))})}catch(e){}loadInbox()})};
 $('inbox-open').onclick=()=>{const f=curTab==='set'?'':curTab;tab('set');openPage('inbox');inboxFrom=f};
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='inbox')loadInbox()});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='inbox')loadInbox();if(e.data&&e.data.type==='nav'&&e.data.hash==='new')showNew()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadInbox()});
 loadInbox();
 const fbOn=()=>!!(window.firebase&&firebase.apps&&firebase.apps.length);
