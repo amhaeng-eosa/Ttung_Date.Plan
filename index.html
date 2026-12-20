@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="notif02"</script>
+<script>window.FB_LAZY=1;window.APP_VER="wish01"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -286,6 +286,37 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 .tabs button{position:relative}.tabs .dot{position:absolute;top:5px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .sheet{z-index:30;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .sheet-bar h2{font-family:var(--body);font-weight:700;font-size:1.1rem}
+.bell{position:relative;background:none;border:0;color:var(--ink);padding:6px;margin-left:4px;cursor:pointer;border-radius:10px;line-height:0;flex:none}
+.bell:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bell .bdot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.inbox{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line) inset}
+.inbox li{padding:12px 16px;display:flex;flex-direction:column;gap:3px}.inbox li+li{border-top:1px solid var(--line)}
+.inbox .ih{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.inbox .ih b{font-weight:700;font-size:.95rem}.inbox .ih small{color:var(--muted);font-size:.75rem;white-space:nowrap}
+.inbox .ib{font-size:.88rem;color:var(--ink);word-break:break-word}
+.inbox .ik{font-size:.7rem;font-weight:700;color:var(--muted)}.inbox li.new .ik{color:var(--accent)}
+.inboxday{font-size:.8rem;color:var(--muted);margin:14px 2px 6px;font-weight:700}
+.wish{background:var(--paper);border-radius:18px;padding:14px 16px;box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:10px}
+.wish-h{display:flex;justify-content:space-between;align-items:center}
+.wish-h b{font-size:1.05rem}
+.wish-link{border:0;background:none;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;padding:4px 0}
+.wish-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wish-p{background:var(--bg);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wish-p span{font-size:.8rem;color:var(--muted);font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wish-p .n{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.wish-p .n small{font-family:var(--body);font-size:.8rem;color:var(--muted);margin-left:2px}
+.wish-btns{display:flex;gap:8px}
+.wish-btns button{width:44px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer}
+.wish-btns button.plus{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.wish-btns button:disabled{opacity:.4;cursor:default}
+.wish-form{display:flex;flex-direction:column;gap:8px}
+.wish-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wish-form label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:700}
+.wish-form input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
+.wish-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.wish-hist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:.86rem}.wish-hist li+li{border-top:1px solid var(--line)}
+.wish-hist .d{font-weight:700;color:var(--accent)}.wish-hist .d.m{color:var(--muted)}
+.wish-hist small{color:var(--muted);white-space:nowrap;font-size:.75rem}
 .sheet[data-page="home"] .sheet-back{visibility:hidden}
 .group{border:0;box-shadow:0 0 0 1px var(--line) inset;border-radius:18px}
 .btn.draw.small{font-family:var(--body);font-weight:700;font-size:1rem}
@@ -344,7 +375,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 <div class="wrap">
 <section class="view" id="v-home">
   <header>
-    <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="dday" id="dday" hidden></button><button class="gear" id="settings-open" aria-label="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="brand"><img id="app-icon" alt="" width="40" height="40"><span id="app-name">오늘의 데이트 뽑기</span><button class="dday" id="dday" hidden></button><button class="bell" id="inbox-open" aria-label="받은 알림"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdot" id="inbox-dot" hidden></span></button><button class="gear" id="settings-open" aria-label="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <section class="brandbox" id="brandbox" hidden>
       <div class="share-banner">이름/아이콘 변경은 홈 화면에서 앱을 지우고 <b>다시 설치</b>해야 적용돼요. 로그인해 두면 Safari에서도 같은 설정이 불러와져요.</div>
       <label class="flabel" for="cfg-name">앱 이름</label>
@@ -428,6 +459,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     <p class="note">링크를 카톡으로 보내면, 상대가 열었을 때 내 찜이 상대 폰에 저장되고 둘 다 찜한 곳이 맨 위에 떠요. 상대도 같은 방법으로 보내 주면 서로 맞춰져요.</p>
   </section>
   <section class="view" id="v-log" hidden><h2 class="vtitle">기록</h2>
+    <div class="wish" id="wish"></div>
     <p class="log-stat" id="log-stat" hidden></p>
     <form class="logform" id="log-form" hidden>
       <span class="flabel">어디 다녀왔어요?</span>
@@ -468,6 +500,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
         <button data-page="account"><span>내 계정</span><small id="sub-account"></small></button>
         <button data-page="couple"><span>커플 연결</span><small id="sub-couple"></small></button>
         <button data-page="notif"><span>알림</span><small id="sub-notif"></small></button>
+        <button data-page="inbox"><span>받은 알림</span><small id="sub-inbox"></small></button>
       </div>
       <div class="group">
         <button data-page="brand"><span>앱 이름/아이콘 변경</span><small id="sub-brand"></small></button>
@@ -500,6 +533,11 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
       <div class="actions"><button class="btn draw small" id="notif-on">알림 켜기</button><button class="btn ghost" id="notif-test" hidden>테스트 알림</button><button class="btn ghost" id="notif-off" hidden>알림 끄기</button></div>
       <p class="note" id="notif-status"></p>
       <p class="note" id="notif-server"></p>
+    </div>
+    <div id="set-inbox" class="set-page" data-title="받은 알림" hidden>
+      <p class="note">이 폰에 온 알림이 여기 남아요(최근 100개). 이 기능이 들어간 뒤에 온 알림부터 쌓여요.</p>
+      <div id="inbox-list"></div>
+      <div class="actions"><button class="btn ghost" id="inbox-clear" hidden>모두 지우기</button></div>
     </div>
     <div id="set-brand" class="set-page" data-title="앱 이름/아이콘 변경" hidden></div>
     <div id="set-share" class="set-page" data-title="찜 목록 보내기" hidden><p class="note">로그인 없이 링크로 내 찜을 보내는 방법이에요. 커플 연결을 했다면 자동으로 맞춰지니 안 보내도 돼요.</p></div>
@@ -740,6 +778,44 @@ function renderCmtFeed(){const box=$('cmt-feed');if(!box)return;
     st.cur=x;if(r){detailOpen=true;loadData(['review_sum'])}tab('home');renderPlan(x);
     const el=[...$('ticket').querySelectorAll('.cmts')].find(d=>d.dataset.k===b.dataset.k);if(el)setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),50)})}
 function seeCmt(){const last=Math.max(0,...partnerCmt.map(c=>c.at||0));if(last>CMTSEEN){CMTSEEN=last;save('dateplan.cmtSeen',CMTSEEN)}$('cmt-dot').hidden=true}
+// ── 소원권(12/20): 내기로 얻은 소원권 개수. 둘 다 +/- 할 수 있고, 커플 연결이면 내 saves 문서(wish)에 올려 두 폰이 같은 숫자를 봐요.
+// 기록 {id,m,d?,s?,at,c?}: m=1이면 누른 사람 자신의 소원권, m=0이면 그 상대의 소원권. d는 +1/-1, s는 '이 개수로 맞춤'. c=1은 정리용(기록에 안 보임)
+// 개수 = 마지막 s 이후 d를 더한 값(0 아래로는 안 내려감). 둘이 동시에 눌러도 둘 다 반영돼요. 되돌린 기록 id는 WISHDEL(다른 기기에서 다시 살아나지 않게)
+let WISH=load('dateplan.wish',[]),partnerWish=load('dateplan.partnerWish',[]),WISHDEL=load('dateplan.wishDel',[]),wishMode='',wishHist=false;
+const wishOk=e=>e&&e.id&&(e.m===0||e.m===1)&&(e.d===1||e.d===-1||(Number.isInteger(e.s)&&e.s>=0))&&e.at;
+function mergeWish(a,b){const m=new Map();[...a,...b].forEach(e=>{if(wishOk(e)&&!m.has(e.id)&&!WISHDEL.includes(e.id))m.set(e.id,e)});return[...m.values()].sort((x,y)=>x.at-y.at)}
+function setWishDel(l){WISHDEL=l.slice(0,300);save('dateplan.wishDel',WISHDEL)}
+// mine: 내가 누른 기록인지, me: 내 소원권에 대한 기록인지
+function wishAll(){return[...WISH.map(e=>({...e,mine:1,me:e.m===1})),...partnerWish.filter(wishOk).map(e=>({...e,mine:0,me:e.m!==1}))].sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1))}
+function wishCount(me){let c=null;wishAll().filter(e=>e.me===me).forEach(e=>{c='s' in e&&e.s!=null?e.s:Math.max(0,(c||0)+e.d)});return c}
+const wishReady=()=>wishAll().some(e=>'s' in e&&e.s!=null);
+function setWish(list){WISH=list;
+  // 오래 쓰면 기록이 쌓이니 200개를 넘으면 지금 개수로 맞춘 뒤 최근 60개만 남김
+  if(WISH.length>200){const a=wishCount(true)||0,b=wishCount(false)||0,at=Date.now();WISH=[...WISH.slice(-60),{id:at.toString(36)+'c1',m:1,s:a,at,c:1},{id:at.toString(36)+'c0',m:0,s:b,at,c:1}]}
+  save('dateplan.wish',WISH);if(typeof pushMine==='function')pushMine();renderWish()}
+const wid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function wishAdd(me,d){const e={id:wid(),m:me?1:0,d,at:Date.now()};setWish([...WISH,e]);
+  const who=me?'내':esc(pName())+'의';toast(`${who} 소원권 ${d>0?'+1':'-1'} → ${wishCount(me)}개`,()=>{setWishDel([e.id,...WISHDEL]);setWish(WISH.filter(z=>z.id!==e.id))})}
+function renderWish(){const box=$('wish');if(!box)return;const pn=esc(pName());
+  if(wishMode==='set'||!wishReady()){const a=wishCount(true),b=wishCount(false),first=!wishReady();
+    box.innerHTML=`<div class="wish-h"><b>소원권</b>${first?'':'<button class="wish-link" type="button" id="wish-cancel">닫기</button>'}</div>
+      <form class="wish-form" id="wish-form"><p class="note" style="margin:0">${first?'내기로 얻은 소원권을 여기 적어 두고 +/-로 관리해요. 지금 몇 개씩 있는지 넣어 주세요. 둘 중 한 사람만 넣으면 상대 폰에도 같이 보여요.':'개수를 직접 맞춰요. 지금까지의 +/-는 기록에 남고, 여기 넣은 숫자부터 다시 세요.'}</p>
+      <div class="two"><label>나<input type="number" id="wish-a" min="0" max="9999" inputmode="numeric" value="${a==null?'':a}" required></label><label>${pn}<input type="number" id="wish-b" min="0" max="9999" inputmode="numeric" value="${b==null?'':b}" required></label></div>
+      <div class="actions"><button class="btn draw small" type="submit">저장</button></div></form>`;
+    $('wish-form').onsubmit=ev=>{ev.preventDefault();const a=parseInt($('wish-a').value,10),b=parseInt($('wish-b').value,10);
+      if(!(a>=0&&b>=0&&a<1e4&&b<1e4))return;const at=Date.now();wishMode='';
+      setWish([...WISH,{id:wid(),m:1,s:a,at},{id:wid(),m:0,s:b,at}]);toast('소원권 개수를 저장했어요')};
+    if($('wish-cancel'))$('wish-cancel').onclick=()=>{wishMode='';renderWish()};return}
+  const a=wishCount(true)||0,b=wishCount(false)||0;
+  const card=(me,n,name)=>`<div class="wish-p"><span>${name}</span><div class="n">${n}<small>개</small></div><div class="wish-btns"><button type="button" data-me="${me}" data-d="-1" aria-label="${name} 소원권 하나 빼기"${n<=0?' disabled':''}>−</button><button type="button" class="plus" data-me="${me}" data-d="1" aria-label="${name} 소원권 하나 더하기">+</button></div></div>`;
+  const hist=wishAll().filter(e=>!e.c).reverse().slice(0,30);
+  box.innerHTML=`<div class="wish-h"><b>소원권</b><button class="wish-link" type="button" id="wish-hist-tg">${wishHist?'기록 닫기':'기록 보기'}</button></div>
+    <div class="wish-rows">${card(1,a,'나')}${card(0,b,pn)}</div>
+    ${wishHist?`<ul class="wish-hist">${hist.map(e=>`<li><span>${e.me?'내':pn+'의'} 소원권 ${'s' in e&&e.s!=null?`<span class="d m">${e.s}개로 맞춤</span>`:`<span class="d${e.d<0?' m':''}">${e.d>0?'+1':'-1'}</span>`}</span><small>${e.mine?'나':pn} · ${cmtAgo(e.at)}</small></li>`).join('')||'<li class="note">아직 기록이 없어요.</li>'}</ul>
+    <button class="wish-link" type="button" id="wish-fix" style="align-self:flex-start">개수 직접 맞추기</button>`:''}`;
+  box.querySelectorAll('button[data-d]').forEach(bt=>bt.onclick=()=>wishAdd(bt.dataset.me==='1',+bt.dataset.d));
+  $('wish-hist-tg').onclick=()=>{wishHist=!wishHist;renderWish()};
+  if($('wish-fix'))$('wish-fix').onclick=()=>{wishMode='set';renderWish()}}
 const NEWDAYS=1;
 const isNew=x=>!!x.add&&(Date.parse(dayKey(0))-Date.parse(x.add))/864e5<NEWDAYS;
 // 기간 한정: per 글에서 시작·마감일을 읽음(x.end가 있으면 그 날짜 우선). 마감 14일 이내면 'D-N 마감', 시작 전이면 'M.D 시작'
@@ -875,7 +951,7 @@ $('fdone').onclick=()=>{closeFilter();if(!st.cur||!pool().includes(st.cur))draw(
 let curTab='home';
 function tab(t){curTab=t;
   document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  for(const v of ['home','saved','log'])$('v-'+v).hidden=v!==t;if(t==='log')renderLog();if(t==='saved'){renderCmtFeed();seeCmt()}if(t!=='log'&&$('log-form'))closeLogForm();
+  for(const v of ['home','saved','log'])$('v-'+v).hidden=v!==t;if(t==='log'){renderLog();renderWish()}if(t==='saved'){renderCmtFeed();seeCmt()}if(t!=='log'&&$('log-form'))closeLogForm();
   $('cta').hidden=t!=='home';
   if(t==='set'){$('settings').hidden=false;if(typeof openPage==='function')openPage('home')}else{$('settings').hidden=true}
   window.scrollTo(0,0)}
@@ -1072,7 +1148,7 @@ function show(id,on){$(id).hidden=!on}
 function setStatus(t){$('sync-status').textContent=t}
 function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint32Array(8));for(const x of r)c+=a[x%a.length];return c}
 async function pushMine(){if(!sync.db||!sync.code||!sync.user)return;
-  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,hidden,eatNo,eatAte:eatAte.slice(0,10),log:LOG,logDel:LOGDEL,cmt:CMT,cmtDel:CMTDEL,name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
+  try{await sync.db.doc(`couples/${sync.code}/saves/${sync.user.uid}`).set({titles:saved,hidden,eatNo,eatAte:eatAte.slice(0,10),log:LOG,logDel:LOGDEL,cmt:CMT,cmtDel:CMTDEL,wish:WISH,wishDel:WISHDEL,name:(sync.user.displayName||'').split(' ')[0],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){setStatus('저장 실패: 잠시 후 다시 시도돼요')}}
 function listen(){
   if(sync.unsub)sync.unsub();
   sync.unsub=sync.db.collection(`couples/${sync.code}/saves`).onSnapshot(snap=>{
@@ -1081,6 +1157,7 @@ function listen(){
     partnerHidden=other?(other.data().hidden||[]):[];save('dateplan.partnerHidden',partnerHidden);renderFilters();renderHidden();
     partnerLog=other?(other.data().log||[]):[];save('dateplan.partnerLog',partnerLog);if(curTab==='log')renderLog();
     partnerCmt=other?(other.data().cmt||[]).filter(c=>c&&c.id&&c.k&&c.x):[];save('dateplan.partnerCmt',partnerCmt);renderCmtFeed();if(curTab==='saved')seeCmt();
+    partnerWish=other?(other.data().wish||[]).filter(wishOk):[];save('dateplan.partnerWish',partnerWish);if(curTab==='log'&&(!$('wish-form')||(wishMode!=='set'&&wishReady())))renderWish();
     {const o=other?other.data():{};const nx={no:o.eatNo||{d:'',l:[]},ate:o.eatAte||[],name:o.name||''};
      if(JSON.stringify(nx)!==JSON.stringify(pEat)){pEat=nx;save('dateplan.partnerEat',pEat);if(eatMode==='eat'&&eatSub==='menu'&&eatCur)renderEat()}}
     {let best=null;snap.docs.forEach(d=>{const a=d.data();if(a.annivAt&&(!best||a.annivAt>best.annivAt))best=a});
@@ -1093,7 +1170,7 @@ async function useCouple(code){
   sync.code=code;setTimeout(()=>{if(typeof notifResync==='function')notifResync()},1500);await sync.db.doc(`users/${sync.user.uid}`).set({couple:code},{merge:true});
   $('c-show').textContent=code;show('sync-nocouple',false);show('sync-in',true);
   // 내 기존 찜을 합쳐서 올림
-  try{const mine=await sync.db.doc(`couples/${code}/saves/${sync.user.uid}`).get();if(mine.exists){const t=mine.data().titles||[];saved=[...new Set([...saved,...t])];save('dateplan.saved',saved);renderSaved();hidden=[...new Set([...hidden,...(mine.data().hidden||[])])];save('dateplan.hidden',hidden);setDel([...new Set([...LOGDEL,...(mine.data().logDel||[])])]);LOG=mergeLog(LOG,mine.data().log||[]);save('dateplan.log',LOG);setCmtDel([...new Set([...CMTDEL,...(mine.data().cmtDel||[])])]);CMT=mergeCmt(CMT,mine.data().cmt||[]);save('dateplan.cmt',CMT)}}catch(e){}
+  try{const mine=await sync.db.doc(`couples/${code}/saves/${sync.user.uid}`).get();if(mine.exists){const t=mine.data().titles||[];saved=[...new Set([...saved,...t])];save('dateplan.saved',saved);renderSaved();hidden=[...new Set([...hidden,...(mine.data().hidden||[])])];save('dateplan.hidden',hidden);setDel([...new Set([...LOGDEL,...(mine.data().logDel||[])])]);LOG=mergeLog(LOG,mine.data().log||[]);save('dateplan.log',LOG);setCmtDel([...new Set([...CMTDEL,...(mine.data().cmtDel||[])])]);CMT=mergeCmt(CMT,mine.data().cmt||[]);save('dateplan.cmt',CMT);setWishDel([...new Set([...WISHDEL,...(mine.data().wishDel||[])])]);WISH=mergeWish(WISH,mine.data().wish||[]);save('dateplan.wish',WISH)}}catch(e){}
   await pushMine();listen();
 }
 function pushLogUser(){if(!sync.db||!sync.user)return;sync.db.doc(`users/${sync.user.uid}`).set({log:LOG,logDel:LOGDEL},{merge:true}).catch(()=>{})}
@@ -1221,22 +1298,47 @@ let saveQ=[],saveT=0;// 찜은 15초 모아서 한 번에 (앱을 닫으면 바�
 function saveFlush(){clearTimeout(saveT);const l=saveQ.filter(x=>saved.includes(x));saveQ=[];if(l.length)notifyPartner('save',{t:l})}
 function notifySave(t){saveQ=[t,...saveQ.filter(x=>x!==t)];clearTimeout(saveT);saveT=setTimeout(saveFlush,15000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveQ.length)saveFlush()});
+// ── 받은 알림(12/20): 서비스 워커가 알림을 띄울 때 이 폰의 IndexedDB(ttung/inbox)에 같이 남긴 것을 보여 줌. 서버엔 아무것도 안 남김
+let INBOX=[],INBOXSEEN=load('dateplan.inboxSeen',0),inboxFrom='';
+const INBOXKIND={cmt:'한마디',save:'찜',course:'새 코스',test:'테스트'};
+function inboxDB(){return new Promise((ok,no)=>{if(!('indexedDB' in window))return no(new Error('idb'));const q=indexedDB.open('ttung',1);
+  q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('inbox'))q.result.createObjectStore('inbox',{keyPath:'id'})};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function inboxTx(mode,fn){const db=await inboxDB();try{return await new Promise((ok,no)=>{const tx=db.transaction('inbox',mode);const r=fn(tx.objectStore('inbox'));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=tx.onabort=()=>no(tx.error)})}finally{db.close()}}
+async function loadInbox(){try{INBOX=(await inboxTx('readonly',os=>os.getAll()))||[]}catch(e){INBOX=[]}
+  INBOX.sort((a,b)=>b.at-a.at);inboxDot();if(!$('set-inbox').hidden)renderInbox()}
+const inboxNew=()=>INBOX.filter(n=>n.at>INBOXSEEN).length;
+function inboxDot(){$('inbox-dot').hidden=!inboxNew();if($('sub-inbox'))$('sub-inbox').textContent=inboxNew()?'새 알림 '+inboxNew()+'개':(INBOX.length?INBOX.length+'개':'')}
+function renderInbox(){const box=$('inbox-list');let html='',day='';
+  INBOX.forEach(n=>{const d=new Date(n.at+9*36e5),k=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+DOW[d.getUTCDay()]+')';
+    if(k!==day){if(day)html+='</ul>';day=k;html+=`<div class="inboxday">${k===dayLabelK(0)?'오늘':k===dayLabelK(-1)?'어제':k}</div><ul class="inbox">`}
+    html+=`<li${n.at>INBOXSEEN?' class="new"':''}><span class="ik">${esc(INBOXKIND[n.kind]||'알림')}${n.at>INBOXSEEN?' · 새 알림':''}</span><div class="ih"><b>${esc(n.title)}</b><small>${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</small></div>${n.body?`<div class="ib">${esc(n.body)}</div>`:''}</li>`});
+  if(day)html+='</ul>';
+  box.innerHTML=html||`<p class="note">아직 받은 알림이 없어요. ${typeof notifOn==='function'&&notifOn()?'알림이 오면 여기 쌓여요.':'설정 > 알림에서 알림을 켜면 여기 쌓여요.'}</p>`;
+  $('inbox-clear').hidden=!INBOX.length;
+  const last=INBOX.length?INBOX[0].at:0;if(last>INBOXSEEN){INBOXSEEN=last;save('dateplan.inboxSeen',INBOXSEEN)}inboxDot()}
+function dayLabelK(off){const d=new Date(Date.now()+9*36e5+off*864e5);return(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+DOW[d.getUTCDay()]+')'}
+$('inbox-clear').onclick=async()=>{const keep=INBOX.slice();try{await inboxTx('readwrite',os=>os.clear())}catch(e){}INBOX=[];renderInbox();
+  toast('받은 알림을 지웠어요',async()=>{try{await inboxTx('readwrite',os=>{keep.forEach(n=>os.put(n))})}catch(e){}loadInbox()})};
+$('inbox-open').onclick=()=>{const f=curTab==='set'?'':curTab;tab('set');openPage('inbox');inboxFrom=f};
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='inbox')loadInbox()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadInbox()});
+loadInbox();
 const fbOn=()=>!!(window.firebase&&firebase.apps&&firebase.apps.length);
 function refreshSubs(){
   renderAnniv();renderHidden();
   const u=typeof sync!=='undefined'&&sync.user;
   $('sub-account').textContent=!fbOn()?'앱에서만 가능':u?(u.displayName||'로그인됨'):'로그인 안 됨';
   $('sub-couple').textContent=!fbOn()?'앱에서만 가능':!u?'로그인 필요':sync.code?(partner.length||$('sync-status').textContent.includes('연결됨')?'연결됨':'상대 기다리는 중'):'연결 안 됨';
-  $('sub-brand').textContent=(brand&&brand.name)||'기본';if(typeof notifLabel==='function')$('sub-notif').textContent=notifLabel();
+  $('sub-brand').textContent=(brand&&brand.name)||'기본';if(typeof notifLabel==='function')$('sub-notif').textContent=notifLabel();if(typeof inboxDot==='function')inboxDot();
   $('acc-info').textContent=!fbOn()?'로그인은 홈 화면 앱(github.io 주소)에서 할 수 있어요.':u?`${u.displayName||''} 계정으로 로그인돼 있어요. 찜·커플 연결·앱 이름/아이콘이 이 계정에 저장돼요.`:'Google로 로그인하면 찜, 커플 연결, 앱 이름/아이콘이 계정에 저장돼서 다른 기기나 Safari에서도 그대로 불러와져요.';
   $('g-logout').hidden=!u;
   if(!fbOn()){$('sync-out').hidden=true;$('sync-nocouple').hidden=true;$('sync-in').hidden=true;$('sync-status').textContent='커플 연결은 홈 화면 앱(github.io 주소)에서 할 수 있어요.'}
   $('about-name').textContent=(brand&&brand.name)||'오늘의 데이트 뽑기';$('about-count').textContent=P.length+'개';$('about-checked').textContent=CHECKED;
 }
 function openPage(page){document.querySelectorAll('.set-page').forEach(e=>e.hidden=true);const el=$('set-'+page);el.hidden=false;
-  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();if(page==='hidden')renderHidden();if(page==='notif')renderNotif();$('settings').scrollTop=0;$('settings').dataset.page=page}
+  $('set-title').textContent=page==='home'?'설정':el.dataset.title;if(page==='brand')openBrand();if(page==='home')refreshSubs();if(page==='anniv')renderAnniv();if(page==='hidden')renderHidden();if(page==='notif')renderNotif();if(page==='inbox')renderInbox();else inboxFrom='';$('settings').scrollTop=0;$('settings').dataset.page=page}
 $('settings-open').onclick=()=>tab('set');
-$('set-back').onclick=()=>{if($('settings').dataset.page!=='home'){openPage('home')}else{tab('home')}};
+$('set-back').onclick=()=>{const pg=$('settings').dataset.page;if(pg==='inbox'&&inboxFrom){const f=inboxFrom;inboxFrom='';tab(f)}else if(pg!=='home'){openPage('home')}else{tab('home')}};
 document.querySelectorAll('#set-home [data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings').hidden)$('set-back').click()});
 // 로그인·커플 동기화(Firebase)는 화면이 뜬 뒤에 불러옴 (앱 버전만: build_app이 FB_LAZY 표시)
