@@ -113,12 +113,20 @@
  },
  "서울라이트 DDP 미디어파사드": {
   "price": "무료",
-  "hours": "2026.12.17~12.31",
+  "hours": "메인행사 2026.12.17~12.31, 운영 ~2027.1.31",
   "s": [
-   "서울시 문화행사 정보: 서울라이트 DDP 2026 겨울",
-   "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160365&menuNo=200009",
-   "2026-12",
-   "2026-12-05"
+   [
+    "서울시 문화행사 정보: 서울라이트 DDP 2026 겨울",
+    "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160365&menuNo=200009",
+    "2026-12",
+    "2026-12-05"
+   ],
+   [
+    "펀서울 2026 서울윈터페스티벌",
+    "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=373",
+    "2026-12-16",
+    "2026-12-21"
+   ]
   ]
  },
  "광화문 크리스마스 마켓과 빛초롱": {
@@ -522,8 +530,14 @@
  },
  "함평 겨울빛축제 미디어아트 야경": {
   "price": "무료",
-  "hours": "매일 16:00~21:00",
+  "hours": "축제 매일 16:00~21:00(12.31까지), 야간 경관은 2027.1.17까지",
   "s": [
+   [
+    "한국관광공사 행사정보",
+    "https://www.hpftf.or.kr/contentsView.do?pageId=www257",
+    "2026-12-14",
+    "2026-12-21"
+   ],
    [
     "아주경제 기사",
     "https://www.ajunews.com/view/20261206195217938",
@@ -801,6 +815,16 @@
    "https://bbs.ruliweb.com/news/read/232578",
    "2026-11-30",
    "2026-12-20"
+  ]
+ },
+ "대구 수성빛예술제 〈모두의 빛정원〉 수성못 야경": {
+  "price": "무료",
+  "hours": "매일 17:00~22:00",
+  "s": [
+   "한국관광공사 행사정보: 수성빛예술제",
+   "https://sslaf.kr/",
+   "2026-11-26",
+   "2026-12-21"
   ]
  }
 }
