@@ -826,5 +826,44 @@
    "2026-11-26",
    "2026-12-21"
   ]
+ },
+ "세종문화회관 뮤지컬 〈해밀턴〉 내한공연 + 광화문": {
+  "price": "VIP 220,000원·R 180,000원·S 140,000원·A 100,000원·B 70,000원",
+  "rsv": "세종문화회관 예매",
+  "ru": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37873&menuNo=200320",
+  "s": [
+   "서울시 문화행사 정보: 뮤지컬 해밀턴",
+   "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160618&menuNo=200008",
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ "국립고궁박물관 〈만국박람회〉·〈독대〉 특별전 + 경복궁": {
+  "price": "무료",
+  "s": [
+   "서울시 문화행사 정보: 국립고궁박물관 특별전",
+   "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160614&menuNo=200009",
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ "DDP 2026 서울콘 연말 축제 + 카운트다운 콘서트": {
+  "s": [
+   "SR타임스 기사: 2026 서울콘",
+   "http://www.srtimes.kr/news/articleView.html?idxno=220887",
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ "롯데콘서트홀 2027 서울시향 신년 음악회 + 석촌호수": {
+  "price": "R 120,000원·S 90,000원·A 60,000원·B 40,000원·C 20,000원",
+  "rsv": "서울시향 예매",
+  "ru": "https://www.seoulphil.or.kr/perf/view?perfNo=7675",
+  "s": [
+   "서울시 문화행사 정보: 2027 서울시향 신년 음악회",
+   "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160603&menuNo=200008",
+   "2026-12-18",
+   "2026-12-22"
+  ]
  }
 }
