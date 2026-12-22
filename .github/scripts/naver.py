@@ -122,7 +122,7 @@ for i in range(0, len(names), 5):
 
 out = {"source": "NAVER API HUB (검색·데이터랩)", "fetched": now.strftime("%Y-%m-%d %H:%M KST"), "calls": calls,
        "news": sorted(news.values(), key=lambda x: x["d"], reverse=True)[:150],
-       "spots": sorted(spots.values(), key=lambda x: x["d"], reverse=True)[:150],
+       "spots": sorted(spots.values(), key=lambda x: x["d"], reverse=True)[:800],  # 12/22: 150개 제한 때문에 21일 중 최근 3일치만 남던 것 고침
        "discover": sorted(disc, key=lambda x: x["d"], reverse=True)[:150],
        "watch": dict(sorted(watch.items(), key=lambda kv: -kv[1]["n14"])), "trend": trend}
 os.makedirs("data", exist_ok=True)
