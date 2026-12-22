@@ -14,6 +14,7 @@ KST = timezone(timedelta(hours=9))
 now = datetime.now(KST)
 BASE = "https://apis.data.go.kr/B553457"
 METRO = re.compile(r"서울|경기|인천")
+DEADLINE = time.time() + 12 * 60  # API가 느려도 전체 12분 안에 끝냄
 
 
 def clean(s):
@@ -25,9 +26,11 @@ def call(path, params):
     url = f"{BASE}/{path}?serviceKey={urllib.parse.quote(KEY, safe='')}&{q}"
     last = ""
     for i in range(3):
+        if time.time() > DEADLINE:
+            return 0, "시간 초과(12분)로 중단"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "DatePlan/1.0"})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return r.status, r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             return e.code, clean(e.read().decode("utf-8", "replace"))[:500]
