@@ -143,6 +143,9 @@ for kind in ("artgallery", "museum"):
     places[kind] = [p for p in best[0] if metro(p)]
     pdiag[kind] = dict(best[1], total_got=len(best[0]), metro=len(places[kind]), fields=fields_of(best[0]))
     print(f"{kind}: http={best[1].get('http')} code={best[1].get('resultCode')} got={len(best[0])} metro={len(places[kind])}")
-json.dump({"source": "한국문화정보원 문화시설조회서비스 (apis.data.go.kr/B553457/nopenapi/rest/cultureartspaces)",
+if not any(places.values()):
+    print("문화시설 응답 없음, 파일 안 씀(다음 예약 실행 때 다시)")
+else:
+  json.dump({"source": "한국문화정보원 문화시설조회서비스 (apis.data.go.kr/B553457/nopenapi/rest/cultureartspaces)",
            "fetched": now.strftime("%Y-%m-%d %H:%M KST"), "diag": pdiag, "places": places},
           open("data/culture-places.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
