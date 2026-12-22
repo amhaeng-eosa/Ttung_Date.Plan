@@ -1,0 +1,42 @@
+name: Culture events
+
+on:
+  schedule:
+    - cron: '27 */6 * * *'   # 6시간마다 시도, 오늘(KST) 이미 받았으면 건너뜀
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 이미 최신이면 건너뛰기 (예약 실행만)
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: python3 .github/scripts/fresh.py data/culture-events.json fetched today
+      - name: Fetch culture info (한국문화정보원)
+        if: steps.fresh.outputs.skip != 'true'
+        env:
+          CULTURE_API_KEY: ${{ secrets.CULTURE_API_KEY }}
+        run: python3 .github/scripts/culture_events.py
+      - name: Commit if changed
+        if: steps.fresh.outputs.skip != 'true'
+        run: |
+          git add data/culture-events.json data/culture-places.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Culture events $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "push 실패, $((i*15))초 뒤 다시 시도 ($i/5)"; sleep $((i*15))
+          done
+          exit 1
