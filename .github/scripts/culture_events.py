@@ -107,14 +107,24 @@ area_key = next((k for k in ("area", "sido") if any(k in e for e in ev)), None)
 stats = {"realm": dict(Counter(e.get(realm_key, "") for e in ev).most_common()) if realm_key else {},
          "area": dict(Counter(e.get(area_key, "") for e in ev).most_common()) if area_key else {}}
 os.makedirs("data", exist_ok=True)
-json.dump({"source": "한국문화정보원 한눈에보는문화정보조회서비스 (apis.data.go.kr/B553457/cultureinfo/period2)",
+def old_json(f):
+    try:
+        return json.load(open(f, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+if not ev and old_json("data/culture-events.json").get("events"):
+    print(f"events: 응답 없음({ediag.get('resultMsg')}), 기존 파일 유지")
+    ev = None
+if ev is not None:
+  json.dump({"source": "한국문화정보원 한눈에보는문화정보조회서비스 (apis.data.go.kr/B553457/cultureinfo/period2)",
            "source_url": "https://www.data.go.kr/data/15138937/openapi.do",
            "fetched": now.strftime("%Y-%m-%d %H:%M KST"), "period": [frm, to], "diag": ediag,
            "total_got": len(ev), "count": len(keep), "fields": fields_of(ev), "stats": stats, "events": keep},
           open("data/culture-events.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-print(f"events: http={ediag.get('http')} code={ediag.get('resultCode')} msg={ediag.get('resultMsg')} got={len(ev)} metro={len(keep)}")
+  print(f"events: http={ediag.get('http')} code={ediag.get('resultCode')} msg={ediag.get('resultMsg')} got={len(ev)} metro={len(keep)}")
 
 # 2) 문화시설: 미술관·박물관 (파라미터 이름이 문서로 확인 안 돼 두 가지 방식 시도)
+prev = old_json("data/culture-places.json")
 places, pdiag = {}, {}
 for kind in ("artgallery", "museum"):
     best = ([], {})
@@ -123,9 +133,13 @@ for kind in ("artgallery", "museum"):
         d["page_keys"] = list(keys)
         if len(items) > len(best[0]):
             best = (items, d)
-        if items:
+        if items or d.get("http") == 0:
             break
         best = best if best[0] else ([], d)
+    if not best[0] and prev.get("places", {}).get(kind):  # 응답 없으면 기존 목록 유지
+        places[kind], pdiag[kind] = prev["places"][kind], prev.get("diag", {}).get(kind, {})
+        print(f"{kind}: 응답 없음({best[1].get('resultMsg')}), 기존 목록 유지")
+        continue
     places[kind] = [p for p in best[0] if metro(p)]
     pdiag[kind] = dict(best[1], total_got=len(best[0]), metro=len(places[kind]), fields=fields_of(best[0]))
     print(f"{kind}: http={best[1].get('http')} code={best[1].get('resultCode')} got={len(best[0])} metro={len(places[kind])}")
