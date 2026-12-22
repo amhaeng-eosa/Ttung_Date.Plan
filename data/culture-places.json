@@ -1,0 +1,5386 @@
+{
+"source": "한국문화정보원 문화시설조회서비스 (apis.data.go.kr/B553457/nopenapi/rest/cultureartspaces)",
+"fetched": "2026-12-22 21:00 KST",
+"diag": {
+"artgallery": {
+"http": 200,
+"resultCode": "00",
+"resultMsg": "정상입니다.",
+"totalCount": "597",
+"sample_raw": "",
+"got": 597,
+"page_keys": [
+"PageNo",
+"numOfrows"
+],
+"total_got": 597,
+"metro": 337,
+"fields": {
+"seq": 597,
+"culName": 597,
+"culGrpName": 597,
+"gpsX": 597,
+"gpsY": 597,
+"culTel": 595,
+"culHomeUrl": 587
+}
+},
+"museum": {
+"http": 200,
+"resultCode": "00",
+"resultMsg": "정상입니다.",
+"totalCount": "688",
+"sample_raw": "",
+"got": 688,
+"page_keys": [
+"PageNo",
+"numOfrows"
+],
+"total_got": 688,
+"metro": 255,
+"fields": {
+"seq": 688,
+"culName": 688,
+"culGrpName": 688,
+"gpsX": 688,
+"gpsY": 688,
+"culTel": 687,
+"culHomeUrl": 678
+}
+}
+},
+"places": {
+"artgallery": [
+{
+"seq": "957",
+"culName": "백남준아트센터",
+"culGrpName": "미술관",
+"culTel": "031-201-8500",
+"culHomeUrl": "http://njp.ggcf.kr/",
+"gpsX": "127.11037318643987",
+"gpsY": "37.26927634736376"
+},
+{
+"seq": "973",
+"culName": "남서울대학교 아트센터 갤러리 이앙",
+"culGrpName": "미술관",
+"culTel": "02-3672-0201",
+"culHomeUrl": "http://www.galleryiang.com",
+"gpsX": "127.00203224382759",
+"gpsY": "37.58423558286695"
+},
+{
+"seq": "1303",
+"culName": "사비나미술관",
+"culGrpName": "미술관",
+"culTel": "02-736-4371",
+"culHomeUrl": "http://www.savinamuseum.com/kor/about/direction.jsp",
+"gpsX": "126.92927808640972",
+"gpsY": "37.63011082253609"
+},
+{
+"seq": "4997",
+"culName": "롯데뮤지엄",
+"culGrpName": "미술관",
+"culTel": "031-1544-7744",
+"culHomeUrl": "https://www.lottemuseum.com/",
+"gpsX": "127.1044461",
+"gpsY": "37.5137525026"
+},
+{
+"seq": "2551",
+"culName": "유나이티드 컬쳐센터 & 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-539-0692",
+"culHomeUrl": "https://www.unitedgallery.co.kr/index.asp",
+"gpsX": "127.02803908422175",
+"gpsY": "37.5035838155189"
+},
+{
+"seq": "314",
+"culName": "아트선재센터",
+"culGrpName": "미술관",
+"culTel": "02-739-7068",
+"culHomeUrl": "http://artsonje.org",
+"gpsX": "126.98183548346792",
+"gpsY": "37.57954678361987"
+},
+{
+"seq": "1693",
+"culName": "서호미술관",
+"culGrpName": "미술관",
+"culTel": "031-592-1864~5",
+"culHomeUrl": "http://www.seohoart.com/",
+"gpsX": "127.35146036866503",
+"gpsY": "37.63271921111116"
+},
+{
+"seq": "2641",
+"culName": "뮤지엄 SAN",
+"culGrpName": "미술관",
+"culTel": "0507-1430-9001",
+"culHomeUrl": "http://www.museumsan.org/index.jsp",
+"gpsX": "127.82371298018678",
+"gpsY": "37.41534433374532"
+},
+{
+"seq": "5406",
+"culName": "JCC 아트센터",
+"culGrpName": "미술관",
+"culTel": "02-2138-7373",
+"culHomeUrl": "https://www.jeijcc.org/intro.html",
+"gpsX": "127.00187947499445",
+"gpsY": "37.5871795800753"
+},
+{
+"seq": "399",
+"culName": "아모레퍼시픽미술관",
+"culGrpName": "미술관",
+"culTel": "031-285-7215",
+"culHomeUrl": "https://apma.amorepacific.com/index.do",
+"gpsX": "127.1076616831132",
+"gpsY": "37.26134292083489"
+},
+{
+"seq": "1039",
+"culName": "갤러리 topohaus",
+"culGrpName": "미술관",
+"culTel": "02-734-7555",
+"culHomeUrl": "http://www.topohaus.com/",
+"gpsX": "126.98431591955091",
+"gpsY": "37.57410738575803"
+},
+{
+"seq": "1387",
+"culName": "서울시립미술관",
+"culGrpName": "미술관",
+"culTel": "02-2124-8800",
+"culHomeUrl": "http://sema.seoul.go.kr/",
+"gpsX": "126.97376336838333",
+"gpsY": "37.56413824910192"
+},
+{
+"seq": "1382",
+"culName": "갤러리M",
+"culGrpName": "미술관",
+"culTel": "02-735-9500",
+"culHomeUrl": "https://blog.naver.com/gallerymh",
+"gpsX": "126.98696218416919",
+"gpsY": "37.57308958347915"
+},
+{
+"seq": "5342",
+"culName": "아줄레주 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-725-6810",
+"culHomeUrl": "http://www.azulejo.gallery/",
+"gpsX": "127.0467432642712",
+"gpsY": "37.52346981046802"
+},
+{
+"seq": "2186",
+"culName": "미메시스 아트 뮤지엄",
+"culGrpName": "미술관",
+"culTel": "031-955-4100",
+"culHomeUrl": "https://mimesisartmuseum.co.kr/",
+"gpsX": "126.68891676590287",
+"gpsY": "37.71674497516721"
+},
+{
+"seq": "5849",
+"culName": "이정웅스페이스",
+"culGrpName": "미술관",
+"culTel": "031-585-1469",
+"culHomeUrl": "http://blog.naver.com/iandartcompany",
+"gpsX": "127.38754223060486",
+"gpsY": "37.68921905501981"
+},
+{
+"seq": "333",
+"culName": "한원미술관",
+"culGrpName": "미술관",
+"culTel": "02-588-5642",
+"culHomeUrl": "http://www.hanwon.org/",
+"gpsX": "127.01543015242063",
+"gpsY": "37.48175473006915"
+},
+{
+"seq": "2078",
+"culName": "아시아프",
+"culGrpName": "미술관",
+"culTel": "02-724-6361",
+"culHomeUrl": "http://asyaaf.chosun.com/",
+"gpsX": "126.92498032790614",
+"gpsY": "37.55251248838165"
+},
+{
+"seq": "971",
+"culName": "헬로우뮤지움",
+"culGrpName": "미술관",
+"culTel": "02-3217-4222",
+"culHomeUrl": "http://www.hellomuseum.com",
+"gpsX": "127.0532497",
+"gpsY": "37.5481761"
+},
+{
+"seq": "1094",
+"culName": "경인미술관 제1전시실",
+"culGrpName": "미술관",
+"culTel": "02-733-4448",
+"culHomeUrl": "http://www.kyunginart.co.kr/kor/",
+"gpsX": "126.98571386621593",
+"gpsY": "37.5745941003707"
+},
+{
+"seq": "997",
+"culName": "갤러리SP",
+"culGrpName": "미술관",
+"culTel": "02-546-3560",
+"culHomeUrl": "https://www.gallerysp.com/",
+"gpsX": "126.99428605434707",
+"gpsY": "37.53830039507708"
+},
+{
+"seq": "315",
+"culName": "성곡미술관",
+"culGrpName": "미술관",
+"culTel": "02-737-7650",
+"culHomeUrl": "http://www.sungkokmuseum.org/main/",
+"gpsX": "126.96978121437739",
+"gpsY": "37.57316977782238"
+},
+{
+"seq": "2258",
+"culName": "북서울 꿈의숲 상상톡톡미술관",
+"culGrpName": "미술관",
+"culTel": "02-2289-5445",
+"culHomeUrl": "https://www.sejongpac.or.kr/dfac/main/contents.do?menuNo=1200025",
+"gpsX": "127.04143596895246",
+"gpsY": "37.62250014118607"
+},
+{
+"seq": "1033",
+"culName": "갤러리 라메르",
+"culGrpName": "미술관",
+"culTel": "02-730-5454",
+"culHomeUrl": "http://www.gallerylamer.com/about-us/",
+"gpsX": "126.98493601130363",
+"gpsY": "37.57255325030841"
+},
+{
+"seq": "2085",
+"culName": "캐논갤러리",
+"culGrpName": "미술관",
+"culTel": "1533-3355",
+"culHomeUrl": "https://svc.kr.canon/canongallery/introduce/main",
+"gpsX": "127.035729361993",
+"gpsY": "37.5081818217753"
+},
+{
+"seq": "2554",
+"culName": "서울시립 북서울미술관",
+"culGrpName": "미술관",
+"culTel": "02-2124-5248~9",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/bukseoul",
+"gpsX": "127.06680335608173",
+"gpsY": "37.64089114205458"
+},
+{
+"seq": "328",
+"culName": "장흥아트파크(구 토탈야외미술관)",
+"culGrpName": "미술관",
+"culTel": "031-877-0500",
+"culHomeUrl": "http://www.artpark.co.kr/about/facilities",
+"gpsX": "126.9496732040829",
+"gpsY": "37.72553719403987"
+},
+{
+"seq": "1123",
+"culName": "노암갤러리",
+"culGrpName": "미술관",
+"culTel": "02-720-2235",
+"culHomeUrl": "https://www.facebook.com/noamgallery",
+"gpsX": "126.98682944424478",
+"gpsY": "37.57155562465969"
+},
+{
+"seq": "6591",
+"culName": "롯데백화점 [일산]",
+"culGrpName": "미술관",
+"culTel": "031-909-3187, 02-543-6151",
+"culHomeUrl": "https://www.artmusee.com/",
+"gpsX": "126.77211662822754",
+"gpsY": "37.66047101597381"
+},
+{
+"seq": "1040",
+"culName": "갤러리현대",
+"culGrpName": "미술관",
+"culTel": "02-2287-3591",
+"culHomeUrl": "http://www.galleryhyundai.com/",
+"gpsX": "126.97984943601662",
+"gpsY": "37.57663399766476"
+},
+{
+"seq": "1312",
+"culName": "한국미술관",
+"culGrpName": "미술관",
+"culTel": "031-283-6418",
+"culHomeUrl": "http://www.hartm.com/",
+"gpsX": "127.1320385997532",
+"gpsY": "37.30899218141104"
+},
+{
+"seq": "5047",
+"culName": "갤러리 다함",
+"culGrpName": "미술관",
+"culTel": "031-401-0460",
+"culHomeUrl": "http://www.gallerydaham.co.kr/",
+"gpsX": "126.82903142499777",
+"gpsY": "37.32096212793305"
+},
+{
+"seq": "317",
+"culName": "송암미술관",
+"culGrpName": "미술관",
+"culTel": "032-440-6770",
+"culHomeUrl": "http://songam.incheon.go.kr/index.do",
+"gpsX": "126.64225739986657",
+"gpsY": "37.43441354349972"
+},
+{
+"seq": "5017",
+"culName": "안상철미술관",
+"culGrpName": "미술관",
+"culTel": "031-874-0734",
+"culHomeUrl": "http://www.ahnsangchul.co.kr/museum/map.html",
+"gpsX": "126.956933397",
+"gpsY": "37.7783989314"
+},
+{
+"seq": "2556",
+"culName": "난지미술창작스튜디오",
+"culGrpName": "미술관",
+"culTel": "02-308-1071",
+"culHomeUrl": "https://semananji.seoul.go.kr/front/kor/index.do",
+"gpsX": "126.87893904144168",
+"gpsY": "37.56909088386573"
+},
+{
+"seq": "1298",
+"culName": "한전아트센터 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-2105-8190",
+"culHomeUrl": "http://cyber.kepco.co.kr/kepco/AR/main.do?menuCd=FN10",
+"gpsX": "127.02867980883956",
+"gpsY": "37.48594870421582"
+},
+{
+"seq": "2696",
+"culName": "아라리오뮤지엄",
+"culGrpName": "미술관",
+"culTel": "02-736-5700",
+"culHomeUrl": "http://www.arariomuseum.org/",
+"gpsX": "126.98854061105999",
+"gpsY": "37.577747889253"
+},
+{
+"seq": "316",
+"culName": "소전미술관",
+"culGrpName": "미술관",
+"culTel": "031-313-1211",
+"culHomeUrl": "https://www.sojeonmuseum.org/",
+"gpsX": "126.785502398",
+"gpsY": "37.4519678269"
+},
+{
+"seq": "327",
+"culName": "청학대미술관",
+"culGrpName": "미술관",
+"culTel": "031-673-7188",
+"culHomeUrl": "http://www.chunghakdae.com/main/main.php",
+"gpsX": "127.34390320840717",
+"gpsY": "37.00112414837518"
+},
+{
+"seq": "6257",
+"culName": "코리아디자인센터",
+"culGrpName": "미술관",
+"culTel": "070-7010-4346",
+"culHomeUrl": "https://www.much.go.kr/cooperation/net/des.do#",
+"gpsX": "127.123286467551",
+"gpsY": "37.4131967216789"
+},
+{
+"seq": "1147",
+"culName": "두산갤러리",
+"culGrpName": "미술관",
+"culTel": "02-708-5050",
+"culHomeUrl": "http://www.doosangallery.com/",
+"gpsX": "127.00118857756357",
+"gpsY": "37.57164420037769"
+},
+{
+"seq": "332",
+"culName": "대림미술관",
+"culGrpName": "미술관",
+"culTel": "02-720-0667",
+"culHomeUrl": "http://www.daelimmuseum.org/",
+"gpsX": "126.97337942872869",
+"gpsY": "37.57752695281287"
+},
+{
+"seq": "2253",
+"culName": "공 아트 스페이스",
+"culGrpName": "미술관",
+"culTel": "02-735-9938",
+"culHomeUrl": "https://www.facebook.com/%EA%B3%B5%EC%95%84%ED%8A%B8%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4-201038949960167/",
+"gpsX": "126.98537461957774",
+"gpsY": "37.57275152436232"
+},
+{
+"seq": "6316",
+"culName": "여주미술관",
+"culGrpName": "미술관",
+"culTel": "031-884-8803",
+"culHomeUrl": "http://yeojuartmuseum.com",
+"gpsX": "127.637078954755",
+"gpsY": "37.2647904526816"
+},
+{
+"seq": "2291",
+"culName": "국립현대미술관 덕수궁관",
+"culGrpName": "미술관",
+"culTel": "02-2022-0600",
+"culHomeUrl": "http://www.mmca.go.kr/",
+"gpsX": "126.97372877013612",
+"gpsY": "37.56596726359523"
+},
+{
+"seq": "312",
+"culName": "서울시립미술관 경희궁미술관",
+"culGrpName": "미술관",
+"culTel": "02-723-2491",
+"culHomeUrl": "http://sema.seoul.go.kr/korean/information/gyeung.jsp",
+"gpsX": "126.96888838174587",
+"gpsY": "37.56968719958664"
+},
+{
+"seq": "3918",
+"culName": "보름산미술관",
+"culGrpName": "미술관",
+"culTel": "031-986-2583",
+"culHomeUrl": "http://www.boroomsan.com/",
+"gpsX": "126.76053029298352",
+"gpsY": "37.59632499953014"
+},
+{
+"seq": "4903",
+"culName": "플랫폼-엘 컨템포러리 아트센터",
+"culGrpName": "미술관",
+"culTel": "02-6929-4470",
+"culHomeUrl": "https://platform-l.org/",
+"gpsX": "127.03426505883716",
+"gpsY": "37.51616019750851"
+},
+{
+"seq": "1049",
+"culName": "경기도미술관",
+"culGrpName": "미술관",
+"culTel": "031-481-7000",
+"culHomeUrl": "http://gmoma.ggcf.kr/",
+"gpsX": "126.81407640381597",
+"gpsY": "37.32580289466538"
+},
+{
+"seq": "980",
+"culName": "금호아트갤러리",
+"culGrpName": "미술관",
+"culTel": "02-6303-1977",
+"culHomeUrl": "http://www.kumhoarthall.com/",
+"gpsX": "126.97297154382166",
+"gpsY": "37.57063875512547"
+},
+{
+"seq": "985",
+"culName": "국립현대미술관 과천관",
+"culGrpName": "미술관",
+"culTel": "02-2188-6000",
+"culHomeUrl": "https://www.mmca.go.kr/",
+"gpsX": "127.02007201176697",
+"gpsY": "37.43135813689219"
+},
+{
+"seq": "306",
+"culName": "목암미술관",
+"culGrpName": "미술관",
+"culTel": "031-969-7686",
+"culHomeUrl": "https://map.naver.com/v5/search/%EB%AA%A9%EC%95%94%EB%AF%B8%EC%88%A0%EA%B4%80/place/1140601826?c=14127918.0063637,4539712.2776380,15,0,0,0,dh&isCorrectAnswer=true",
+"gpsX": "126.9216430734218",
+"gpsY": "37.71857089748753"
+},
+{
+"seq": "1071",
+"culName": "갤러리 통큰",
+"culGrpName": "미술관",
+"culTel": "02-732-3848",
+"culHomeUrl": "http://cafe.naver.com/gallerytongkeun",
+"gpsX": "126.9842620383497",
+"gpsY": "37.57463220802411"
+},
+{
+"seq": "4963",
+"culName": "영아트갤러리",
+"culGrpName": "미술관",
+"culTel": "02-733-3410",
+"culHomeUrl": "http://www.youngartgallery.co.kr",
+"gpsX": "126.98409501597267",
+"gpsY": "37.57486193928383"
+},
+{
+"seq": "996",
+"culName": "갤러리현대 신관",
+"culGrpName": "미술관",
+"culTel": "02-2287-3500",
+"culHomeUrl": "http://www.galleryhyundai.com",
+"gpsX": "126.97984927395036",
+"gpsY": "37.57723541136127"
+},
+{
+"seq": "4782",
+"culName": "아트담",
+"culGrpName": "미술관",
+"culTel": "031-706-0503",
+"culHomeUrl": "https://blog.naver.com/artdam1004",
+"gpsX": "127.09281295147571",
+"gpsY": "37.39047118320747"
+},
+{
+"seq": "5371",
+"culName": "해든뮤지움",
+"culGrpName": "미술관",
+"culTel": "032-937-6911  ~2",
+"culHomeUrl": "http://www.haedenmuseum.com",
+"gpsX": "126.50895535114611",
+"gpsY": "37.61207045744527"
+},
+{
+"seq": "1618",
+"culName": "서울아산병원 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-3010-3056 ,3057",
+"culHomeUrl": "http://www.amc.seoul.kr/asan/information/gallery/galleryList.do",
+"gpsX": "127.1104719776797",
+"gpsY": "37.52521137897048"
+},
+{
+"seq": "2812",
+"culName": "소다미술관",
+"culGrpName": "미술관",
+"culTel": "070-8915-9127",
+"culHomeUrl": "http://www.museumsoda.org/",
+"gpsX": "127.0061840965672",
+"gpsY": "37.20161398977039"
+},
+{
+"seq": "3942",
+"culName": "남송미술관",
+"culGrpName": "미술관",
+"culTel": "031-581-0772",
+"culHomeUrl": "http://www.namsongart.com",
+"gpsX": "127.472273627",
+"gpsY": "37.9045118194"
+},
+{
+"seq": "6187",
+"culName": "비트리갤러리",
+"culGrpName": "미술관",
+"culTel": "02-6951-0008",
+"culHomeUrl": "http://ko.b-treegallery.com/",
+"gpsX": "126.924990619497",
+"gpsY": "37.5525192523979"
+},
+{
+"seq": "1731",
+"culName": "코리아나미술관",
+"culGrpName": "미술관",
+"culTel": "02-547-9177",
+"culHomeUrl": "http://www.spacec.co.kr/",
+"gpsX": "127.03276412436121",
+"gpsY": "37.52412323746803"
+},
+{
+"seq": "2552",
+"culName": "이천시립월전미술관",
+"culGrpName": "미술관",
+"culTel": "031-637-0033",
+"culHomeUrl": "http://www.iwoljeon.org/",
+"gpsX": "127.42442323601418",
+"gpsY": "37.2794695281144"
+},
+{
+"seq": "1702",
+"culName": "국제갤러리",
+"culGrpName": "미술관",
+"culTel": "02-735-8449",
+"culHomeUrl": "https://www.kukjegallery.com/",
+"gpsX": "126.9804710062683",
+"gpsY": "37.58069082797214"
+},
+{
+"seq": "1661",
+"culName": "갤러리정 광화문",
+"culGrpName": "미술관",
+"culTel": "02-733-1911",
+"culHomeUrl": "http://www.galleryjung.com/",
+"gpsX": "126.97143969388844",
+"gpsY": "37.57291565963701"
+},
+{
+"seq": "3646",
+"culName": "종로구립 박노수미술관",
+"culGrpName": "미술관",
+"culTel": "02-2148-4171",
+"culHomeUrl": "https://www.jfac.or.kr/site/main/content/parkns01",
+"gpsX": "126.96678911202187",
+"gpsY": "37.5813162146987"
+},
+{
+"seq": "2598",
+"culName": "국립현대미술관 서울관",
+"culGrpName": "미술관",
+"culTel": "02-3701-9500",
+"culHomeUrl": "http://www.mmca.go.kr/",
+"gpsX": "126.98010361777375",
+"gpsY": "37.5786274905286"
+},
+{
+"seq": "3984",
+"culName": "신한갤러리 광화문",
+"culGrpName": "미술관",
+"culTel": "02-722-8493",
+"culHomeUrl": "http://www.shinhangallery.co.kr/kw/index",
+"gpsX": "126.976433166",
+"gpsY": "37.5685951382"
+},
+{
+"seq": "2100",
+"culName": "스페이스 캔",
+"culGrpName": "미술관",
+"culTel": "02-766-7660",
+"culHomeUrl": "http://www.can-foundation.org/",
+"gpsX": "126.99958103617831",
+"gpsY": "37.59515337508692"
+},
+{
+"seq": "1488",
+"culName": "예술의전당(한가람미술관)",
+"culGrpName": "미술관",
+"culTel": "02-580-1300",
+"culHomeUrl": "https://www.sac.or.kr/site/main/content/exhibitionHallMain",
+"gpsX": "127.01423709582056",
+"gpsY": "37.48043039660904"
+},
+{
+"seq": "5500",
+"culName": "아트사이드갤러리",
+"culGrpName": "미술관",
+"culTel": "02-725-1020",
+"culHomeUrl": "http://www.artside.org/",
+"gpsX": "126.97294331538603",
+"gpsY": "37.5782656688929"
+},
+{
+"seq": "2116",
+"culName": "삼성미술관 Leeum (리움)",
+"culGrpName": "미술관",
+"culTel": "02-2014-6901",
+"culHomeUrl": "http://leeum.samsungfoundation.org",
+"gpsX": "126.99912876411753",
+"gpsY": "37.53835233761566"
+},
+{
+"seq": "3743",
+"culName": "예술의전당(한가람미술관 제3전시실)",
+"culGrpName": "미술관",
+"culTel": "02-580-1300",
+"culHomeUrl": "https://www.sac.or.kr/site/main/content/exhibitionHallMain",
+"gpsX": "127.01424557746756",
+"gpsY": "37.4804416582006"
+},
+{
+"seq": "1825",
+"culName": "서울대학교 미술관",
+"culGrpName": "미술관",
+"culTel": "02-880-9504",
+"culHomeUrl": "http://www.snumoa.org/",
+"gpsX": "126.94969759776359",
+"gpsY": "37.46647966793395"
+},
+{
+"seq": "1877",
+"culName": "한길책박물관",
+"culGrpName": "미술관",
+"culTel": "031-949-9786",
+"culHomeUrl": "https://blog.naver.com/hangilbm",
+"gpsX": "126.69793371218351",
+"gpsY": "37.78926000373247"
+},
+{
+"seq": "2004",
+"culName": "상원미술관",
+"culGrpName": "미술관",
+"culTel": "02-396-3185",
+"culHomeUrl": "https://www.imageroot.co.kr/",
+"gpsX": "126.97655832698223",
+"gpsY": "37.61165268509761"
+},
+{
+"seq": "1694",
+"culName": "선바위미술관",
+"culGrpName": "미술관",
+"culTel": "02-507-8588",
+"culHomeUrl": "http://www.seonbawi.com/",
+"gpsX": "126.99929929480247",
+"gpsY": "37.45176783003222"
+},
+{
+"seq": "2049",
+"culName": "세종문화회관 미술관",
+"culGrpName": "미술관",
+"culTel": "02-399-1000",
+"culHomeUrl": "https://www.sejongpac.or.kr/organization/main/contents.do?menuNo=500142",
+"gpsX": "126.97618593663877",
+"gpsY": "37.57184227589098"
+},
+{
+"seq": "2606",
+"culName": "갤러리 목금토",
+"culGrpName": "미술관",
+"culTel": "02-764-0700",
+"culHomeUrl": "",
+"gpsX": "127.003541333",
+"gpsY": "37.582288951"
+},
+{
+"seq": "2779",
+"culName": "갤러리오",
+"culGrpName": "미술관",
+"culTel": "02-549-2891",
+"culHomeUrl": "https://www.instagram.com/galleryo_official/",
+"gpsX": "126.98852696023428",
+"gpsY": "37.5375791757326"
+},
+{
+"seq": "1460",
+"culName": "THE K Gallery",
+"culGrpName": "미술관",
+"culTel": "02-2764-1389",
+"culHomeUrl": "https://www.facebook.com/gallerythek22",
+"gpsX": "126.98403299156794",
+"gpsY": "37.57375145488066"
+},
+{
+"seq": "1044",
+"culName": "모란미술관",
+"culGrpName": "미술관",
+"culTel": "0507-1392-8027",
+"culHomeUrl": "http://www.moranmuseum.org",
+"gpsX": "127.32427462703437",
+"gpsY": "37.65054638022911"
+},
+{
+"seq": "1240",
+"culName": "엔토코갤러리",
+"culGrpName": "미술관",
+"culTel": "031-942-1613",
+"culHomeUrl": "https://www.heyri.net/buildings/?bmode=view&idx=9260742",
+"gpsX": "126.696415821",
+"gpsY": "37.7889858149"
+},
+{
+"seq": "4902",
+"culName": "고양아람누리 아람미술관",
+"culGrpName": "미술관",
+"culTel": "031-960-0180",
+"culHomeUrl": "https://www.artgy.or.kr/aram/artgallery.aspx",
+"gpsX": "126.774458292187",
+"gpsY": "37.6614856048971"
+},
+{
+"seq": "319",
+"culName": "소마미술관",
+"culGrpName": "미술관",
+"culTel": "02-425-1077",
+"culHomeUrl": "http://soma.kspo.or.kr/",
+"gpsX": "127.1180129847118",
+"gpsY": "37.51690134740682"
+},
+{
+"seq": "323",
+"culName": "일민미술관",
+"culGrpName": "미술관",
+"culTel": "02-2020-2055",
+"culHomeUrl": "http://www.ilmin.org/",
+"gpsX": "126.97763545898903",
+"gpsY": "37.56988289468013"
+},
+{
+"seq": "325",
+"culName": "전원미술관",
+"culGrpName": "미술관",
+"culTel": "032-933-0045",
+"culHomeUrl": "http://www.ganghwa.go.kr/open_content/tour/tour/tourInfoDetail.do?tour_seq=83",
+"gpsX": "126.45873024089151",
+"gpsY": "37.76662112581707"
+},
+{
+"seq": "1400",
+"culName": "토탈미술관",
+"culGrpName": "미술관",
+"culTel": "02-379-7037",
+"culHomeUrl": "http://www.totalmuseum.org/",
+"gpsX": "126.97570022773121",
+"gpsY": "37.61216382277533"
+},
+{
+"seq": "2317",
+"culName": "서울미술관",
+"culGrpName": "미술관",
+"culTel": "02-395-0100",
+"culHomeUrl": "http://www.seoulmuseum.org/",
+"gpsX": "126.96321922026284",
+"gpsY": "37.59458452523068"
+},
+{
+"seq": "1485",
+"culName": "갤러리 MOA",
+"culGrpName": "미술관",
+"culTel": "031-949-3272",
+"culHomeUrl": "http://www.gallerymoa.com/",
+"gpsX": "126.70025053741837",
+"gpsY": "37.78764644713068"
+},
+{
+"seq": "302",
+"culName": "금호미술관",
+"culGrpName": "미술관",
+"culTel": "02-720-5114",
+"culHomeUrl": "http://www.kumhomuseum.com/",
+"gpsX": "126.979912608",
+"gpsY": "37.5774651757"
+},
+{
+"seq": "335",
+"culName": "호암미술관",
+"culGrpName": "미술관",
+"culTel": "031-320-1801~2",
+"culHomeUrl": "http://www.hoammuseum.org/",
+"gpsX": "127.1916324497019",
+"gpsY": "37.29459774486843"
+},
+{
+"seq": "4781",
+"culName": "갤러리웰",
+"culGrpName": "미술관",
+"culTel": "02-596-6659",
+"culHomeUrl": "http://www.joyfulwell.com/",
+"gpsX": "126.98621625014779",
+"gpsY": "37.48979868515216"
+},
+{
+"seq": "2048",
+"culName": "드림갤러리",
+"culGrpName": "미술관",
+"culTel": "02-720-4988",
+"culHomeUrl": "http://gallerydream.pe.kr/",
+"gpsX": "127.145687945",
+"gpsY": "37.3748193471"
+},
+{
+"seq": "2504",
+"culName": "고양어울림누리 어울림미술관",
+"culGrpName": "미술관",
+"culTel": "1577-7766",
+"culHomeUrl": "http://www.artgy.or.kr",
+"gpsX": "126.83536983251538",
+"gpsY": "37.64912928495299"
+},
+{
+"seq": "1317",
+"culName": "유아트스페이스",
+"culGrpName": "미술관",
+"culTel": "02-544-8585",
+"culHomeUrl": "http://www.yooartspace.com/",
+"gpsX": "127.04583217896118",
+"gpsY": "37.52739177944266"
+},
+{
+"seq": "2555",
+"culName": "서울시립미술관 남서울미술관",
+"culGrpName": "미술관",
+"culTel": "02-598-6246~7",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/namseoul",
+"gpsX": "126.97949210876725",
+"gpsY": "37.4759852455232"
+},
+{
+"seq": "1583",
+"culName": "반도카메라갤러리 (구. 이룸갤러리)",
+"culGrpName": "미술관",
+"culTel": "02-2263-0405",
+"culHomeUrl": "https://blog.naver.com/bandocamera",
+"gpsX": "126.99008516633066",
+"gpsY": "37.56184320696294"
+},
+{
+"seq": "2122",
+"culName": "예술의전당 V-갤러리",
+"culGrpName": "미술관",
+"culTel": "02-580-1300",
+"culHomeUrl": "http://www.sacticket.co.kr/SacHome/sachome/main",
+"gpsX": "127.01425122876317",
+"gpsY": "37.48043264742801"
+},
+{
+"seq": "3667",
+"culName": "수원시립미술관",
+"culGrpName": "미술관",
+"culTel": "031-228-3800",
+"culHomeUrl": "https://suma.suwon.go.kr/main/main.do",
+"gpsX": "127.01586583721596",
+"gpsY": "37.28265312084571"
+},
+{
+"seq": "1207",
+"culName": "한국공예문화진흥원 제1,2,3전시실",
+"culGrpName": "미술관",
+"culTel": "02-732-9382",
+"culHomeUrl": "https://www.kcdf.or.kr/main",
+"gpsX": "126.98413481851475",
+"gpsY": "37.5740059996448"
+},
+{
+"seq": "329",
+"culName": "포스코미술관",
+"culGrpName": "미술관",
+"culTel": "02-3457-1665",
+"culHomeUrl": "http://www.poscoartmuseum.org/S91_010/S91_010010/front/main.do",
+"gpsX": "127.056132991",
+"gpsY": "37.5058132551"
+},
+{
+"seq": "1544",
+"culName": "앤디스 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-575-2575",
+"culHomeUrl": "http://www.akive.org/space/gallery/G0000141/%EC%95%A4%EB%94%94%EC%8A%A4%EA%B0%A4%EB%9F%AC%EB%A6%AC",
+"gpsX": "127.04782786978215",
+"gpsY": "37.52571512442484"
+},
+{
+"seq": "1160",
+"culName": "예술의전당(한가람디자인미술관)",
+"culGrpName": "미술관",
+"culTel": "02-580-1300",
+"culHomeUrl": "https://www.sac.or.kr/site/main/content/exhibitionHallMain",
+"gpsX": "127.014213883",
+"gpsY": "37.480240737"
+},
+{
+"seq": "1227",
+"culName": "박여숙 화랑",
+"culGrpName": "미술관",
+"culTel": "02-549-7575",
+"culHomeUrl": "https://blog.naver.com/ryusook1983",
+"gpsX": "126.9902515939419",
+"gpsY": "37.54409355980454"
+},
+{
+"seq": "1326",
+"culName": "아트팩토리",
+"culGrpName": "미술관",
+"culTel": "031- 957-1054",
+"culHomeUrl": "http://www.artfactory4u.com/",
+"gpsX": "126.69872155730265",
+"gpsY": "37.78955032770085"
+},
+{
+"seq": "1334",
+"culName": "우림갤러리",
+"culGrpName": "미술관",
+"culTel": "02-733-3788 ~9",
+"culHomeUrl": "http://blog.naver.com/artwoolim",
+"gpsX": "126.9858865669263",
+"gpsY": "37.57423822822315"
+},
+{
+"seq": "334",
+"culName": "해강도자미술관",
+"culGrpName": "미술관",
+"culTel": "031-634-2266",
+"culHomeUrl": "http://www.haegang.org/",
+"gpsX": "127.40492096827113",
+"gpsY": "37.30878532850101"
+},
+{
+"seq": "5721",
+"culName": "SeMA 벙커",
+"culGrpName": "미술관",
+"culTel": "02-2124-8942",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/sema_bunker",
+"gpsX": "126.92398940698975",
+"gpsY": "37.52532868562773"
+},
+{
+"seq": "1455",
+"culName": "씽크씽크미술관",
+"culGrpName": "미술관",
+"culTel": "02-569-9611",
+"culHomeUrl": "http://www.thinkthink.net/",
+"gpsX": "127.05072804023487",
+"gpsY": "37.51085862348354"
+},
+{
+"seq": "1222",
+"culName": "한향림도자미술관",
+"culGrpName": "미술관",
+"culTel": "070-4161-7271",
+"culHomeUrl": "https://hhlceramicmuseum.modoo.at/",
+"gpsX": "126.70119321985584",
+"gpsY": "37.78895297958279"
+},
+{
+"seq": "5072",
+"culName": "유진갤러리",
+"culGrpName": "미술관",
+"culTel": "02-3443-1396",
+"culHomeUrl": "http://eugenegallery.com/",
+"gpsX": "127.04589730514677",
+"gpsY": "37.52751564190587"
+},
+{
+"seq": "5601",
+"culName": "아트센터 화이트블럭",
+"culGrpName": "미술관",
+"culTel": "031-942-4401",
+"culHomeUrl": "https://whiteblock.org/",
+"gpsX": "126.69939974903895",
+"gpsY": "37.78888535046657"
+},
+{
+"seq": "2092",
+"culName": "덕수궁 미술관",
+"culGrpName": "미술관",
+"culTel": "02-2022-0600",
+"culHomeUrl": "https://www.mmca.go.kr/",
+"gpsX": "126.97384199090197",
+"gpsY": "37.56587718913323"
+},
+{
+"seq": "4812",
+"culName": "갤러리 구루지",
+"culGrpName": "미술관",
+"culTel": "02-2029-1744",
+"culHomeUrl": "https://www.guroartsvalley.or.kr/user/overall/overallArt3.do",
+"gpsX": "126.88934625578476",
+"gpsY": "37.49699626889241"
+},
+{
+"seq": "1116",
+"culName": "노화랑",
+"culGrpName": "미술관",
+"culTel": "02-732-3558",
+"culHomeUrl": "http://www.rhogallery.com/",
+"gpsX": "126.98408652433002",
+"gpsY": "37.57486869559944"
+},
+{
+"seq": "1822",
+"culName": "청작화랑",
+"culGrpName": "미술관",
+"culTel": "02-549-3112",
+"culHomeUrl": "http://www.chungjark.com/",
+"gpsX": "127.02350765624689",
+"gpsY": "37.52434168316362"
+},
+{
+"seq": "6485",
+"culName": "갤러리 카포레",
+"culGrpName": "미술관",
+"culTel": "031-775-5342",
+"culHomeUrl": "http://cafore.co.kr",
+"gpsX": "127.43599137946886",
+"gpsY": "37.50550132101792"
+},
+{
+"seq": "2820",
+"culName": "국립현대미술관 고양레지던시",
+"culGrpName": "미술관",
+"culTel": "031-962-0070",
+"culHomeUrl": "https://www.mmca.go.kr/",
+"gpsX": "126.858627559",
+"gpsY": "37.7137658534"
+},
+{
+"seq": "6101",
+"culName": "동덕아트갤러리",
+"culGrpName": "미술관",
+"culTel": "02-732-6458",
+"culHomeUrl": "http://www.gallerydongduk.com/",
+"gpsX": "126.98326861085334",
+"gpsY": "37.57497444938245"
+},
+{
+"seq": "2834",
+"culName": "갤러리JJ(Gallery JJ)",
+"culGrpName": "미술관",
+"culTel": "02-322-3979",
+"culHomeUrl": "http://www.galleryjj.org/",
+"gpsX": "127.02838111491204",
+"gpsY": "37.51830389360814"
+},
+{
+"seq": "2835",
+"culName": "갤러리토스트",
+"culGrpName": "미술관",
+"culTel": "02-532-6460",
+"culHomeUrl": "http://gallerytoast.com/",
+"gpsX": "126.990496693",
+"gpsY": "37.4941203383"
+},
+{
+"seq": "2836",
+"culName": "영은미술관",
+"culGrpName": "미술관",
+"culTel": "031-761-0137",
+"culHomeUrl": "http://www.youngeunmuseum.org/",
+"gpsX": "127.2690676317368",
+"gpsY": "37.41307835431107"
+},
+{
+"seq": "2837",
+"culName": "ARTION(아티온)",
+"culGrpName": "미술관",
+"culTel": "02-6080-4932",
+"culHomeUrl": "http://www.theartion.com/",
+"gpsX": "126.92838199580476",
+"gpsY": "37.5692641279951"
+},
+{
+"seq": "5015",
+"culName": "평택호예술관",
+"culGrpName": "미술관",
+"culTel": "031-8024-8685",
+"culHomeUrl": "https://www.pyeongtaek.go.kr/tour/contents.do?mid=0105000000",
+"gpsX": "126.923503362",
+"gpsY": "36.9224839779"
+},
+{
+"seq": "6839",
+"culName": "아트사월",
+"culGrpName": "미술관",
+"culTel": "02-1661-8836",
+"culHomeUrl": "https://www.saweol.com/",
+"gpsX": "126.88694192785906",
+"gpsY": "37.42276413539061"
+},
+{
+"seq": "2680",
+"culName": "갤러리175",
+"culGrpName": "미술관",
+"culTel": "02-720-9282",
+"culHomeUrl": "http://blog.naver.com/175gallery",
+"gpsX": "126.97089332344935",
+"gpsY": "37.58065281517763"
+},
+{
+"seq": "2764",
+"culName": "2GIL29 GALLERY",
+"culGrpName": "미술관",
+"culTel": "02-6203-2015",
+"culHomeUrl": "http://www.2gil29gallery.com",
+"gpsX": "127.02147006525325",
+"gpsY": "37.51974695718054"
+},
+{
+"seq": "4850",
+"culName": "아라아트센터",
+"culGrpName": "미술관",
+"culTel": "02-733-1981",
+"culHomeUrl": "http://www.araart.co.kr/",
+"gpsX": "126.98364537501719",
+"gpsY": "37.57330766184482"
+},
+{
+"seq": "3840",
+"culName": "한국근대문학관",
+"culGrpName": "미술관",
+"culTel": "032-455-7165",
+"culHomeUrl": "http://lit.ifac.or.kr/index.php",
+"gpsX": "126.6211080225488",
+"gpsY": "37.47258642464315"
+},
+{
+"seq": "2842",
+"culName": "이브 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-540-5695",
+"culHomeUrl": "http://www.evegallery.co.kr/",
+"gpsX": "127.06040218182844",
+"gpsY": "37.5153005274005"
+},
+{
+"seq": "6590",
+"culName": "홍익대학교 현대미술관",
+"culGrpName": "미술관",
+"culTel": "02-320-3272",
+"culHomeUrl": "http://homa.hongik.ac.kr/",
+"gpsX": "126.92498598634734",
+"gpsY": "37.55251249197663"
+},
+{
+"seq": "5788",
+"culName": "갤러리하리 & 멘탈ART",
+"culGrpName": "미술관",
+"culTel": "031-986-0214",
+"culHomeUrl": "https://blog.naver.com/gallery_heart",
+"gpsX": "126.72438983821519",
+"gpsY": "37.60748145848773"
+},
+{
+"seq": "6292",
+"culName": "소마미술관 2관",
+"culGrpName": "미술관",
+"culTel": "02-425-1077",
+"culHomeUrl": "https://soma.kspo.or.kr/main",
+"gpsX": "127.118184522722",
+"gpsY": "37.5168648654617"
+},
+{
+"seq": "3750",
+"culName": "신한갤러리 역삼",
+"culGrpName": "미술관",
+"culTel": "02-722-8493",
+"culHomeUrl": "https://www.beautifulshinhan.co.kr/servShcaInqy3010.do?mappingId=%2FservShcaInqy3010.do&genActiontypeCd=2ACT1010&genDoctreattypeCd=&genMenuId=menu_serv_serv_lawt_3030",
+"gpsX": "127.044022724",
+"gpsY": "37.4986319675"
+},
+{
+"seq": "3981",
+"culName": "마가미술관",
+"culGrpName": "미술관",
+"culTel": "031-334-0365",
+"culHomeUrl": "https://www.magmuseum.com/",
+"gpsX": "127.19278179514437",
+"gpsY": "37.33174773406204"
+},
+{
+"seq": "4009",
+"culName": "정문규미술관",
+"culGrpName": "미술관",
+"culTel": "032-881-2753",
+"culHomeUrl": "https://ggc.ggcf.kr/p/5f32dfd8e3d2f456a195fb16",
+"gpsX": "126.644261367",
+"gpsY": "37.2053221571"
+},
+{
+"seq": "2815",
+"culName": "현대어린이책미술관",
+"culGrpName": "미술관",
+"culTel": "031-5170-3700",
+"culHomeUrl": "https://www.hmoka.org/main/index.do",
+"gpsX": "127.11208137802176",
+"gpsY": "37.39278813783549"
+},
+{
+"seq": "3910",
+"culName": "가일미술관",
+"culGrpName": "미술관",
+"culTel": "031-584-4722",
+"culHomeUrl": "https://www.facebook.com/gailartmuseum",
+"gpsX": "127.379436564",
+"gpsY": "37.6604178395"
+},
+{
+"seq": "1561",
+"culName": "장흥아트파크",
+"culGrpName": "미술관",
+"culTel": "031-877-0500",
+"culHomeUrl": "http://www.artpark.co.kr/",
+"gpsX": "126.94932987391883",
+"gpsY": "37.72582986270938"
+},
+{
+"seq": "2657",
+"culName": "한미사진미술관",
+"culGrpName": "미술관",
+"culTel": "02-418-1315",
+"culHomeUrl": "http://www.photomuseum.or.kr/",
+"gpsX": "127.11394036912242",
+"gpsY": "37.51658999523448"
+},
+{
+"seq": "2623",
+"culName": "성북구립미술관",
+"culGrpName": "미술관",
+"culTel": "02-6925-5011",
+"culHomeUrl": "http://sma.sbculture.or.kr/",
+"gpsX": "126.99488186959195",
+"gpsY": "37.59482890788785"
+},
+{
+"seq": "3924",
+"culName": "부천로보파크",
+"culGrpName": "미술관",
+"culTel": "032-716-6442",
+"culHomeUrl": "https://www.robopark.org:444/",
+"gpsX": "126.76447336414178",
+"gpsY": "37.51732464218351"
+},
+{
+"seq": "3926",
+"culName": "해움미술관",
+"culGrpName": "미술관",
+"culTel": "031-252-9194",
+"culHomeUrl": "http://www.haeum.kr/",
+"gpsX": "127.01495322497885",
+"gpsY": "37.27230929921967"
+},
+{
+"seq": "2694",
+"culName": "탕 컨템포러리 아트",
+"culGrpName": "미술관",
+"culTel": "02-3445-8889",
+"culHomeUrl": "https://www.tangcontemporary.com/",
+"gpsX": "127.04695985365863",
+"gpsY": "37.5261051561497"
+},
+{
+"seq": "2843",
+"culName": "OCI미술관",
+"culGrpName": "미술관",
+"culTel": "02-734-0440~1",
+"culHomeUrl": "http://ocimuseum.org/",
+"gpsX": "126.98210871440372",
+"gpsY": "37.57316327977485"
+},
+{
+"seq": "2853",
+"culName": "아트스페이스 휴",
+"culGrpName": "미술관",
+"culTel": "031-955-1595",
+"culHomeUrl": "http://www.artspacehue.com/magazine/",
+"gpsX": "126.68607596467308",
+"gpsY": "37.71263803260083"
+},
+{
+"seq": "4926",
+"culName": "K 현대미술관",
+"culGrpName": "미술관",
+"culTel": "02-2138-0952",
+"culHomeUrl": "http://kmcaseoul.org/",
+"gpsX": "127.03916435972421",
+"gpsY": "37.52437356921402"
+},
+{
+"seq": "2642",
+"culName": "코오롱스페이스K 서울",
+"culGrpName": "미술관",
+"culTel": "02-3665-8918",
+"culHomeUrl": "https://www.spacek.co.kr/index.do",
+"gpsX": "126.83097421948993",
+"gpsY": "37.56109193532517"
+},
+{
+"seq": "2844",
+"culName": "갤러리 관악",
+"culGrpName": "미술관",
+"culTel": "02-879-5606",
+"culHomeUrl": "https://www.gwanak.go.kr/site/gwanak/05/10504020500002016051205.jsp",
+"gpsX": "126.951503167",
+"gpsY": "37.4782097744"
+},
+{
+"seq": "2846",
+"culName": "하이트컬렉션(Hith Collection)",
+"culGrpName": "미술관",
+"culTel": "02-3219-0271",
+"culHomeUrl": "https://hitecollection.com/",
+"gpsX": "127.056769287",
+"gpsY": "37.5216489958"
+},
+{
+"seq": "2847",
+"culName": "블루메미술관",
+"culGrpName": "미술관",
+"culTel": "031-944-6324",
+"culHomeUrl": "https://bmca.or.kr/",
+"gpsX": "126.69662788901778",
+"gpsY": "37.78931971581946"
+},
+{
+"seq": "2858",
+"culName": "문화공간 이목(EMOK)",
+"culGrpName": "미술관",
+"culTel": "010-4752-0688",
+"culHomeUrl": "https://www.instagram.com/2emok/",
+"gpsX": "127.064116499",
+"gpsY": "37.5413807652"
+},
+{
+"seq": "1759",
+"culName": "김종영미술관",
+"culGrpName": "미술관",
+"culTel": "02-3217-6484",
+"culHomeUrl": "http://kimchongyung.com",
+"gpsX": "126.9775574031357",
+"gpsY": "37.61308319922921"
+},
+{
+"seq": "2050",
+"culName": "세종문화회관 광화랑",
+"culGrpName": "미술관",
+"culTel": "02-399-1114~6",
+"culHomeUrl": "http://www.sejongpac.or.kr/sejong/installation/sejong05.asp",
+"gpsX": "126.975721006",
+"gpsY": "37.5726206409"
+},
+{
+"seq": "5756",
+"culName": "닻 미술관",
+"culGrpName": "미술관",
+"culTel": "031-798-2581",
+"culHomeUrl": "https://www.datzmuseum.org/",
+"gpsX": "127.27111848102487",
+"gpsY": "37.38033964012944"
+},
+{
+"seq": "4776",
+"culName": "본다빈치뮤지엄 능동점",
+"culGrpName": "미술관",
+"culTel": "02-574-0329",
+"culHomeUrl": "https://www.instagram.com/bondavinci_nd/",
+"gpsX": "127.07824502347113",
+"gpsY": "37.54713594030953"
+},
+{
+"seq": "321",
+"culName": "아트센터 나비",
+"culGrpName": "미술관",
+"culTel": "02-2121-1031",
+"culHomeUrl": "http://www.nabi.or.kr/main/main.nab",
+"gpsX": "126.98055306443578",
+"gpsY": "37.56988566382369"
+},
+{
+"seq": "2792",
+"culName": "한국문화정품관 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-765-5634",
+"culHomeUrl": "https://koaashop.modoo.at/",
+"gpsX": "126.989774679344",
+"gpsY": "37.5769371077356"
+},
+{
+"seq": "1518",
+"culName": "장은선 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-730-3533",
+"culHomeUrl": "http://www.galleryjang.com/",
+"gpsX": "126.98966716893571",
+"gpsY": "37.5766825674638"
+},
+{
+"seq": "1412",
+"culName": "조선일보미술관",
+"culGrpName": "미술관",
+"culTel": "02-724-6322",
+"culHomeUrl": "http://gallery.chosun.com/",
+"gpsX": "126.97518257958535",
+"gpsY": "37.56799481883136"
+},
+{
+"seq": "6220",
+"culName": "JNO GALLERY",
+"culGrpName": "미술관",
+"culTel": "02-518-3638",
+"culHomeUrl": "http://www.jnogallery.com",
+"gpsX": "127.045291022113",
+"gpsY": "37.5248739577566"
+},
+{
+"seq": "2839",
+"culName": "갤러리라이프(GALLERY LIFE)",
+"culGrpName": "미술관",
+"culTel": "070-4232-6761",
+"culHomeUrl": "http://www.gallerylife.co.kr/",
+"gpsX": "127.01354477132845",
+"gpsY": "37.48136527488181"
+},
+{
+"seq": "2840",
+"culName": "갤러리 조선",
+"culGrpName": "미술관",
+"culTel": "02-723-7133",
+"culHomeUrl": "http://www.gallerychosun.com/",
+"gpsX": "126.98146745329045",
+"gpsY": "37.57994316373801"
+},
+{
+"seq": "2814",
+"culName": "달아실",
+"culGrpName": "미술관",
+"culTel": "033-243-2111",
+"culHomeUrl": "https://www.instagram.com/dalmue_official/",
+"gpsX": "127.80526123281523",
+"gpsY": "37.92017443402278"
+},
+{
+"seq": "2325",
+"culName": "겸재정선미술관",
+"culGrpName": "미술관",
+"culTel": "02-2659-2206~7",
+"culHomeUrl": "http://www.gjjs.or.kr/",
+"gpsX": "126.83847679394061",
+"gpsY": "37.57221395864607"
+},
+{
+"seq": "2112",
+"culName": "가나아트센터(평창동)",
+"culGrpName": "미술관",
+"culTel": "02-720-1020",
+"culHomeUrl": "http://www.ganaart.com/",
+"gpsX": "126.97513106179072",
+"gpsY": "37.6122785802949"
+},
+{
+"seq": "1553",
+"culName": "인사아트센터",
+"culGrpName": "미술관",
+"culTel": "02-736-1020",
+"culHomeUrl": "http://www.insaartcenter.com/",
+"gpsX": "126.98460180735796",
+"gpsY": "37.57384613490149"
+},
+{
+"seq": "2700",
+"culName": "성북예술창작터",
+"culGrpName": "미술관",
+"culTel": "02-2038-9989",
+"culHomeUrl": "https://www.sbculture.or.kr/culture/main/main.do",
+"gpsX": "127.00412990757968",
+"gpsY": "37.59003116427801"
+},
+{
+"seq": "2307",
+"culName": "고양시립 아람미술관",
+"culGrpName": "미술관",
+"culTel": "031-960-0180",
+"culHomeUrl": "http://artgy.or.kr/aram/artgallery.aspx",
+"gpsX": "126.7744538751873",
+"gpsY": "37.6614846053787"
+},
+{
+"seq": "2841",
+"culName": "아마도 예술 공간(Amado Art Space)",
+"culGrpName": "미술관",
+"culTel": "02-790-1178",
+"culHomeUrl": "http://amadoart.org/",
+"gpsX": "127.00186126378048",
+"gpsY": "37.53783425098911"
+},
+{
+"seq": "2850",
+"culName": "선광미술관",
+"culGrpName": "미술관",
+"culTel": "032-773-1177",
+"culHomeUrl": "https://www.sunkwang.org/user/board/list.php?board_code=exhb_schedule",
+"gpsX": "126.624282732",
+"gpsY": "37.4707134607"
+},
+{
+"seq": "5954",
+"culName": "양평군립미술관",
+"culGrpName": "미술관",
+"culTel": "031-775-0068 / 031-775-8515",
+"culHomeUrl": "http://www.ymuseum.org/home/",
+"gpsX": "127.4839920302854",
+"gpsY": "37.49709730263034"
+},
+{
+"seq": "2854",
+"culName": "알파갤러리",
+"culGrpName": "미술관",
+"culTel": "02-3788-9468",
+"culHomeUrl": "http://www.alphagallery.co.kr/",
+"gpsX": "126.976512723",
+"gpsY": "37.5603600484"
+},
+{
+"seq": "1956",
+"culName": "동숭갤러리",
+"culGrpName": "미술관",
+"culTel": "02-745-0011",
+"culHomeUrl": "http://www.gallerydongsoong.com/",
+"gpsX": "127.000806103",
+"gpsY": "37.58411982"
+},
+{
+"seq": "5957",
+"culName": "도솔미술관",
+"culGrpName": "미술관",
+"culTel": "010-3241-1257",
+"culHomeUrl": "https://blog.naver.com/joung5237",
+"gpsX": "126.50646974209567",
+"gpsY": "37.64199058074636"
+},
+{
+"seq": "2566",
+"culName": "전북도립미술관 서울분관",
+"culGrpName": "미술관",
+"culTel": "02-720-4354",
+"culHomeUrl": "https://www.jma.go.kr/web/page.php?pcode=EB02",
+"gpsX": "126.98267335723898",
+"gpsY": "37.57902433306229"
+},
+{
+"seq": "6194",
+"culName": "갤러리허브",
+"culGrpName": "미술관",
+"culTel": "02-2204-7599",
+"culHomeUrl": "https://www.sdfac.or.kr",
+"gpsX": "127.038394194396",
+"gpsY": "37.5614417528647"
+},
+{
+"seq": "2805",
+"culName": "충무아트센터 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-2230-6600",
+"culHomeUrl": "http://www.caci.or.kr/",
+"gpsX": "127.01482214894978",
+"gpsY": "37.56603683082972"
+},
+{
+"seq": "4779",
+"culName": "유리지공예관",
+"culGrpName": "미술관",
+"culTel": "02-578-6663",
+"culHomeUrl": "http://yoolizzycraftmuseum.org/wp/",
+"gpsX": "127.01235373838229",
+"gpsY": "37.45774991301541"
+},
+{
+"seq": "5674",
+"culName": "스페이스 빔",
+"culGrpName": "미술관",
+"culTel": "032-422-8630",
+"culHomeUrl": "http://www.spacebeam.net/",
+"gpsX": "126.63669932883211",
+"gpsY": "37.47216686773722"
+},
+{
+"seq": "6728",
+"culName": "리홀아트갤러리",
+"culGrpName": "미술관",
+"culTel": "02-336-6877",
+"culHomeUrl": "https://www.rheehall.com/",
+"gpsX": "126.99095837870443",
+"gpsY": "37.5945673849678"
+},
+{
+"seq": "4879",
+"culName": "수호갤러리",
+"culGrpName": "미술관",
+"culTel": "031-713-0287",
+"culHomeUrl": "https://www.soohoh.com",
+"gpsX": "127.10556087466415",
+"gpsY": "37.36135288827538"
+},
+{
+"seq": "6558",
+"culName": "아트뮤제 대치전시장",
+"culGrpName": "미술관",
+"culTel": "02-543-6151",
+"culHomeUrl": "https://www.artmusee.com/",
+"gpsX": "127.05344692712751",
+"gpsY": "37.50108602412209"
+},
+{
+"seq": "4017",
+"culName": "양주시립장욱진미술관",
+"culGrpName": "미술관",
+"culTel": "031-8082-4245",
+"culHomeUrl": "https://www.yangju.go.kr/changucchin/index.do",
+"gpsX": "126.94848588957726",
+"gpsY": "37.73245163348783"
+},
+{
+"seq": "4833",
+"culName": "금보성아트센터",
+"culGrpName": "미술관",
+"culTel": "02-396-8744",
+"culHomeUrl": "http://blog.naver.com/kbs5699",
+"gpsX": "126.978077631824",
+"gpsY": "37.6126205491412"
+},
+{
+"seq": "5026",
+"culName": "갤러리 마롱",
+"culGrpName": "미술관",
+"culTel": "02-720-4540",
+"culHomeUrl": "https://www.gallerymarron.com/",
+"gpsX": "126.98274508412676",
+"gpsY": "37.58707922466394"
+},
+{
+"seq": "4242",
+"culName": "한무숙문학관",
+"culGrpName": "미술관",
+"culTel": "02-762-3093",
+"culHomeUrl": "http://www.hahnmoosook.com/public_html/",
+"gpsX": "126.99858472108453",
+"gpsY": "37.58779226161905"
+},
+{
+"seq": "6162",
+"culName": "성보문화재단 호림박물관 신사분관",
+"culGrpName": "미술관",
+"culTel": "02-541-3523~5",
+"culHomeUrl": "https://www.horimmuseum.org/ko",
+"gpsX": "127.036344550051",
+"gpsY": "37.522697614888"
+},
+{
+"seq": "6508",
+"culName": "슈페리어갤러리",
+"culGrpName": "미술관",
+"culTel": "0507-1315-3366",
+"culHomeUrl": "https://www.instagram.com/superior_gallery/",
+"gpsX": "127.062000046367",
+"gpsY": "37.5080952698916"
+},
+{
+"seq": "6708",
+"culName": "갤러리라온",
+"culGrpName": "미술관",
+"culTel": "02-373-6987",
+"culHomeUrl": "http://galleryraon.com/",
+"gpsX": "126.96229200948497",
+"gpsY": "37.59762507853639"
+},
+{
+"seq": "6567",
+"culName": "MALONG 197 강남",
+"culGrpName": "미술관",
+"culTel": "02-1800-5194",
+"culHomeUrl": "https://malongspace.co.kr",
+"gpsX": "127.03090582396668",
+"gpsY": "37.49619259767763"
+},
+{
+"seq": "3945",
+"culName": "어우재미술관",
+"culGrpName": "미술관",
+"culTel": "031-883-9080",
+"culHomeUrl": "http://www.awoojae.co.kr/docs/index.htm",
+"gpsX": "127.67574675668779",
+"gpsY": "37.14666971292817"
+},
+{
+"seq": "5996",
+"culName": "종이미술관",
+"culGrpName": "미술관",
+"culTel": "032-887-0606",
+"culHomeUrl": "http://xn--zb0bw7zdte34f8nb.kr/",
+"gpsX": "126.57598636413877",
+"gpsY": "37.2245077179007"
+},
+{
+"seq": "6715",
+"culName": "SeMA 백남준기념관",
+"culGrpName": "미술관",
+"culTel": "02-2124-5286",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/nam_june_paik_house",
+"gpsX": "127.01376512074779",
+"gpsY": "37.57306021857966"
+},
+{
+"seq": "6757",
+"culName": "인사아트갤러리",
+"culGrpName": "미술관",
+"culTel": "02-734-1333",
+"culHomeUrl": "https://www.galleryinsaart.com/",
+"gpsX": "126.98393650505677",
+"gpsY": "37.57498805707323"
+},
+{
+"seq": "4714",
+"culName": "갤러리아원",
+"culGrpName": "미술관",
+"culTel": "02-735-3482",
+"culHomeUrl": "http://www.ah-won.com/",
+"gpsX": "126.98219204719322",
+"gpsY": "37.5797450566129"
+},
+{
+"seq": "5830",
+"culName": "라 카페 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-379-1975",
+"culHomeUrl": "https://brunch.co.kr/@magazine-letter/10",
+"gpsX": "126.97302219031108",
+"gpsY": "37.57929282016136"
+},
+{
+"seq": "5896",
+"culName": "이상원미술관",
+"culGrpName": "미술관",
+"culTel": "033-255-9001",
+"culHomeUrl": "http://www.lswmuseum.com/lsw/index.php",
+"gpsX": "127.57835041631387",
+"gpsY": "37.96831599691421"
+},
+{
+"seq": "10707",
+"culName": "413 베타",
+"culGrpName": "미술관",
+"culTel": "010-9821-0778",
+"culHomeUrl": "https://413beta.notion.site/413-BETA-2c289ba51b25494f9e55c464debcddc8",
+"gpsX": "126.890333185748",
+"gpsY": "37.51467643511"
+},
+{
+"seq": "5080",
+"culName": "아트스페이스엣",
+"culGrpName": "미술관",
+"culTel": "0507-1373-0921",
+"culHomeUrl": "https://blog.naver.com/artspace_at",
+"gpsX": "127.032395342347",
+"gpsY": "37.5230970973678"
+},
+{
+"seq": "4869",
+"culName": "현대카드 스토리지",
+"culGrpName": "미술관",
+"culTel": "02-2014-7850",
+"culHomeUrl": "https://dive.hyundaicard.com/web/storage/spaceMain.hdc",
+"gpsX": "127.00085990330905",
+"gpsY": "37.53680036454572"
+},
+{
+"seq": "5795",
+"culName": "아트모라 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-6954-7310",
+"culHomeUrl": "http://www.artmora.com",
+"gpsX": "126.99307506762209",
+"gpsY": "37.54164304031416"
+},
+{
+"seq": "5888",
+"culName": "김홍도미술관",
+"culGrpName": "미술관",
+"culTel": "080-481-4000",
+"culHomeUrl": "https://www.ansanart.com/main/danwon/index.do",
+"gpsX": "126.8230973771176",
+"gpsY": "37.31841925142139"
+},
+{
+"seq": "5887",
+"culName": "노랑다리미술관",
+"culGrpName": "미술관",
+"culTel": "031-585-8887",
+"culHomeUrl": "http://yellowtree30.itrocks.kr/",
+"gpsX": "127.4871128775161",
+"gpsY": "37.71759964987258"
+},
+{
+"seq": "8055",
+"culName": "갤러리 이즈",
+"culGrpName": "미술관",
+"culTel": "02-736-6669",
+"culHomeUrl": "http://www.galleryis.com/",
+"gpsX": "126.9841516345222",
+"gpsY": "37.57478085737793"
+},
+{
+"seq": "6195",
+"culName": "탑골미술관",
+"culGrpName": "미술관",
+"culTel": "02-6220-8502",
+"culHomeUrl": "http://www.seoulnoin.or.kr/senior/space2.asp",
+"gpsX": "126.985853298403",
+"gpsY": "37.5759657913407"
+},
+{
+"seq": "3999",
+"culName": "밀알미술관",
+"culGrpName": "미술관",
+"culTel": "02-3412-0061",
+"culHomeUrl": "http://www.milalmuseum.or.kr/",
+"gpsX": "127.08227981749627",
+"gpsY": "37.48587848440512"
+},
+{
+"seq": "4176",
+"culName": "인천개항장 근대건축전시관",
+"culGrpName": "미술관",
+"culTel": "032-760-7549",
+"culHomeUrl": "https://www.jcf.or.kr/main/space/museum3.jsp",
+"gpsX": "126.62115702868418",
+"gpsY": "37.47295599387415"
+},
+{
+"seq": "3979",
+"culName": "이영미술관",
+"culGrpName": "미술관",
+"culTel": "031-213-8223",
+"culHomeUrl": "http://www.icamkorea.org/",
+"gpsX": "127.09013114468284",
+"gpsY": "37.27726769643489"
+},
+{
+"seq": "1269",
+"culName": "아르코미술관",
+"culGrpName": "미술관",
+"culTel": "02-760-4850",
+"culHomeUrl": "https://www.arko.or.kr/artcenter/",
+"gpsX": "127.00325199238465",
+"gpsY": "37.58046940261688"
+},
+{
+"seq": "8098",
+"culName": "국립민속박물관 파주",
+"culGrpName": "미술관",
+"culTel": "031-580-5800~1",
+"culHomeUrl": "https://www.nfm.go.kr/home/subIndex/1241.do",
+"gpsX": "126.69390847888027",
+"gpsY": "37.78666386359087"
+},
+{
+"seq": "4728",
+"culName": "드플로허",
+"culGrpName": "미술관",
+"culTel": "02-790-5246",
+"culHomeUrl": "http://blog.naver.com/deflore1",
+"gpsX": "127.000289648",
+"gpsY": "37.5357795337"
+},
+{
+"seq": "6683",
+"culName": "서울메트로미술관",
+"culGrpName": "미술관",
+"culTel": "1577-1234",
+"culHomeUrl": "https://www.seoulmetro.co.kr:444/kr/rent.do?menuIdx=394#;",
+"gpsX": "126.97305739004673",
+"gpsY": "37.57586004016984"
+},
+{
+"seq": "4002",
+"culName": "설미재미술관",
+"culGrpName": "미술관",
+"culTel": "031-585-6276",
+"culHomeUrl": "http://www.artsm.kr/",
+"gpsX": "127.482240504",
+"gpsY": "37.6608856611"
+},
+{
+"seq": "5493",
+"culName": "갤러리 우물",
+"culGrpName": "미술관",
+"culTel": "02-739-6014",
+"culHomeUrl": "",
+"gpsX": "126.97099442731272",
+"gpsY": "37.58268007567234"
+},
+{
+"seq": "6318",
+"culName": "소마미술관 1관",
+"culGrpName": "미술관",
+"culTel": "02-425-1077",
+"culHomeUrl": "https://soma.kspo.or.kr",
+"gpsX": "127.115517876627",
+"gpsY": "37.5203396980951"
+},
+{
+"seq": "336",
+"culName": "환기미술관",
+"culGrpName": "미술관",
+"culTel": "02-720-5114",
+"culHomeUrl": "http://www.whankimuseum.org/",
+"gpsX": "126.96613518076155",
+"gpsY": "37.59409660991518"
+},
+{
+"seq": "6799",
+"culName": "정서진아트큐브",
+"culGrpName": "미술관",
+"culTel": "032-510-6042",
+"culHomeUrl": "https://www.iscf.kr/_new/html/centerIntro/cube.php",
+"gpsX": "126.60745465179906",
+"gpsY": "37.5584340173971"
+},
+{
+"seq": "4860",
+"culName": "M컨템포러리",
+"culGrpName": "미술관",
+"culTel": "02-3451-8199",
+"culHomeUrl": "https://www.instagram.com/m_contemporary/",
+"gpsX": "127.02752777505388",
+"gpsY": "37.50479804063114"
+},
+{
+"seq": "4862",
+"culName": "오산시립미술관",
+"culGrpName": "미술관",
+"culTel": "031-379-9990",
+"culHomeUrl": "http://osan.go.kr/arts/contents.do?mId=0702010200",
+"gpsX": "127.07698043778016",
+"gpsY": "37.16026452230766"
+},
+{
+"seq": "3978",
+"culName": "자하미술관",
+"culGrpName": "미술관",
+"culTel": "02-395-3222",
+"culHomeUrl": "https://www.zahamuseum.org/",
+"gpsX": "126.96030341917661",
+"gpsY": "37.58937134186888"
+},
+{
+"seq": "6677",
+"culName": "미디어 아트 갤러리 언더독뮤지엄",
+"culGrpName": "미술관",
+"culTel": "0507-1374-0912",
+"culHomeUrl": "https://www.underdogmuseum.com/17",
+"gpsX": "126.917959241088",
+"gpsY": "37.5516642144107"
+},
+{
+"seq": "5568",
+"culName": "갤러리엠",
+"culGrpName": "미술관",
+"culTel": "02-735-9500",
+"culHomeUrl": "https://blog.naver.com/gallerymh",
+"gpsX": "126.98692519764872",
+"gpsY": "37.57421357046896"
+},
+{
+"seq": "6326",
+"culName": "본다빈치 뮤지엄 일산",
+"culGrpName": "미술관",
+"culTel": "1877-4686",
+"culHomeUrl": "http://www.bondavinci.com",
+"gpsX": "126.751097365247",
+"gpsY": "37.6658576556202"
+},
+{
+"seq": "5659",
+"culName": "SeMA 창고",
+"culGrpName": "미술관",
+"culTel": "02-2124-8946",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/sema_warehouse",
+"gpsX": "126.93433473740588",
+"gpsY": "37.60937976666121"
+},
+{
+"seq": "4753",
+"culName": "대산갤러리",
+"culGrpName": "미술관",
+"culTel": "02-3277-4840",
+"culHomeUrl": "http://www.ewha.ac.kr/mbs/ewhakr/index.jsp#",
+"gpsX": "126.94756253795612",
+"gpsY": "37.56150761975511"
+},
+{
+"seq": "6003",
+"culName": "헤이리스갤러리",
+"culGrpName": "미술관",
+"culTel": "070-4136-4300 / 010-4136-4300",
+"culHomeUrl": "https://heylis.modoo.at/",
+"gpsX": "126.69475887320904",
+"gpsY": "37.78829680530153"
+},
+{
+"seq": "5035",
+"culName": "구하우스",
+"culGrpName": "미술관",
+"culTel": "031-774-7460",
+"culHomeUrl": "http://koohouse.org/",
+"gpsX": "127.35114635",
+"gpsY": "37.6030516527"
+},
+{
+"seq": "5352",
+"culName": "갤러리조은",
+"culGrpName": "미술관",
+"culTel": "02-790-5889",
+"culHomeUrl": "https://galleryjoeun.com",
+"gpsX": "127.00073545569826",
+"gpsY": "37.53803023093744"
+},
+{
+"seq": "7335",
+"culName": "간송미술관",
+"culGrpName": "미술관",
+"culTel": "02-744-7830",
+"culHomeUrl": "https://kansong.org/seoul/index.do",
+"gpsX": "126.996643786555",
+"gpsY": "37.5945640795971"
+},
+{
+"seq": "4028",
+"culName": "D뮤지엄",
+"culGrpName": "미술관",
+"culTel": "02-6233-7200",
+"culHomeUrl": "https://daelimmuseum.org/",
+"gpsX": "127.043357753557",
+"gpsY": "37.5441547484979"
+},
+{
+"seq": "6711",
+"culName": "갤러리 지하",
+"culGrpName": "미술관",
+"culTel": "010-2970-8976",
+"culHomeUrl": "http://galleryjiha.com/",
+"gpsX": "126.93267494968443",
+"gpsY": "37.55347218419314"
+},
+{
+"seq": "6742",
+"culName": "한강뮤지엄",
+"culGrpName": "미술관",
+"culTel": "031-577-2977",
+"culHomeUrl": "https://hangangmuseum.com",
+"gpsX": "127.23667296174655",
+"gpsY": "37.55345239915653"
+},
+{
+"seq": "10358",
+"culName": "갤러리 도스",
+"culGrpName": "미술관",
+"culTel": "02-737-4678",
+"culHomeUrl": "https://blog.naver.com/gallerydos",
+"gpsX": "126.9797845",
+"gpsY": "37.5837567"
+},
+{
+"seq": "8083",
+"culName": "수원시립어린이미술체험관",
+"culGrpName": "미술관",
+"culTel": "031-228-3585",
+"culHomeUrl": "https://suma.suwon.go.kr/views/intro.do?gubun=12",
+"gpsX": "126.98747064809551",
+"gpsY": "37.32458774205416"
+},
+{
+"seq": "7628",
+"culName": "오랜미래신화미술관",
+"culGrpName": "미술관",
+"culTel": "033-746-5256",
+"culHomeUrl": "https://blog.naver.com/wcf_kr/223143069755",
+"gpsX": "127.769733317286",
+"gpsY": "37.3500845149432"
+},
+{
+"seq": "6577",
+"culName": "스페이스 이수",
+"culGrpName": "미술관",
+"culTel": "02-590-6700",
+"culHomeUrl": "http://www.isu.co.kr/kor/culture/spaceisu.jsp",
+"gpsX": "126.99387070464809",
+"gpsY": "37.49801651457819"
+},
+{
+"seq": "6641",
+"culName": "아트스페이스카고",
+"culGrpName": "미술관",
+"culTel": "032-751-2019",
+"culHomeUrl": "http://www.artspacecargo.com",
+"gpsX": "126.48881829564723",
+"gpsY": "37.49274358393201"
+},
+{
+"seq": "6438",
+"culName": "아쿠아플라넷63",
+"culGrpName": "미술관",
+"culTel": "1833-7001",
+"culHomeUrl": "https://www.aquaplanet.co.kr/63/index.do",
+"gpsX": "126.93989972502868",
+"gpsY": "37.51966153748857"
+},
+{
+"seq": "8067",
+"culName": "작은미술관 보구곶",
+"culGrpName": "미술관",
+"culTel": "031-984-5168",
+"culHomeUrl": "https://www.gcf.or.kr/main/content/view.do?sn=48",
+"gpsX": "126.52985105221279",
+"gpsY": "37.75761717717356"
+},
+{
+"seq": "8061",
+"culName": "엔버갤러리",
+"culGrpName": "미술관",
+"culTel": "0507-1336-1123",
+"culHomeUrl": "https://nvirgallery.com/",
+"gpsX": "127.04341972853953",
+"gpsY": "37.52750756873975"
+},
+{
+"seq": "6837",
+"culName": "다울랭 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-797-2329",
+"culHomeUrl": "http://daulangart.com/",
+"gpsX": "127.00193481468676",
+"gpsY": "37.53804823738371"
+},
+{
+"seq": "8079",
+"culName": "갤러리이레",
+"culGrpName": "미술관",
+"culTel": "031) 941-4115",
+"culHomeUrl": "https://www.galleryjireh.com/",
+"gpsX": "126.69898001702357",
+"gpsY": "37.7874067063042"
+},
+{
+"seq": "6377",
+"culName": "MOKA가든",
+"culGrpName": "미술관",
+"culTel": "031-8078-2900",
+"culHomeUrl": "http://www.hmoka.org",
+"gpsX": "127.15242127944973",
+"gpsY": "37.61625523326071"
+},
+{
+"seq": "7632",
+"culName": "성마루미술관",
+"culGrpName": "미술관",
+"culTel": "043-848-7200",
+"culHomeUrl": "https://blog.naver.com/sungmaruart",
+"gpsX": "127.83881687888764",
+"gpsY": "36.96136357557693"
+},
+{
+"seq": "6439",
+"culName": "전시공간 리플랫",
+"culGrpName": "미술관",
+"culTel": "02-777-1123",
+"culHomeUrl": "https://www.instagram.com/re.plat",
+"gpsX": "126.97842687285194",
+"gpsY": "37.56337334644295"
+},
+{
+"seq": "7620",
+"culName": "포마자동차디자인미술관",
+"culGrpName": "미술관",
+"culTel": "02-3158-4661",
+"culHomeUrl": "http://linktr.ee/foma_kr",
+"gpsX": "126.896473051208",
+"gpsY": "37.5917905221845"
+},
+{
+"seq": "7619",
+"culName": "죽포미술관",
+"culGrpName": "미술관",
+"culTel": "031-881-5905",
+"culHomeUrl": "http://www.jpmuseum.co.kr",
+"gpsX": "127.442639257646",
+"gpsY": "37.4100096564768"
+},
+{
+"seq": "7617",
+"culName": "엄뮤지엄",
+"culGrpName": "미술관",
+"culTel": "031-222-9188",
+"culHomeUrl": "https://www.instagram.com/ummuseum_official/",
+"gpsX": "126.97916447642",
+"gpsY": "37.2055733407459"
+},
+{
+"seq": "7616",
+"culName": "안젤리미술관",
+"culGrpName": "미술관",
+"culTel": "0507-1407-5304",
+"culHomeUrl": "http://www.angeliartmuseum.net/",
+"gpsX": "127.231576822756",
+"gpsY": "37.1842930678316"
+},
+{
+"seq": "7615",
+"culName": "백영수미술관",
+"culGrpName": "미술관",
+"culTel": "031-873-4613",
+"culHomeUrl": "https://blog.naver.com/pysmuseum",
+"gpsX": "127.04439916594801",
+"gpsY": "37.71370169857507"
+},
+{
+"seq": "7613",
+"culName": "CICA미술관",
+"culGrpName": "미술관",
+"culTel": "031-988-6363",
+"culHomeUrl": "https://blog.naver.com/cicapress/223332416006",
+"gpsX": "126.597761615629",
+"gpsY": "37.6081935735193"
+},
+{
+"seq": "7612",
+"culName": "경기생활도자미술관",
+"culGrpName": "미술관",
+"culTel": "031-887-8250",
+"culHomeUrl": "https://www.gmocca.org/info/yeoju-museum",
+"gpsX": "127.65454638598706",
+"gpsY": "37.30014440790786"
+},
+{
+"seq": "7601",
+"culName": "뚝섬미술관",
+"culGrpName": "미술관",
+"culTel": "02-555-5035",
+"culHomeUrl": "https://www.instagram.com/ttukseom_museum/",
+"gpsX": "127.04834345244046",
+"gpsY": "37.54718530515838"
+},
+{
+"seq": "7600",
+"culName": "서울시립미술관 북서울미술관",
+"culGrpName": "미술관",
+"culTel": "02-2124-5201",
+"culHomeUrl": "https://sema.seoul.go.kr",
+"gpsX": "127.06685980156716",
+"gpsY": "37.64066135905104"
+},
+{
+"seq": "7599",
+"culName": "세화미술관",
+"culGrpName": "미술관",
+"culTel": "02-2002-7787",
+"culHomeUrl": "http://www.sehwamuseum.org/",
+"gpsX": "126.972031873157",
+"gpsY": "37.5695023810776"
+},
+{
+"seq": "7597",
+"culName": "종로구립 고희동미술관",
+"culGrpName": "미술관",
+"culTel": "02-741-8424",
+"culHomeUrl": "https://www.jfac.or.kr/site/main/content/gohd01",
+"gpsX": "126.988895845689",
+"gpsY": "37.5831462276504"
+},
+{
+"seq": "7622",
+"culName": "혜인아트심리상담센터",
+"culGrpName": "미술관",
+"culTel": "0507-1337-3139",
+"culHomeUrl": "https://www.ggss.or.kr/biz/?act=sub1_1&seq=5160",
+"gpsX": "127.357193467949",
+"gpsY": "37.0514729303682"
+},
+{
+"seq": "7621",
+"culName": "근현대사미술관 담다",
+"culGrpName": "미술관",
+"culTel": "031-283-7222",
+"culHomeUrl": "https://www.modoo.at/home",
+"gpsX": "127.13665953850429",
+"gpsY": "37.2771780752076"
+},
+{
+"seq": "8101",
+"culName": "서울시립 미술아카이브",
+"culGrpName": "미술관",
+"culTel": "02-2124-7400",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/art_archive",
+"gpsX": "126.97189069644192",
+"gpsY": "37.60779993631416"
+},
+{
+"seq": "10716",
+"culName": "삼각산금암미술관",
+"culGrpName": "미술관",
+"culTel": "02-351-8554",
+"culHomeUrl": "https://museum.ep.go.kr/experience/artgallery.asp",
+"gpsX": "126.94120657918303",
+"gpsY": "37.64162069799549"
+},
+{
+"seq": "7618",
+"culName": "일지안호범미술관",
+"culGrpName": "미술관",
+"culTel": "031-585-0180",
+"culHomeUrl": "https://terms.naver.com/entry.naver?docId=6445810&cid=68119&categoryId=68197",
+"gpsX": "127.345266839485",
+"gpsY": "37.8328123908219"
+},
+{
+"seq": "8054",
+"culName": "헤드비갤러리",
+"culGrpName": "미술관",
+"culTel": "0507-1313-0056",
+"culHomeUrl": "http://hedwig-gallery.edenstore.co.kr/",
+"gpsX": "127.08010908831922",
+"gpsY": "37.3906426557248"
+},
+{
+"seq": "10653",
+"culName": "갤러리 아트밸류 서울",
+"culGrpName": "미술관",
+"culTel": "1544-4853",
+"culHomeUrl": "https://artvaluegallery.com/",
+"gpsX": "127.039966052909",
+"gpsY": "37.4697757296183"
+},
+{
+"seq": "2656",
+"culName": "표갤러리 서울",
+"culGrpName": "미술관",
+"culTel": "02-543-7337",
+"culHomeUrl": "https://www.pyogallery.com/",
+"gpsX": "126.97082647581301",
+"gpsY": "37.57788674718739"
+},
+{
+"seq": "7611",
+"culName": "성남큐브미술관",
+"culGrpName": "미술관",
+"culTel": "031-783-8000",
+"culHomeUrl": "http://www.snab.or.kr/",
+"gpsX": "127.129543286097",
+"gpsY": "37.4012056586716"
+},
+{
+"seq": "6659",
+"culName": "PS CENTER",
+"culGrpName": "미술관",
+"culTel": "02-6956-3501",
+"culHomeUrl": "https://www.instagram.com/p.s.center/",
+"gpsX": "126.99658160314661",
+"gpsY": "37.56773608903644"
+},
+{
+"seq": "8084",
+"culName": "수원시립아트스페이스광교",
+"culGrpName": "미술관",
+"culTel": "031-228-4195",
+"culHomeUrl": "https://suma.suwon.go.kr/views/intro.do?gubun=10",
+"gpsX": "127.05944581507109",
+"gpsY": "37.28581992516903"
+},
+{
+"seq": "8085",
+"culName": "수원시립만석전시관",
+"culGrpName": "미술관",
+"culTel": "031-228-4118",
+"culHomeUrl": "https://suma.suwon.go.kr/views/intro.do?gubun=6",
+"gpsX": "126.999452992479",
+"gpsY": "37.29703475297026"
+},
+{
+"seq": "8086",
+"culName": "경기도자미술관",
+"culGrpName": "미술관",
+"culTel": "031-645-0730",
+"culHomeUrl": "https://www.gmocca.org/",
+"gpsX": "127.42369294449533",
+"gpsY": "37.27692221978697"
+},
+{
+"seq": "11468",
+"culName": "겔러리퍼플",
+"culGrpName": "미술관",
+"culTel": "031-521-7425",
+"culHomeUrl": "https://www.gallerypurple.co.kr/",
+"gpsX": "127.25575701494201",
+"gpsY": "37.6066254359257"
+},
+{
+"seq": "10815",
+"culName": "더레퍼런스",
+"culGrpName": "미술관",
+"culTel": "070-4150-3105",
+"culHomeUrl": "https://the-ref.kr/",
+"gpsX": "126.971805868932",
+"gpsY": "37.5822928450685"
+},
+{
+"seq": "12872",
+"culName": "성북구립 최만린미술관",
+"culGrpName": "미술관",
+"culTel": "02-6952-5016",
+"culHomeUrl": "https://sma.sbculture.or.kr/cml",
+"gpsX": "127.004288022173",
+"gpsY": "37.6106597929108"
+},
+{
+"seq": "10867",
+"culName": "마테리오갤러리",
+"culGrpName": "미술관",
+"culTel": "info@materiauxgallery.com",
+"culHomeUrl": "https://www.materiauxgallery.com/",
+"gpsX": "127.029101056685",
+"gpsY": "37.5006961955834"
+},
+{
+"seq": "13129",
+"culName": "비커밍갤러리",
+"culGrpName": "미술관",
+"culTel": "02-2666-7579",
+"culHomeUrl": "https://www.instagram.com/becoming.gallery",
+"gpsX": "126.859801999736",
+"gpsY": "37.5465721846655"
+},
+{
+"seq": "13130",
+"culName": "서울시립 서서울미술관",
+"culGrpName": "미술관",
+"culTel": "02&ndash;2124&ndash;5800",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/seoseoul",
+"gpsX": "126.89553577659741",
+"gpsY": "37.45774042867782"
+},
+{
+"seq": "11511",
+"culName": "인사아트플라자 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-736-6347",
+"culHomeUrl": "https://insaartplazagallery.com/",
+"gpsX": "126.985609522118",
+"gpsY": "37.5738579749684"
+},
+{
+"seq": "10863",
+"culName": "아트스페이스 감",
+"culGrpName": "미술관",
+"culTel": "010-7195-5550",
+"culHomeUrl": "https://www.instagram.com/artspace_gam_",
+"gpsX": "127.005836715887",
+"gpsY": "37.5876951789763"
+},
+{
+"seq": "13045",
+"culName": "김정숙 갤러리",
+"culGrpName": "미술관",
+"culTel": "010-5230-4149",
+"culHomeUrl": "https://jsgallery.art/",
+"gpsX": "126.597358376066",
+"gpsY": "37.4729096407495"
+},
+{
+"seq": "13314",
+"culName": "고색뉴지엄",
+"culGrpName": "미술관",
+"culTel": "+82 (0)31-228-3441",
+"culHomeUrl": "https://gosaeknew.kr/",
+"gpsX": "126.974049689318",
+"gpsY": "37.2400121137904"
+},
+{
+"seq": "13341",
+"culName": "합 HAB",
+"culGrpName": "미술관",
+"culTel": "0507-1339-9976, admin@hab.place",
+"culHomeUrl": "https://hab.place/",
+"gpsX": "126.97065027554",
+"gpsY": "37.5808974648923"
+},
+{
+"seq": "13172",
+"culName": "김중업 건축문화의 집",
+"culGrpName": "미술관",
+"culTel": "02-6906-3136",
+"culHomeUrl": "https://sma.sbculture.or.kr/kcu/index.do",
+"gpsX": "127.044069841418",
+"gpsY": "37.6150226092067"
+},
+{
+"seq": "10810",
+"culName": "로이갤러리 청담",
+"culGrpName": "미술관",
+"culTel": "roy@roy.gallery",
+"culHomeUrl": "https://www.roy.gallery/",
+"gpsX": "127.04231192957",
+"gpsY": "37.5222660297875"
+},
+{
+"seq": "13148",
+"culName": "갤러리508",
+"culGrpName": "미술관",
+"culTel": "+82 (0)2-6448-5087, info@gallery-508.com",
+"culHomeUrl": "https://www.gallery-508.com/",
+"gpsX": "127.044705546448",
+"gpsY": "37.5249920319161"
+},
+{
+"seq": "10779",
+"culName": "뉴스뮤지엄 연남",
+"culGrpName": "미술관",
+"culTel": "nnews@urbanplay.co.kr",
+"culHomeUrl": "https://www.nnews-museum.com/",
+"gpsX": "126.923212997141",
+"gpsY": "37.5645068654898"
+},
+{
+"seq": "11418",
+"culName": "벗이미술관",
+"culGrpName": "미술관",
+"culTel": "031-333-2114",
+"culHomeUrl": "https://www.versi.co.kr/",
+"gpsX": "127.302182874089",
+"gpsY": "37.2414142843988"
+},
+{
+"seq": "11536",
+"culName": "지앤아트스페이스",
+"culGrpName": "미술관",
+"culTel": "031-286-8500",
+"culHomeUrl": "http://www.zienart.com/",
+"gpsX": "127.110125061731",
+"gpsY": "37.2699120825442"
+},
+{
+"seq": "12866",
+"culName": "space 청담",
+"culGrpName": "미술관",
+"culTel": "010-7448-5379",
+"culHomeUrl": "http://www.instagram.com/spchungdam",
+"gpsX": "127.324352920331",
+"gpsY": "37.5416049491335"
+},
+{
+"seq": "11290",
+"culName": "착한갤러리",
+"culGrpName": "미술관",
+"culTel": "",
+"culHomeUrl": "",
+"gpsX": "126.963381241881",
+"gpsY": "37.5934581557855"
+},
+{
+"seq": "10852",
+"culName": "더윌로",
+"culGrpName": "미술관",
+"culTel": "thewillow1955@gmail.com",
+"culHomeUrl": "https://www.instagram.com/thewillow1955/",
+"gpsX": "127.040626893582",
+"gpsY": "37.5792710720991"
+},
+{
+"seq": "10896",
+"culName": "스페이스 소포라",
+"culGrpName": "미술관",
+"culTel": "02-3789-3754？",
+"culHomeUrl": "https://www.spacesophora.com/",
+"gpsX": "126.974177706329",
+"gpsY": "37.567854858877"
+},
+{
+"seq": "11421",
+"culName": "어린이미술관 자란다",
+"culGrpName": "미술관",
+"culTel": "031-949-6772",
+"culHomeUrl": "http://www.zarandamuse.com/",
+"gpsX": "126.698818192137",
+"gpsY": "37.8178701600688"
+},
+{
+"seq": "11425",
+"culName": "양주시립민복진미술관",
+"culGrpName": "미술관",
+"culTel": "031-8082-4255",
+"culHomeUrl": "https://www.yangju.go.kr/minbokjin/index.do",
+"gpsX": "126.949329535465",
+"gpsY": "37.7311547817277"
+},
+{
+"seq": "13155",
+"culName": "갤러리 메일란",
+"culGrpName": "미술관",
+"culTel": "+82 (0)50-71425-3881",
+"culHomeUrl": "https://blog.naver.com/hsk3881",
+"gpsX": "126.962346971703",
+"gpsY": "37.5977661011895"
+},
+{
+"seq": "12807",
+"culName": "기흥ICT밸리 A동 하늘숲 생활박물관",
+"culGrpName": "미술관",
+"culTel": "13nayana@naver.com",
+"culHomeUrl": "https://blog.naver.com/13nayana",
+"gpsX": "127.119355859066",
+"gpsY": "37.2800229864129"
+},
+{
+"seq": "11641",
+"culName": "파운드리서울",
+"culGrpName": "미술관",
+"culTel": "02-595-0223",
+"culHomeUrl": "https://foundryseoul.net/",
+"gpsX": "126.998534343562",
+"gpsY": "37.5354656162861"
+},
+{
+"seq": "10814",
+"culName": "갤러리더씨",
+"culGrpName": "미술관",
+"culTel": "gallerythec@gmail.com",
+"culHomeUrl": "https://www.gallerythec.com/",
+"gpsX": "126.958603008297",
+"gpsY": "37.543149846744"
+},
+{
+"seq": "12947",
+"culName": "더프리마아트센터",
+"culGrpName": "미술관",
+"culTel": "02-725-9111",
+"culHomeUrl": "https://primaartcenter.co.kr/kor/main/index.html",
+"gpsX": "126.98469483244",
+"gpsY": "37.5734215081174"
+},
+{
+"seq": "13199",
+"culName": "주석모음집",
+"culGrpName": "미술관",
+"culTel": "footnoteunit@gmail.com",
+"culHomeUrl": "https://archivist.kr/exi?m=gov&amp;i=1778555809",
+"gpsX": "127.009089447244",
+"gpsY": "37.5772195722771"
+},
+{
+"seq": "10866",
+"culName": "오래된집",
+"culGrpName": "미술관",
+"culTel": "dy.kim@can-foundation.org",
+"culHomeUrl": "http://can-foundation.org",
+"gpsX": "126.999559188806",
+"gpsY": "37.5940199274977"
+},
+{
+"seq": "11009",
+"culName": "청담보자르갤러리",
+"culGrpName": "미술관",
+"culTel": "010-5743-5662",
+"culHomeUrl": "https://www.beauxarts.kr/",
+"gpsX": "127.049361647914",
+"gpsY": "37.5270629329359"
+},
+{
+"seq": "11323",
+"culName": "뮤지엄한미 삼청",
+"culGrpName": "미술관",
+"culTel": "02-733-1315",
+"culHomeUrl": "https://museumhanmi.or.kr/",
+"gpsX": "126.98071538961",
+"gpsY": "37.5878697118262"
+},
+{
+"seq": "11324",
+"culName": "국제갤러리K2",
+"culGrpName": "미술관",
+"culTel": "02-735-8449",
+"culHomeUrl": "https://www.kukjegallery.com/",
+"gpsX": "126.980781745568",
+"gpsY": "37.5803531864902"
+},
+{
+"seq": "13159",
+"culName": "오에이오에이",
+"culGrpName": "미술관",
+"culTel": "+82 (0)2-6207-3211, oaoagallery@gmail.com",
+"culHomeUrl": "http://www.oaoagallery.com/",
+"gpsX": "127.057072857318",
+"gpsY": "37.5000442067308"
+},
+{
+"seq": "13149",
+"culName": "더 갤러리 호수",
+"culGrpName": "미술관",
+"culTel": "+82 (0)2-2147-3275",
+"culHomeUrl": "https://www.instagram.com/thegalleryhosu/",
+"gpsX": "127.107617545434",
+"gpsY": "37.512296516856"
+},
+{
+"seq": "13293",
+"culName": "갤러리 다선",
+"culGrpName": "미술관",
+"culTel": "02-502-6535",
+"culHomeUrl": "http://www.gallerydasun.com",
+"gpsX": "126.9929984477265",
+"gpsY": "37.45338944878893"
+},
+{
+"seq": "13335",
+"culName": "OMG SEOUL",
+"culGrpName": "미술관",
+"culTel": "02-797-9989",
+"culHomeUrl": "https://omg-kr.com",
+"gpsX": "127.001288096524",
+"gpsY": "37.5332386145003"
+},
+{
+"seq": "11702",
+"culName": "정문규미술관 서울",
+"culGrpName": "미술관",
+"culTel": "02-3673-3389",
+"culHomeUrl": "https://blog.naver.com/imsan2",
+"gpsX": "126.994734549187",
+"gpsY": "37.5852467576428"
+},
+{
+"seq": "11705",
+"culName": "갤러리시몬",
+"culGrpName": "미술관",
+"culTel": "02-720-3031",
+"culHomeUrl": "https://www.gallerysimon.com/",
+"gpsX": "126.973251543026",
+"gpsY": "37.5780538253077"
+},
+{
+"seq": "11044",
+"culName": "관훈갤러리",
+"culGrpName": "미술관",
+"culTel": "02-733-6469",
+"culHomeUrl": "http://www.kwanhoongallery.com/?c=gallery",
+"gpsX": "126.984243988281",
+"gpsY": "37.5737991458507"
+},
+{
+"seq": "8135",
+"culName": "갤러리은",
+"culGrpName": "미술관",
+"culTel": "070-8657-1709",
+"culHomeUrl": "https://galleryeun.com/",
+"gpsX": "126.98431023348026",
+"gpsY": "37.57423127178363"
+},
+{
+"seq": "10865",
+"culName": "갤러리 9.5 서울",
+"culGrpName": "미술관",
+"culTel": "02-542-2391",
+"culHomeUrl": "https://www.anteroom-seoul.com/pmode_kr/gallery",
+"gpsX": "127.02521967642375",
+"gpsY": "37.51886323297632"
+},
+{
+"seq": "7598",
+"culName": "김세중미술관",
+"culGrpName": "미술관",
+"culTel": "02-717-5129",
+"culHomeUrl": "http://www.kimsechoong.com",
+"gpsX": "126.963881564986",
+"gpsY": "37.5419764956208"
+},
+{
+"seq": "12471",
+"culName": "정문규미술관",
+"culGrpName": "미술관",
+"culTel": "031-945-3389",
+"culHomeUrl": "",
+"gpsX": "126.68789174",
+"gpsY": "37.80119386"
+},
+{
+"seq": "7605",
+"culName": "더리미미술관",
+"culGrpName": "미술관",
+"culTel": "032-933-9297",
+"culHomeUrl": "http://deorimimuseum.com",
+"gpsX": "126.50842765349412",
+"gpsY": "37.72375634707118"
+},
+{
+"seq": "11122",
+"culName": "온에어갤러리",
+"culGrpName": "미술관",
+"culTel": "on-air@naver.com",
+"culHomeUrl": "https://www.instagram.com/onairgallery",
+"gpsX": "126.93438086461",
+"gpsY": "37.5662657676458"
+},
+{
+"seq": "11581",
+"culName": "김영종신관 미술관",
+"culGrpName": "미술관",
+"culTel": "02-3217-6484",
+"culHomeUrl": "http://kimchongyung.com/",
+"gpsX": "126.977625906283",
+"gpsY": "37.612770388909"
+},
+{
+"seq": "11064",
+"culName": "모다 갤러리",
+"culGrpName": "미술관",
+"culTel": "02-797-5670",
+"culHomeUrl": "https://tickets.interpark.com/goods/25005215",
+"gpsX": "126.991175512553",
+"gpsY": "37.5306658431999"
+},
+{
+"seq": "12942",
+"culName": "K-Arts Space",
+"culGrpName": "미술관",
+"culTel": "이메일로 문의 karts.space.2025@gmail.com",
+"culHomeUrl": "https://www.karts.ac.kr/usr/shw/exh/selectUsrShowList.do",
+"gpsX": "127.0607993117676",
+"gpsY": "37.60735514765923"
+},
+{
+"seq": "13048",
+"culName": "문화공간 역",
+"culGrpName": "미술관",
+"culTel": "010-8827-7852",
+"culHomeUrl": "https://www.instagram.com/moonhwagonggan/",
+"gpsX": "127.723784389303",
+"gpsY": "37.864079786045"
+},
+{
+"seq": "12878",
+"culName": "갤러리EOS",
+"culGrpName": "미술관",
+"culTel": "032-552-1283",
+"culHomeUrl": "https://www.instagram.com/galleryeos",
+"gpsX": "126.728047793481",
+"gpsY": "37.5429736021358"
+},
+{
+"seq": "7659",
+"culName": "양정원갤러리",
+"culGrpName": "미술관",
+"culTel": "010-3619-0667",
+"culHomeUrl": "https://www.instagram.com/yangjeongwongallery/",
+"gpsX": "126.964831383097",
+"gpsY": "37.5722935409127"
+},
+{
+"seq": "11127",
+"culName": "서울시립 사진미술관",
+"culGrpName": "미술관",
+"culTel": "02-2124-7600",
+"culHomeUrl": "https://sema.seoul.go.kr/kr/visit/photosema",
+"gpsX": "127.04893942490888",
+"gpsY": "37.65550934985558"
+},
+{
+"seq": "10935",
+"culName": "한강뮤지엄",
+"culGrpName": "미술관",
+"culTel": "031-577-2977",
+"culHomeUrl": "http://hangangmuseum.com/",
+"gpsX": "127.2367038",
+"gpsY": "37.5534189"
+},
+{
+"seq": "13622",
+"culName": "뎁센드1 갤러리",
+"culGrpName": "미술관",
+"culTel": "010-9901-3176",
+"culHomeUrl": "https://www.depthend-gallery.com/",
+"gpsX": "127.056507384332",
+"gpsY": "37.5393125320155"
+},
+{
+"seq": "13546",
+"culName": "서울시복지재단",
+"culGrpName": "미술관",
+"culTel": "02-1670-5755",
+"culHomeUrl": "https://www.welfare.seoul.kr/web/main/index.do",
+"gpsX": "126.950577944061",
+"gpsY": "37.5474587622726"
+},
+{
+"seq": "13343",
+"culName": "한벽원미술관",
+"culGrpName": "미술관",
+"culTel": "02-732-3777",
+"culHomeUrl": "https://blog.naver.com/hanbyeokwon",
+"gpsX": "126.981563523249",
+"gpsY": "37.5828831210893"
+},
+{
+"seq": "13514",
+"culName": "상업화랑 용산",
+"culGrpName": "미술관",
+"culTel": "sahng-up@naver.com",
+"culHomeUrl": "https://sahngupgallery.com/",
+"gpsX": "126.969207523303",
+"gpsY": "37.542073059985"
+},
+{
+"seq": "13342",
+"culName": "호반아트리움",
+"culGrpName": "미술관",
+"culTel": "02-6337-7300",
+"culHomeUrl": "https://hobanartrium.co.kr/",
+"gpsX": "127.001146403518",
+"gpsY": "37.4194742429693"
+},
+{
+"seq": "13434",
+"culName": "MG화성새마을금고 우리동네 MG갤러리",
+"culGrpName": "미술관",
+"culTel": "0507-1357-7019",
+"culHomeUrl": "https://mggallery.kr/",
+"gpsX": "126.945482221937",
+"gpsY": "37.2275447168791"
+},
+{
+"seq": "13470",
+"culName": "1019 갤러리앤라운지",
+"culGrpName": "미술관",
+"culTel": "070-7638-6002",
+"culHomeUrl": "https://www.instagram.com/1019gallerynlounge/",
+"gpsX": "126.63861656794",
+"gpsY": "37.4009479998168"
+},
+{
+"seq": "13505",
+"culName": "UNAW Gallery",
+"culGrpName": "미술관",
+"culTel": "T.02-523-1833 M.info@unawgallery.com",
+"culHomeUrl": "https://unawgallery.com/",
+"gpsX": "127.026914460572",
+"gpsY": "37.4966333557707"
+},
+{
+"seq": "13368",
+"culName": "마리나갤러리",
+"culGrpName": "미술관",
+"culTel": "031-915-8858",
+"culHomeUrl": "https://marinagallery.co.kr",
+"gpsX": "126.75173785036893",
+"gpsY": "37.66776385403361"
+},
+{
+"seq": "13375",
+"culName": "핀포인트아트센터",
+"culGrpName": "미술관",
+"culTel": "+82 (0)507-1418-9954, ppac@pinpointartcentre.com",
+"culHomeUrl": "https://pinpointartcentre.com/",
+"gpsX": "127.099862113416",
+"gpsY": "37.4849914944595"
+},
+{
+"seq": "13623",
+"culName": "뎁센드2 갤러리",
+"culGrpName": "미술관",
+"culTel": "010-9901-3176",
+"culHomeUrl": "https://www.depthend-gallery.com/",
+"gpsX": "127.05486679355324",
+"gpsY": "37.54820779081117"
+},
+{
+"seq": "13535",
+"culName": "뮤지엄헤드",
+"culGrpName": "미술관",
+"culTel": "02-742-9146, museumhead.seoul@gmail.com",
+"culHomeUrl": "http://museumhead.com/",
+"gpsX": "126.986852182069",
+"gpsY": "37.5812983502505"
+}
+],
+"museum": [
+{
+"seq": "3380",
+"culName": "남양주시립박물관",
+"culGrpName": "박물관",
+"culTel": "031-590-8600",
+"culHomeUrl": "https://www.nyj.go.kr/museum/index.do",
+"gpsX": "127.244374878",
+"gpsY": "37.5463855123"
+},
+{
+"seq": "984",
+"culName": "국립중앙박물관",
+"culGrpName": "박물관",
+"culTel": "02-2077-9000",
+"culHomeUrl": "http://www.museum.go.kr",
+"gpsX": "126.98023689950804",
+"gpsY": "37.52406305836529"
+},
+{
+"seq": "4839",
+"culName": "경희대학교 선승관",
+"culGrpName": "박물관",
+"culTel": "031-201-2014",
+"culHomeUrl": "https://oldmaps.khu.ac.kr/",
+"gpsX": "127.0811888728517",
+"gpsY": "37.23979979863429"
+},
+{
+"seq": "262",
+"culName": "국민대학교 국제관",
+"culGrpName": "박물관",
+"culTel": "02-909-4210",
+"culHomeUrl": "http://museum.kookmin.ac.kr/",
+"gpsX": "126.99845688052815",
+"gpsY": "37.61033280164319"
+},
+{
+"seq": "6224",
+"culName": "조명박물관",
+"culGrpName": "박물관",
+"culTel": "070-7780-8911",
+"culHomeUrl": "http://www.lighting-museum.com/",
+"gpsX": "126.967530634184",
+"gpsY": "37.8360952402573"
+},
+{
+"seq": "2452",
+"culName": "국립춘천박물관",
+"culGrpName": "박물관",
+"culTel": "033-260-1500",
+"culHomeUrl": "http://chuncheon.museum.go.kr/",
+"gpsX": "127.75382208627414",
+"gpsY": "37.86412617569438"
+},
+{
+"seq": "2342",
+"culName": "한국만화박물관",
+"culGrpName": "박물관",
+"culTel": "032-310-3090~1",
+"culHomeUrl": "http://www.komacon.kr/comicsmuseum/",
+"gpsX": "126.74561399022532",
+"gpsY": "37.50905037311738"
+},
+{
+"seq": "3863",
+"culName": "목인박물관",
+"culGrpName": "박물관",
+"culTel": "02-722-5055",
+"culHomeUrl": "http://www.mokinmuseum.com/",
+"gpsX": "126.96328140090068",
+"gpsY": "37.58902091877665"
+},
+{
+"seq": "6032",
+"culName": "서소문성지 역사박물관",
+"culGrpName": "박물관",
+"culTel": "02-3147-2401",
+"culHomeUrl": "https://www.seosomun.org",
+"gpsX": "126.9695655460424",
+"gpsY": "37.56070444477225"
+},
+{
+"seq": "2273",
+"culName": "대한민국역사박물관",
+"culGrpName": "박물관",
+"culTel": "02-3703-9200",
+"culHomeUrl": "http://www.much.go.kr/",
+"gpsX": "126.97778986760616",
+"gpsY": "37.57404101622171"
+},
+{
+"seq": "359",
+"culName": "한국민속촌박물관",
+"culGrpName": "박물관",
+"culTel": "031-288-0000",
+"culHomeUrl": "http://www.koreanfolk.co.kr/",
+"gpsX": "127.12148693750224",
+"gpsY": "37.25878184515532"
+},
+{
+"seq": "186",
+"culName": "국립고궁박물관",
+"culGrpName": "박물관",
+"culTel": "02-3701-7500",
+"culHomeUrl": "http://www.gogung.go.kr/",
+"gpsX": "126.97483443877712",
+"gpsY": "37.57662627764461"
+},
+{
+"seq": "188",
+"culName": "외교사료관",
+"culGrpName": "박물관",
+"culTel": "02-3497-8700",
+"culHomeUrl": "http://diplomaticarchives.mofa.go.kr/dev/main_index.do",
+"gpsX": "127.02954329039518",
+"gpsY": "37.4821597505758"
+},
+{
+"seq": "4981",
+"culName": "풋볼 팬타지움 (2002 FIFA 월드컵기념관)",
+"culGrpName": "박물관",
+"culTel": "02-305-2002",
+"culHomeUrl": "http://faentasium.com/",
+"gpsX": "126.897273034482",
+"gpsY": "37.5682884450841"
+},
+{
+"seq": "196",
+"culName": "수원대학교박물관",
+"culGrpName": "박물관",
+"culTel": "031-220-2341",
+"culHomeUrl": "http://www.suwon.ac.kr/",
+"gpsX": "126.9757626239496",
+"gpsY": "37.20865338634407"
+},
+{
+"seq": "4169",
+"culName": "유진민속박물관",
+"culGrpName": "박물관",
+"culTel": "031-966-5262",
+"culHomeUrl": "http://www.yujinnfm.com/",
+"gpsX": "126.865786142",
+"gpsY": "37.6458548959"
+},
+{
+"seq": "3370",
+"culName": "과천시추사박물관",
+"culGrpName": "박물관",
+"culTel": "02-2150-3650",
+"culHomeUrl": "http://gccity.go.kr/chusamuseum/main.do",
+"gpsX": "127.02873489490297",
+"gpsY": "37.45263381683523"
+},
+{
+"seq": "1715",
+"culName": "김달진미술자료박물관",
+"culGrpName": "박물관",
+"culTel": "02-730-6227",
+"culHomeUrl": "http://daljinmuseum.com/",
+"gpsX": "126.956660452",
+"gpsY": "37.6000450086"
+},
+{
+"seq": "346",
+"culName": "삼성출판박물관",
+"culGrpName": "박물관",
+"culTel": "02-394-6544",
+"culHomeUrl": "http://www.ssmop.org/",
+"gpsX": "126.95709086697941",
+"gpsY": "37.6087437747193"
+},
+{
+"seq": "351",
+"culName": "유럽자기박물관",
+"culGrpName": "박물관",
+"culTel": "032-661-0238~9",
+"culHomeUrl": "http://www.grandculture.net/bucheon/toc/GC01600585",
+"gpsX": "126.79910919035952",
+"gpsY": "37.50366635347532"
+},
+{
+"seq": "252",
+"culName": "경희대학교자연사박물관",
+"culGrpName": "박물관",
+"culTel": "02-961-0142",
+"culHomeUrl": "http://nhm.khu.ac.kr/",
+"gpsX": "127.054890168",
+"gpsY": "37.5939495015"
+},
+{
+"seq": "962",
+"culName": "국립여성사전시관",
+"culGrpName": "박물관",
+"culTel": "031-819-2288",
+"culHomeUrl": "https://eherstory.mogef.go.kr/mainPage.do",
+"gpsX": "126.83425229396421",
+"gpsY": "37.63572784502114"
+},
+{
+"seq": "4826",
+"culName": "안산향토사박물관",
+"culGrpName": "박물관",
+"culTel": "031-415-0041~2",
+"culHomeUrl": "http://www.ansanculture.or.kr",
+"gpsX": "126.847631838",
+"gpsY": "37.2993262261"
+},
+{
+"seq": "1329",
+"culName": "안성맞춤박물관",
+"culGrpName": "박물관",
+"culTel": "031-676-4352",
+"culHomeUrl": "https://www.anseong.go.kr/tourPortal/museum/main.do",
+"gpsX": "127.22835204411767",
+"gpsY": "37.01131456710091"
+},
+{
+"seq": "1089",
+"culName": "꼭두박물관",
+"culGrpName": "박물관",
+"culTel": "02-766-3315",
+"culHomeUrl": "https://dark669.wixsite.com/kokdumuseum",
+"gpsX": "126.99845740552772",
+"gpsY": "37.58490683020725"
+},
+{
+"seq": "197",
+"culName": "숙명여자대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-710-9134 / 02-2077-7210",
+"culHomeUrl": "https://home.sookmyung.ac.kr/sites/museum/index.do",
+"gpsX": "126.96545353738351",
+"gpsY": "37.5438276189833"
+},
+{
+"seq": "269",
+"culName": "고려대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-3290-1514",
+"culHomeUrl": "http://museum.korea.ac.kr/",
+"gpsX": "127.03446562541224",
+"gpsY": "37.5894270447237"
+},
+{
+"seq": "280",
+"culName": "명지대학교박물관",
+"culGrpName": "박물관",
+"culTel": "031-330-6074",
+"culHomeUrl": "http://jw4.mju.ac.kr/user/museum/index.action",
+"gpsX": "127.18838181963116",
+"gpsY": "37.22228760849716"
+},
+{
+"seq": "288",
+"culName": "상명대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-781-7920",
+"culHomeUrl": "https://www.smu.ac.kr/ko/index.do",
+"gpsX": "126.97605185648062",
+"gpsY": "37.61052634701844"
+},
+{
+"seq": "179",
+"culName": "국립서울과학관",
+"culGrpName": "박물관",
+"culTel": "02-3668-3350",
+"culHomeUrl": "https://www.csc.go.kr/index.do",
+"gpsX": "126.9969998406723",
+"gpsY": "37.58201236099459"
+},
+{
+"seq": "177",
+"culName": "국립민속박물관",
+"culGrpName": "박물관",
+"culTel": "02-3704-3114",
+"culHomeUrl": "http://www.nfm.go.kr/",
+"gpsX": "126.97897680126626",
+"gpsY": "37.58002383589378"
+},
+{
+"seq": "357",
+"culName": "한국등잔박물관",
+"culGrpName": "박물관",
+"culTel": "031-334-0797",
+"culHomeUrl": "http://www.deungjan.or.kr/",
+"gpsX": "127.17787617379439",
+"gpsY": "37.33658258342273"
+},
+{
+"seq": "414",
+"culName": "농업박물관",
+"culGrpName": "박물관",
+"culTel": "02-2080-5727",
+"culHomeUrl": "https://www.agrimuseum.or.kr:472/",
+"gpsX": "126.96833497405848",
+"gpsY": "37.5667407966533"
+},
+{
+"seq": "244",
+"culName": "경기대학교박물관",
+"culGrpName": "박물관",
+"culTel": "031-249-8901",
+"culHomeUrl": "https://www.instagram.com/kgumuseum",
+"gpsX": "127.03334519749815",
+"gpsY": "37.29770583480462"
+},
+{
+"seq": "4229",
+"culName": "한국미술박물관",
+"culGrpName": "박물관",
+"culTel": "02-766-6000",
+"culHomeUrl": "https://terms.naver.com/entry.naver?docId=1205734&cid=40942&categoryId=34683",
+"gpsX": "126.98887129561535",
+"gpsY": "37.58074597842402"
+},
+{
+"seq": "3333",
+"culName": "김중업건축박물관",
+"culGrpName": "박물관",
+"culTel": "031-687-0909",
+"culHomeUrl": "http://www.ayac.or.kr/museum/main/main.asp",
+"gpsX": "126.91773189501114",
+"gpsY": "37.41843314982664"
+},
+{
+"seq": "4201",
+"culName": "충현박물관",
+"culGrpName": "박물관",
+"culTel": "02-898-0505",
+"culHomeUrl": "http://www.chunghyeon.org/",
+"gpsX": "126.87821983306398",
+"gpsY": "37.43356992357139"
+},
+{
+"seq": "3338",
+"culName": "경기도어린이박물관",
+"culGrpName": "박물관",
+"culTel": "031-270-8600",
+"culHomeUrl": "http://gcm.ggcf.kr/",
+"gpsX": "127.1096573598879",
+"gpsY": "37.2673983419378"
+},
+{
+"seq": "3804",
+"culName": "덕소자연사박물관",
+"culGrpName": "박물관",
+"culTel": "031-521-7166",
+"culHomeUrl": "https://map.naver.com/v5/search/%EB%8D%95%EC%86%8C%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80/place/31610350?c=14162324.0000566,4520217.5366861,15,0,0,0,dh&isCorrectAnswer=true",
+"gpsX": "127.23035484368897",
+"gpsY": "37.57997213889751"
+},
+{
+"seq": "232",
+"culName": "한림대학교박물관",
+"culGrpName": "박물관",
+"culTel": "033-248-1000",
+"culHomeUrl": "http://museum.hallym.ac.kr/",
+"gpsX": "127.73902594402733",
+"gpsY": "37.88630627681113"
+},
+{
+"seq": "209",
+"culName": "이화여자대학교 박물관",
+"culGrpName": "박물관",
+"culTel": "02-3277-3152",
+"culHomeUrl": "http://museum.ewha.ac.kr",
+"gpsX": "126.94473101509519",
+"gpsY": "37.5603305275243"
+},
+{
+"seq": "219",
+"culName": "중앙대학교박물관",
+"culGrpName": "박물관",
+"culTel": "031-670-3446",
+"culHomeUrl": "http://alibrary.cau.ac.kr",
+"gpsX": "127.22835204411767",
+"gpsY": "37.01131456710091"
+},
+{
+"seq": "253",
+"culName": "경희대학교중앙박물관",
+"culGrpName": "박물관",
+"culTel": "02-961-0141",
+"culHomeUrl": "http://museum.khu.ac.kr/",
+"gpsX": "127.05277385885506",
+"gpsY": "37.59714177834002"
+},
+{
+"seq": "1526",
+"culName": "이천시립박물관",
+"culGrpName": "박물관",
+"culTel": "031-633-9734",
+"culHomeUrl": "https://www.artic.or.kr/icmus/main/view",
+"gpsX": "127.42759169799739",
+"gpsY": "37.27497773689135"
+},
+{
+"seq": "6311",
+"culName": "파주나비나라박물관",
+"culGrpName": "박물관",
+"culTel": "031-955-3727",
+"culHomeUrl": "http://nabynara.com/",
+"gpsX": "126.686912358871",
+"gpsY": "37.7148520478068"
+},
+{
+"seq": "386",
+"culName": "한국금융사박물관",
+"culGrpName": "박물관",
+"culTel": "02-738-6806",
+"culHomeUrl": "http://www.shinhanmuseum.co.kr/",
+"gpsX": "126.97641901122843",
+"gpsY": "37.56861225429582"
+},
+{
+"seq": "3379",
+"culName": "실학박물관",
+"culGrpName": "박물관",
+"culTel": "031-579-6000",
+"culHomeUrl": "http://silhak.ggcf.kr/",
+"gpsX": "127.30067857152041",
+"gpsY": "37.51598292963774"
+},
+{
+"seq": "3784",
+"culName": "국립민속박물관 어린이박물관",
+"culGrpName": "박물관",
+"culTel": "02-3704-3014",
+"culHomeUrl": "http://www.kidsnfm.go.kr/nfmkid/index.do",
+"gpsX": "126.97868191180861",
+"gpsY": "37.58192487976414"
+},
+{
+"seq": "2071",
+"culName": "국립박물관문화재단",
+"culGrpName": "박물관",
+"culTel": "1544-5955",
+"culHomeUrl": "http://www.cfnmk.or.kr",
+"gpsX": "126.98022560356196",
+"gpsY": "37.52399998630399"
+},
+{
+"seq": "4157",
+"culName": "우리옛돌박물관",
+"culGrpName": "박물관",
+"culTel": "02-986-1001",
+"culHomeUrl": "http://www.koreanstonemuseum.com/",
+"gpsX": "126.99012528343579",
+"gpsY": "37.60089227623648"
+},
+{
+"seq": "3720",
+"culName": "C 아트 뮤지엄",
+"culGrpName": "박물관",
+"culTel": "031-775-6945",
+"culHomeUrl": "http://www.cartmuseum.com/",
+"gpsX": "127.73784486624103",
+"gpsY": "37.39498571152227"
+},
+{
+"seq": "294",
+"culName": "서울시립대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-6490-6586~7",
+"culHomeUrl": "http://museum.uos.ac.kr/",
+"gpsX": "127.05691899596275",
+"gpsY": "37.58316996776025"
+},
+{
+"seq": "293",
+"culName": "서울대학교병원",
+"culGrpName": "박물관",
+"culTel": "02-2072-2636",
+"culHomeUrl": "http://www.medicalmuseum.org/",
+"gpsX": "126.99941131733432",
+"gpsY": "37.57847599678575"
+},
+{
+"seq": "2675",
+"culName": "국립극장 공연예술박물관",
+"culGrpName": "박물관",
+"culTel": "02-2280-5804",
+"culHomeUrl": "http://museum.ntok.go.kr/",
+"gpsX": "127.00052058688463",
+"gpsY": "37.55392836108911"
+},
+{
+"seq": "391",
+"culName": "짚풀생활사박물관",
+"culGrpName": "박물관",
+"culTel": "02-743-8787",
+"culHomeUrl": "http://www.jipul.com/",
+"gpsX": "126.99998301730601",
+"gpsY": "37.5849181026998"
+},
+{
+"seq": "4208",
+"culName": "평강성서유물박물관",
+"culGrpName": "박물관",
+"culTel": "02-2686-9496",
+"culHomeUrl": "http://www.apm.or.kr/",
+"gpsX": "126.84405478272183",
+"gpsY": "37.49200314548848"
+},
+{
+"seq": "417",
+"culName": "덕포진교육박물관",
+"culGrpName": "박물관",
+"culTel": "031-989-8580",
+"culHomeUrl": "http://www.xn--zb0byf64oi5i84a175b7kejsy.kr/",
+"gpsX": "126.538721257",
+"gpsY": "37.6506551367"
+},
+{
+"seq": "6582",
+"culName": "서울우리소리박물관",
+"culGrpName": "박물관",
+"culTel": "02-742-2600",
+"culHomeUrl": "https://museum.seoul.go.kr/sekm/front/main.do",
+"gpsX": "126.98961333125155",
+"gpsY": "37.57715107980459"
+},
+{
+"seq": "298",
+"culName": "협성대학교성서고고학박물관",
+"culGrpName": "박물관",
+"culTel": "031-227-7782",
+"culHomeUrl": "https://www.uhs.ac.kr/uhs/183/subview.do",
+"gpsX": "126.95393011294443",
+"gpsY": "37.21375586164157"
+},
+{
+"seq": "297",
+"culName": "성균관대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-760-1217",
+"culHomeUrl": "https://swb.skku.edu/museum/index.do",
+"gpsX": "126.99455402971924",
+"gpsY": "37.58747679701995"
+},
+{
+"seq": "2125",
+"culName": "유리섬 박물관",
+"culGrpName": "박물관",
+"culTel": "032-885-6262",
+"culHomeUrl": "http://www.glassisland.co.kr/",
+"gpsX": "126.60234947384014",
+"gpsY": "37.21973578740274"
+},
+{
+"seq": "3959",
+"culName": "세계민속악기박물관",
+"culGrpName": "박물관",
+"culTel": "031-946-9838",
+"culHomeUrl": "http://www.e-musictour.com/",
+"gpsX": "126.6993774454745",
+"gpsY": "37.7894866835122"
+},
+{
+"seq": "2471",
+"culName": "탄허기념박물관",
+"culGrpName": "박물관",
+"culTel": "02-445-8486",
+"culHomeUrl": "http://blog.naver.com/thmuseum",
+"gpsX": "127.10298737106599",
+"gpsY": "37.47904161493187"
+},
+{
+"seq": "3948",
+"culName": "북촌동양문화박물관",
+"culGrpName": "박물관",
+"culTel": "02-723-0190",
+"culHomeUrl": "https://blog.naver.com/baamuseum",
+"gpsX": "126.98336848846024",
+"gpsY": "37.58398890804746"
+},
+{
+"seq": "4215",
+"culName": "풀짚공예박물관",
+"culGrpName": "박물관",
+"culTel": "031-717-4538",
+"culHomeUrl": "http://www.pulzip.com/",
+"gpsX": "127.16506106268058",
+"gpsY": "37.36417261259805"
+},
+{
+"seq": "3949",
+"culName": "북촌박물관",
+"culGrpName": "박물관",
+"culTel": "02-766-8402",
+"culHomeUrl": "http://blog.naver.com/bukchon_art",
+"gpsX": "126.98476177740551",
+"gpsY": "37.58043017164025"
+},
+{
+"seq": "2520",
+"culName": "서울올림픽기념관",
+"culGrpName": "박물관",
+"culTel": "02-410-1354~5",
+"culHomeUrl": "http://www.88olympic.or.kr/homepage/korean/contents/index.asp",
+"gpsX": "127.11558054931305",
+"gpsY": "37.52026899818896"
+},
+{
+"seq": "292",
+"culName": "서울대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-880-5333",
+"culHomeUrl": "http://museum.snu.ac.kr/",
+"gpsX": "126.95927116684389",
+"gpsY": "37.46803309445232"
+},
+{
+"seq": "349",
+"culName": "서울역사박물관",
+"culGrpName": "박물관",
+"culTel": "02-724-0274~6",
+"culHomeUrl": "https://museum.seoul.go.kr/",
+"gpsX": "126.97055200780038",
+"gpsY": "37.57054807685902"
+},
+{
+"seq": "347",
+"culName": "서울교육박물관",
+"culGrpName": "박물관",
+"culTel": "02-2011-5782",
+"culHomeUrl": "http://edumuseum.sen.go.kr/edumuseum_index.jsp",
+"gpsX": "126.98328451227519",
+"gpsY": "37.57980152848194"
+},
+{
+"seq": "421",
+"culName": "롯데월드민속박물관",
+"culGrpName": "박물관",
+"culTel": "02-411-4762",
+"culHomeUrl": "http://www.lotteworld.com/museum/",
+"gpsX": "127.09787169015577",
+"gpsY": "37.5116849232607"
+},
+{
+"seq": "422",
+"culName": "말박물관",
+"culGrpName": "박물관",
+"culTel": "02-509-1287",
+"culHomeUrl": "http://park.kra.co.kr/informationMuseumInformation.do?type=0",
+"gpsX": "127.01461390611446",
+"gpsY": "37.44141877955512"
+},
+{
+"seq": "3790",
+"culName": "국제성서박물관",
+"culGrpName": "박물관",
+"culTel": "032-874-0385",
+"culHomeUrl": "http://www.biblemuseum.or.kr/",
+"gpsX": "126.67914045604692",
+"gpsY": "37.45950894223783"
+},
+{
+"seq": "3950",
+"culName": "사람박물관 얼굴",
+"culGrpName": "박물관",
+"culTel": "031-765-3522",
+"culHomeUrl": "http://www.visagej.org/",
+"gpsX": "127.302051247",
+"gpsY": "37.4939580351"
+},
+{
+"seq": "402",
+"culName": "가천박물관",
+"culGrpName": "박물관",
+"culTel": "032-833-4747",
+"culHomeUrl": "http://www.gcmuseum.org/",
+"gpsX": "126.65762886431231",
+"gpsY": "37.41847734562459"
+},
+{
+"seq": "1442",
+"culName": "서대문형무소역사관",
+"culGrpName": "박물관",
+"culTel": "02-360-8590~1",
+"culHomeUrl": "https://sphh.sscmc.or.kr/",
+"gpsX": "126.95631809506173",
+"gpsY": "37.57452156102487"
+},
+{
+"seq": "362",
+"culName": "한국자수박물관",
+"culGrpName": "박물관",
+"culTel": "02-515-5114",
+"culHomeUrl": "http://www.grandculture.net/gangnam/toc/GC04801676",
+"gpsX": "127.03330605544346",
+"gpsY": "37.51534506349308"
+},
+{
+"seq": "3860",
+"culName": "한국현대문학관",
+"culGrpName": "박물관",
+"culTel": "02-2277-4857~8",
+"culHomeUrl": "http://www.kmlm.or.kr/Main.asp",
+"gpsX": "127.00409710394405",
+"gpsY": "37.55961808999884"
+},
+{
+"seq": "203",
+"culName": "연세대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-2123-3340",
+"culHomeUrl": "http://museum.yonsei.ac.kr/",
+"gpsX": "126.940823731",
+"gpsY": "37.5614071269"
+},
+{
+"seq": "227",
+"culName": "한국교통대학교박물관",
+"culGrpName": "박물관",
+"culTel": "043-841-5095",
+"culHomeUrl": "http://www.ut.ac.kr/museum.do",
+"gpsX": "127.87256114656893",
+"gpsY": "36.96996878632528"
+},
+{
+"seq": "270",
+"culName": "동국대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-2260-3722",
+"culHomeUrl": "https://dgumuseum.dongguk.edu/",
+"gpsX": "127.00235975315202",
+"gpsY": "37.5582576318668"
+},
+{
+"seq": "1904",
+"culName": "영집궁시박물관",
+"culGrpName": "박물관",
+"culTel": "031-944-6800",
+"culHomeUrl": "http://www.arrow.or.kr/",
+"gpsX": "126.71135830901669",
+"gpsY": "37.78492400347018"
+},
+{
+"seq": "5081",
+"culName": "성북선잠박물관",
+"culGrpName": "박물관",
+"culTel": "02-744-0025",
+"culHomeUrl": "http://museum.sb.go.kr/",
+"gpsX": "126.99821095740796",
+"gpsY": "37.59322523999696"
+},
+{
+"seq": "273",
+"culName": "동덕여자대학교 박물관",
+"culGrpName": "박물관",
+"culTel": "02-940-4231~2",
+"culHomeUrl": "https://map.naver.com/v5/search/%EB%8F%99%EB%8D%95%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90%20%EB%B0%95%EB%AC%BC%EA%B4%80/place/21634517?c=14141316.9689511,4524032.9718272,14,0,0,0,dh&entry=plt&placePath=%3Fentry%253Dbmp",
+"gpsX": "127.04278331628983",
+"gpsY": "37.60658369785532"
+},
+{
+"seq": "1398",
+"culName": "우석헌자연사박물관",
+"culGrpName": "박물관",
+"culTel": "031-572-9555",
+"culHomeUrl": "http://www.geomuseum.org/",
+"gpsX": "127.16107540542521",
+"gpsY": "37.69786812807034"
+},
+{
+"seq": "195",
+"culName": "성신여자대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-920-7325 ,7715",
+"culHomeUrl": "http://www.sungshin.ac.kr/museum/",
+"gpsX": "127.02126428528257",
+"gpsY": "37.59178175096206"
+},
+{
+"seq": "3934",
+"culName": "벽봉한국장신구박물관",
+"culGrpName": "박물관",
+"culTel": "031-949-0848",
+"culHomeUrl": "https://bkjm.modoo.at/",
+"gpsX": "126.70004328148937",
+"gpsY": "37.78766393886195"
+},
+{
+"seq": "284",
+"culName": "덕성여자대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-901-8131~3",
+"culHomeUrl": "http://www.duksung.ac.kr/main.do?isMaster=N&isLogined=N&viewPrefix=%2FWEB-INF%2Fjsp%2Fcms&urlRootPath=&siteResourcePath=%2Fsite%2Fduksung",
+"gpsX": "127.0164251394817",
+"gpsY": "37.64948177332245"
+},
+{
+"seq": "290",
+"culName": "서강대학교 박물관",
+"culGrpName": "박물관",
+"culTel": "02-705-8215",
+"culHomeUrl": "http://sogmuse.sogang.ac.kr/",
+"gpsX": "126.94321258901127",
+"gpsY": "37.55152255681873"
+},
+{
+"seq": "199",
+"culName": "숭실대학교한국기독교박물관",
+"culGrpName": "박물관",
+"culTel": "02-820-0752~3",
+"culHomeUrl": "http://museum.ssu.ac.kr/",
+"gpsX": "126.95520160688156",
+"gpsY": "37.49655305405374"
+},
+{
+"seq": "170",
+"culName": "경찰박물관",
+"culGrpName": "박물관",
+"culTel": "0507-1327-3681",
+"culHomeUrl": "https://www.policemuseum.go.kr/",
+"gpsX": "126.96219170680568",
+"gpsY": "37.57205486234706"
+},
+{
+"seq": "356",
+"culName": "한국가구박물관",
+"culGrpName": "박물관",
+"culTel": "02-745-0181",
+"culHomeUrl": "http://www.kofum.com/",
+"gpsX": "126.99323668951108",
+"gpsY": "37.60003430185269"
+},
+{
+"seq": "3952",
+"culName": "서울약령시한의약박물관",
+"culGrpName": "박물관",
+"culTel": "02-3293-4900",
+"culHomeUrl": "http://museum.ddm.go.kr/",
+"gpsX": "127.03758618921206",
+"gpsY": "37.5805963601885"
+},
+{
+"seq": "233",
+"culName": "한신대학교박물관",
+"culGrpName": "박물관",
+"culTel": "031-379-0114",
+"culHomeUrl": "http://www.hs.ac.kr/hsmuseum/index.do",
+"gpsX": "127.02412571702803",
+"gpsY": "37.19408115046838"
+},
+{
+"seq": "234",
+"culName": "한양대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-2220-1394 ~6",
+"culHomeUrl": "https://museumuf.hanyang.ac.kr/",
+"gpsX": "127.04474292450817",
+"gpsY": "37.55517677662164"
+},
+{
+"seq": "238",
+"culName": "홍익대학교박물관",
+"culGrpName": "박물관",
+"culTel": "02-320-1323",
+"culHomeUrl": "https://museum.hongik.ac.kr/museum/index.do",
+"gpsX": "126.92517842739213",
+"gpsY": "37.55245855420456"
+},
+{
+"seq": "291",
+"culName": "서울교육대학교 교육박물관",
+"culGrpName": "박물관",
+"culTel": "02-3745-2130~1",
+"culHomeUrl": "http://museum.snue.ac.kr/",
+"gpsX": "127.01499359465849",
+"gpsY": "37.48955076068943"
+},
+{
+"seq": "255",
+"culName": "가톨릭대 전례박물관",
+"culGrpName": "박물관",
+"culTel": "02-740-9707",
+"culHomeUrl": "http://museum.catholic.ac.kr/museum/index.do",
+"gpsX": "127.00471552973158",
+"gpsY": "37.58494503830624"
+},
+{
+"seq": "2040",
+"culName": "인천개항박물관",
+"culGrpName": "박물관",
+"culTel": "032-760-7549",
+"culHomeUrl": "https://www.jcf.or.kr/main/space/museum2.jsp",
+"gpsX": "126.62122502701862",
+"gpsY": "37.47292242417759"
+},
+{
+"seq": "5856",
+"culName": "아프리카예술박물관",
+"culGrpName": "박물관",
+"culTel": "031-543-3600",
+"culHomeUrl": "http://amoa.pefl.kr/",
+"gpsX": "127.13931920526329",
+"gpsY": "37.77526657261771"
+},
+{
+"seq": "408",
+"culName": "경기도박물관",
+"culGrpName": "박물관",
+"culTel": "031-288-5300",
+"culHomeUrl": "https://musenet.ggcf.kr/",
+"gpsX": "127.108850118",
+"gpsY": "37.2681694771"
+},
+{
+"seq": "396",
+"culName": "충주박물관",
+"culGrpName": "박물관",
+"culTel": "043-850-3924",
+"culHomeUrl": "https://www.chungju.go.kr/museum/",
+"gpsX": "127.86543709628246",
+"gpsY": "37.01617070505798"
+},
+{
+"seq": "4266",
+"culName": "혜명단청박물관",
+"culGrpName": "박물관",
+"culTel": "032-868-5898",
+"culHomeUrl": "http://cafe.daum.net/TraditionalMuseum",
+"gpsX": "126.62197052880275",
+"gpsY": "37.4719224433203"
+},
+{
+"seq": "3846",
+"culName": "만해기념관",
+"culGrpName": "박물관",
+"culTel": "031-744-3100",
+"culHomeUrl": "http://www.manhae.or.kr/",
+"gpsX": "127.18083204114771",
+"gpsY": "37.47729927504874"
+},
+{
+"seq": "3516",
+"culName": "윤봉길의사 기념관",
+"culGrpName": "박물관",
+"culTel": "02-578-3388",
+"culHomeUrl": "http://www.yunbonggil.or.kr/",
+"gpsX": "127.03664879870217",
+"gpsY": "37.46959317904192"
+},
+{
+"seq": "211",
+"culName": "인하대학교박물관",
+"culGrpName": "박물관",
+"culTel": "032-860-8260",
+"culHomeUrl": "https://museum.inha.ac.kr/museum/index.do",
+"gpsX": "126.65352708363312",
+"gpsY": "37.44996927447639"
+},
+{
+"seq": "6526",
+"culName": "우표박물관",
+"culGrpName": "박물관",
+"culTel": "02-6450-5609",
+"culHomeUrl": "https://stamp.epost.go.kr/kstampworld/",
+"gpsX": "126.982169090151",
+"gpsY": "37.5615987374058"
+},
+{
+"seq": "1515",
+"culName": "춘원당한방박물관",
+"culGrpName": "박물관",
+"culTel": "02-3672-2005",
+"culHomeUrl": "http://www.cwdmuseum.com/",
+"gpsX": "126.99030461797156",
+"gpsY": "37.57152893135518"
+},
+{
+"seq": "2693",
+"culName": "화정박물관",
+"culGrpName": "박물관",
+"culTel": "02-2075-0114",
+"culHomeUrl": "http://www.hjmuseum.org/",
+"gpsX": "126.96592935064622",
+"gpsY": "37.60471923312569"
+},
+{
+"seq": "6787",
+"culName": "영종역사관",
+"culGrpName": "박물관",
+"culTel": "032-746-9901",
+"culHomeUrl": "https://www.jcf.or.kr/main/space/museum7.jsp",
+"gpsX": "126.57770677884645",
+"gpsY": "37.48906278344759"
+},
+{
+"seq": "193",
+"culName": "체신기념관",
+"culGrpName": "박물관",
+"culTel": "02-734-8369",
+"culHomeUrl": "http://blog.naver.com/kpostbank/220991476622",
+"gpsX": "126.98255556394837",
+"gpsY": "37.57441122448786"
+},
+{
+"seq": "2710",
+"culName": "한향림옹기박물관",
+"culGrpName": "박물관",
+"culTel": "070-4161-7271",
+"culHomeUrl": "https://onggimuseum.modoo.at/",
+"gpsX": "126.70091672431458",
+"gpsY": "37.78995234222604"
+},
+{
+"seq": "4192",
+"culName": "중남미문화원병설박물관",
+"culGrpName": "박물관",
+"culTel": "031-962-7171",
+"culHomeUrl": "http://www.latina.or.kr/",
+"gpsX": "126.895364646",
+"gpsY": "37.7039907735"
+},
+{
+"seq": "4175",
+"culName": "인도박물관",
+"culGrpName": "박물관",
+"culTel": "02-585-2185",
+"culHomeUrl": "https://www.facebook.com/indiam2011",
+"gpsX": "127.019194024",
+"gpsY": "37.4840963508"
+},
+{
+"seq": "4041",
+"culName": "녹청자박물관",
+"culGrpName": "박물관",
+"culTel": "032-560-2932",
+"culHomeUrl": "http://www.nokcheongja.or.kr/",
+"gpsX": "126.656271344",
+"gpsY": "37.5582006038"
+},
+{
+"seq": "3381",
+"culName": "남양주 코코몽팜빌리지",
+"culGrpName": "박물관",
+"culTel": "031-560-1471~2",
+"culHomeUrl": "http://www.organicmuseum.or.kr/",
+"gpsX": "127.33701004124251",
+"gpsY": "37.59628500947736"
+},
+{
+"seq": "3384",
+"culName": "양주회암사지박물관",
+"culGrpName": "박물관",
+"culTel": "031-8082-4170~8",
+"culHomeUrl": "https://www.yangju.go.kr/museum/index.do",
+"gpsX": "127.1029577168903",
+"gpsY": "37.84116852811132"
+},
+{
+"seq": "7371",
+"culName": "계양산성박물관",
+"culGrpName": "박물관",
+"culTel": "032-450-8317",
+"culHomeUrl": "https://museum.gyeyang.go.kr/",
+"gpsX": "126.7270396528596",
+"gpsY": "37.54801496443805"
+},
+{
+"seq": "4283",
+"culName": "박을복자수박물관",
+"culGrpName": "박물관",
+"culTel": "02-990-7000",
+"culHomeUrl": "https://embromuseum.com/",
+"gpsX": "127.00848785311948",
+"gpsY": "37.65380732942616"
+},
+{
+"seq": "6158",
+"culName": "영훈뮤지엄",
+"culGrpName": "박물관",
+"culTel": "032-466-3181",
+"culHomeUrl": "https://younghunmuseum.com/",
+"gpsX": "126.76721140563407",
+"gpsY": "37.45061052951461"
+},
+{
+"seq": "6159",
+"culName": "한국전통음식박물관",
+"culGrpName": "박물관",
+"culTel": "032-466-3182",
+"culHomeUrl": "https://blog.naver.com/kfoodmuseum",
+"gpsX": "126.767081895966",
+"gpsY": "37.4504629589262"
+},
+{
+"seq": "6706",
+"culName": "노원천문우주과학관",
+"culGrpName": "박물관",
+"culTel": "02-971-6232",
+"culHomeUrl": "https://www.nowoncosmos.or.kr/",
+"gpsX": "127.06521698728083",
+"gpsY": "37.64074336719742"
+},
+{
+"seq": "4717",
+"culName": "국궁전시관",
+"culGrpName": "박물관",
+"culTel": "02-722-1600",
+"culHomeUrl": "https://www.jfac.or.kr/site/main/content/kbow01",
+"gpsX": "126.96394572",
+"gpsY": "37.577919084"
+},
+{
+"seq": "4220",
+"culName": "피규어뮤지엄W",
+"culGrpName": "박물관",
+"culTel": "02-512-8865",
+"culHomeUrl": "http://www.figuremuseumw.co.kr/index.php",
+"gpsX": "127.0403868859212",
+"gpsY": "37.52578547849267"
+},
+{
+"seq": "4223",
+"culName": "한국근현대사박물관",
+"culGrpName": "박물관",
+"culTel": "031-957-1125",
+"culHomeUrl": "http://www.kmhm.or.kr/",
+"gpsX": "126.69527064965656",
+"gpsY": "37.79084108562736"
+},
+{
+"seq": "3389",
+"culName": "강원특별자치도산림박물관",
+"culGrpName": "박물관",
+"culTel": "033-248-6685",
+"culHomeUrl": "http://www.gwpa.kr/",
+"gpsX": "127.7251502996074",
+"gpsY": "37.92264584386447"
+},
+{
+"seq": "3388",
+"culName": "자유수호평화박물관",
+"culGrpName": "박물관",
+"culTel": "031-860-3330~3",
+"culHomeUrl": "https://www.ddc.go.kr/museum/index.do",
+"gpsX": "127.06609140099891",
+"gpsY": "37.94250410741314"
+},
+{
+"seq": "4346",
+"culName": "양평친환경농업박물관",
+"culGrpName": "박물관",
+"culTel": "031-775-8022",
+"culHomeUrl": "https://www.yp21.go.kr/museumhub/contents.do?key=992",
+"gpsX": "127.58105922075961",
+"gpsY": "37.54762202176932"
+},
+{
+"seq": "3353",
+"culName": "세미원연꽃박물관",
+"culGrpName": "박물관",
+"culTel": "031-775-1834",
+"culHomeUrl": "http://www.semiwon.or.kr/",
+"gpsX": "127.32411583238681",
+"gpsY": "37.54086507145235"
+},
+{
+"seq": "187",
+"culName": "산림박물관(국립수목원)",
+"culGrpName": "박물관",
+"culTel": "031-540-2000",
+"culHomeUrl": "https://kna.forest.go.kr/kfsweb/kfi/kfs/cms/cmsView.do?mn=UKNA_01_05&cmsId=FC_003171",
+"gpsX": "127.16889194497831",
+"gpsY": "37.75957364524781"
+},
+{
+"seq": "213",
+"culName": "아주대학교박물관",
+"culGrpName": "박물관",
+"culTel": "031-219-2907~8",
+"culHomeUrl": "https://museum.ajou.ac.kr/museum/index.do",
+"gpsX": "127.047329444719",
+"gpsY": "37.28225051755941"
+},
+{
+"seq": "3318",
+"culName": "부천활박물관",
+"culGrpName": "박물관",
+"culTel": "032-614-2678~9",
+"culHomeUrl": "https://www.bcmuseum.or.kr/ko/pages/intro?tab=tab2",
+"gpsX": "126.799023923",
+"gpsY": "37.5025669833"
+},
+{
+"seq": "4170",
+"culName": "이화박물관",
+"culGrpName": "박물관",
+"culTel": "02-2175-1964",
+"culHomeUrl": "http://www.ewhamuseum.com/",
+"gpsX": "126.97131775946778",
+"gpsY": "37.56617393155116"
+},
+{
+"seq": "3962",
+"culName": "쇳대박물관",
+"culGrpName": "박물관",
+"culTel": "02-755-6494",
+"culHomeUrl": "http://ehwadong.com/",
+"gpsX": "127.00460765555138",
+"gpsY": "37.57980036953935"
+},
+{
+"seq": "3963",
+"culName": "쉼박물관",
+"culGrpName": "박물관",
+"culTel": "02-396-9277",
+"culHomeUrl": "http://museeshuim.com/",
+"gpsX": "126.955677842",
+"gpsY": "37.5995040492"
+},
+{
+"seq": "3964",
+"culName": "신문박물관",
+"culGrpName": "박물관",
+"culTel": "02-2020-1880",
+"culHomeUrl": "http://presseum.or.kr/",
+"gpsX": "126.97763829088902",
+"gpsY": "37.56987613775093"
+},
+{
+"seq": "933",
+"culName": "왈츠와닥터만커피박물관",
+"culGrpName": "박물관",
+"culTel": "031-576-0020",
+"culHomeUrl": "http://www.wndcof.com",
+"gpsX": "127.33831486232539",
+"gpsY": "37.59186193196634"
+},
+{
+"seq": "4331",
+"culName": "한국색동박물관",
+"culGrpName": "박물관",
+"culTel": "02-765-9286",
+"culHomeUrl": "http://www.saekdongmuseum.com/",
+"gpsX": "126.9920872327509",
+"gpsY": "37.57388066125255"
+},
+{
+"seq": "4811",
+"culName": "경운박물관",
+"culGrpName": "박물관",
+"culTel": "02-3463-1336",
+"culHomeUrl": "http://kwmuseum.org/",
+"gpsX": "127.06606755705306",
+"gpsY": "37.48784835484888"
+},
+{
+"seq": "4246",
+"culName": "한익환서울아트박물관",
+"culGrpName": "박물관",
+"culTel": "02-796-0100",
+"culHomeUrl": "http://blog.daum.net/hansam2012",
+"gpsX": "127.00498978343632",
+"gpsY": "37.53802111780643"
+},
+{
+"seq": "363",
+"culName": "한국잡지박물관",
+"culGrpName": "박물관",
+"culTel": "02-360-0041",
+"culHomeUrl": "http://korean.visitseoul.net/attractions/%ED%95%9C%EA%B5%AD%EC%9E%A1%EC%A7%80%EB%B0%95%EB%AC%BC%EA%B4%80_/1758",
+"gpsX": "126.93029304456431",
+"gpsY": "37.51969004611076"
+},
+{
+"seq": "3350",
+"culName": "하남역사박물관",
+"culGrpName": "박물관",
+"culTel": "031-790-7990",
+"culHomeUrl": "https://www.hnart.or.kr/museum/index.do",
+"gpsX": "127.20608369133384",
+"gpsY": "37.5454548377358"
+},
+{
+"seq": "3351",
+"culName": "의왕향토사료관",
+"culGrpName": "박물관",
+"culTel": "031-345-3641~4",
+"culHomeUrl": "https://www.uiwang.go.kr/culture/UWTOURSEE0401",
+"gpsX": "126.969511732",
+"gpsY": "37.3422483"
+},
+{
+"seq": "3352",
+"culName": "여주박물관",
+"culGrpName": "박물관",
+"culTel": "031-887-3583",
+"culHomeUrl": "https://www.yeoju.go.kr/main/museum",
+"gpsX": "127.65337817",
+"gpsY": "37.2996534995"
+},
+{
+"seq": "4204",
+"culName": "코리아나화장박물관",
+"culGrpName": "박물관",
+"culTel": "02-547-9177",
+"culHomeUrl": "http://www.spacec.co.kr/museum/museum1",
+"gpsX": "127.03280652294131",
+"gpsY": "37.52406916555441"
+},
+{
+"seq": "353",
+"culName": "김치박물관",
+"culGrpName": "박물관",
+"culTel": "062-613-8222",
+"culHomeUrl": "http://www.kimchimuseum.co.kr/",
+"gpsX": "126.98512543903298",
+"gpsY": "37.57346327922807"
+},
+{
+"seq": "366",
+"culName": "호림박물관 신림본관",
+"culGrpName": "박물관",
+"culTel": "02-858-2500, 3874",
+"culHomeUrl": "http://www.horimmuseum.org/",
+"gpsX": "126.91816388423678",
+"gpsY": "37.48077908483518"
+},
+{
+"seq": "3856",
+"culName": "명인박물관",
+"culGrpName": "박물관",
+"culTel": "02-766-0272",
+"culHomeUrl": "http://gomuseum.seoul.go.kr/web/museum/museumView.do?menuCd=MN00000014&museumId=101",
+"gpsX": "126.985187504",
+"gpsY": "37.5801653336"
+},
+{
+"seq": "3857",
+"culName": "목아박물관",
+"culGrpName": "박물관",
+"culTel": "031-885-9952~4",
+"culHomeUrl": "http://www.moka.or.kr/main/main.php",
+"gpsX": "127.68807660097247",
+"gpsY": "37.28858334034291"
+},
+{
+"seq": "208",
+"culName": "육군사관학교육군박물관",
+"culGrpName": "박물관",
+"culTel": "02-2197-6453",
+"culHomeUrl": "http://museum.kma.ac.kr/",
+"gpsX": "127.10043868578866",
+"gpsY": "37.62298273849094"
+},
+{
+"seq": "4039",
+"culName": "인천검단선사박물관",
+"culGrpName": "박물관",
+"culTel": "032-440-6790",
+"culHomeUrl": "https://www.incheon.go.kr/museum/MU030101",
+"gpsX": "126.69868443",
+"gpsY": "37.5944462097"
+},
+{
+"seq": "3858",
+"culName": "테지움서울",
+"culGrpName": "박물관",
+"culTel": "1877-0279",
+"culHomeUrl": "http://teseum.net/default/",
+"gpsX": "127.01534403896098",
+"gpsY": "37.57197882988799"
+},
+{
+"seq": "272",
+"culName": "동남보건대학박물관",
+"culGrpName": "박물관",
+"culTel": "054-770-2462",
+"culHomeUrl": "https://www.dongnam.ac.kr/main/430/subview.do",
+"gpsX": "126.98765819728115",
+"gpsY": "37.29885871065871"
+},
+{
+"seq": "3931",
+"culName": "범패민속문화박물관",
+"culGrpName": "박물관",
+"culTel": "032-886-0029",
+"culHomeUrl": "http://www.inmuseum.or.kr/kor/museum/index.php?m_code=MUSEUM1542071281",
+"gpsX": "126.65122611175751",
+"gpsY": "37.46481788011584"
+},
+{
+"seq": "6135",
+"culName": "북촌생활사박물관",
+"culGrpName": "박물관",
+"culTel": "02-736-3957",
+"culHomeUrl": "http://cafe.daum.net/namu3579",
+"gpsX": "126.982996796521",
+"gpsY": "37.5844954835796"
+},
+{
+"seq": "242",
+"culName": "강원대학교중앙박물관",
+"culGrpName": "박물관",
+"culTel": "033-250-8077",
+"culHomeUrl": "https://museum.kangwon.ac.kr/",
+"gpsX": "127.74402963567155",
+"gpsY": "37.86955350848771"
+},
+{
+"seq": "3758",
+"culName": "가회민화박물관",
+"culGrpName": "박물관",
+"culTel": "02-741-0466",
+"culHomeUrl": "https://www.gahoemuseum.org/",
+"gpsX": "126.98522573129311",
+"gpsY": "37.58150241316159"
+},
+{
+"seq": "4217",
+"culName": "프라움악기박물관",
+"culGrpName": "박물관",
+"culTel": "031-521-0441",
+"culHomeUrl": "http://www.praum.or.kr/index.jspx",
+"gpsX": "127.22707085968713",
+"gpsY": "37.56849534661688"
+},
+{
+"seq": "2659",
+"culName": "국립국악박물관",
+"culGrpName": "박물관",
+"culTel": "02-580-3130",
+"culHomeUrl": "http://www.gugak.go.kr/site/homepage/menu/viewMenu?menuid=001013003002",
+"gpsX": "127.0095758069275",
+"gpsY": "37.47741023249863"
+},
+{
+"seq": "210",
+"culName": "이화여자대학교자연사박물관",
+"culGrpName": "박물관",
+"culTel": "02-3277-4700",
+"culHomeUrl": "http://nhm.ewha.ac.kr/index.jsp",
+"gpsX": "126.94820834542728",
+"gpsY": "37.56054383835075"
+},
+{
+"seq": "4135",
+"culName": "여성생활사박물관",
+"culGrpName": "박물관",
+"culTel": "031-882-8100",
+"culHomeUrl": "https://blog.naver.com/womanlifemuseum2001",
+"gpsX": "127.70823679077077",
+"gpsY": "37.24341100593077"
+},
+{
+"seq": "4140",
+"culName": "열화당책박물관",
+"culGrpName": "박물관",
+"culTel": "031-955-7020",
+"culHomeUrl": "http://yhdbookmuseum.com/",
+"gpsX": "126.684676143",
+"gpsY": "37.7089673477"
+},
+{
+"seq": "3954",
+"culName": "설민민화박물관",
+"culGrpName": "박물관",
+"culTel": "031-336-1541",
+"culHomeUrl": "http://blog.naver.com/kyhbest8",
+"gpsX": "127.27705065906692",
+"gpsY": "37.1892972149254"
+},
+{
+"seq": "3957",
+"culName": "세계골프역사박물관",
+"culGrpName": "박물관",
+"culTel": "02-2192-3005",
+"culHomeUrl": "http://korean.visitkorea.or.kr/kor/bz15/where/where_tour.jsp?cid=1911506",
+"gpsX": "127.062002422",
+"gpsY": "37.5080952687"
+},
+{
+"seq": "2831",
+"culName": "청계천박물관",
+"culGrpName": "박물관",
+"culTel": "02-2286-3410",
+"culHomeUrl": "https://museum.seoul.go.kr/cgcm/index.do",
+"gpsX": "127.035034559456",
+"gpsY": "37.5712628423746"
+},
+{
+"seq": "6301",
+"culName": "국립한글박물관",
+"culGrpName": "박물관",
+"culTel": "02-2124-6200",
+"culHomeUrl": "www.hangeul.go.kr",
+"gpsX": "126.980486330158",
+"gpsY": "37.5210687976885"
+},
+{
+"seq": "2369",
+"culName": "전곡선사박물관",
+"culGrpName": "박물관",
+"culTel": "031-830-5600",
+"culHomeUrl": "http://jgpm.ggcf.kr/",
+"gpsX": "127.064075231723",
+"gpsY": "38.01158650388957"
+},
+{
+"seq": "3797",
+"culName": "단국대학교 석주선기념박물관",
+"culGrpName": "박물관",
+"culTel": "031-8005-2389",
+"culHomeUrl": "http://museum.dankook.ac.kr/web/museum",
+"gpsX": "127.132537742",
+"gpsY": "37.3211947738"
+},
+{
+"seq": "192",
+"culName": "철도박물관",
+"culGrpName": "박물관",
+"culTel": "031-461-3610",
+"culHomeUrl": "https://www.railroadmuseum.co.kr/",
+"gpsX": "126.95130532115859",
+"gpsY": "37.31411288010279"
+},
+{
+"seq": "3788",
+"culName": "국립중앙박물관 어린이박물관",
+"culGrpName": "박물관",
+"culTel": "02-2077-9647",
+"culHomeUrl": "https://www.museum.go.kr/site/child/home",
+"gpsX": "126.98021423387193",
+"gpsY": "37.52421622498187"
+},
+{
+"seq": "3842",
+"culName": "떡박물관",
+"culGrpName": "박물관",
+"culTel": "02-741-5447",
+"culHomeUrl": "http://www.tkmuseum.or.kr/",
+"gpsX": "126.99062680905836",
+"gpsY": "37.57489867839141"
+},
+{
+"seq": "3843",
+"culName": "소래역사관",
+"culGrpName": "박물관",
+"culTel": "032-460-0590",
+"culHomeUrl": "http://museum.namdongcmc.co.kr/",
+"gpsX": "126.73749072469401",
+"gpsY": "37.39819025976956"
+},
+{
+"seq": "4199",
+"culName": "초전섬유퀼트박물관",
+"culGrpName": "박물관",
+"culTel": "02-753-4075",
+"culHomeUrl": "http://www.chojunmuseum.org/museum/index1.htm",
+"gpsX": "126.98481729571704",
+"gpsY": "37.55790303785197"
+},
+{
+"seq": "3796",
+"culName": "김포다도박물관",
+"culGrpName": "박물관",
+"culTel": "031-998-1000",
+"culHomeUrl": "https://kimpodadomuseum.modoo.at/",
+"gpsX": "126.57442750315884",
+"gpsY": "37.73752393912436"
+},
+{
+"seq": "4037",
+"culName": "부평역사박물관",
+"culGrpName": "박물관",
+"culTel": "032-515-6471",
+"culHomeUrl": "https://portal.icbp.go.kr/bphm/",
+"gpsX": "126.737906523",
+"gpsY": "37.51214198"
+},
+{
+"seq": "4038",
+"culName": "한국이민사박물관",
+"culGrpName": "박물관",
+"culTel": "032-515-6471",
+"culHomeUrl": "https://www.incheon.go.kr/museum/MU040101",
+"gpsX": "126.73796287161916",
+"gpsY": "37.51220067017035"
+},
+{
+"seq": "1686",
+"culName": "유금와당박물관",
+"culGrpName": "박물관",
+"culTel": "02-394-3451",
+"culHomeUrl": "http://www.yoogeum.org/",
+"gpsX": "126.96262798555651",
+"gpsY": "37.59377344700594"
+},
+{
+"seq": "4040",
+"culName": "강화역사박물관",
+"culGrpName": "박물관",
+"culTel": "032-934-7887",
+"culHomeUrl": "http://www.ganghwa.go.kr/open_content/museum_history/",
+"gpsX": "126.4355540335414",
+"gpsY": "37.77383489749396"
+},
+{
+"seq": "3763",
+"culName": "강화자연사박물관",
+"culGrpName": "박물관",
+"culTel": "032-930-7090",
+"culHomeUrl": "http://www.ganghwa.go.kr/open_content/museum_natural/",
+"gpsX": "126.434721356",
+"gpsY": "37.7745967161"
+},
+{
+"seq": "4291",
+"culName": "돌석도예박물관",
+"culGrpName": "박물관",
+"culTel": "031-464-7734",
+"culHomeUrl": "https://map.naver.com/v5/entry/place/13024525?c=14126488.9909667,4492075.7415544,15,0,0,0,dh&isCorrectAnswer=true",
+"gpsX": "126.90460978894798",
+"gpsY": "37.37913200539059"
+},
+{
+"seq": "4300",
+"culName": "부천시립박물관",
+"culGrpName": "박물관",
+"culTel": "032-684-9057",
+"culHomeUrl": "https://www.bcmuseum.or.kr/ko",
+"gpsX": "126.80176291635816",
+"gpsY": "37.5137350444611"
+},
+{
+"seq": "6236",
+"culName": "외할머니의 부엌박물관",
+"culGrpName": "박물관",
+"culTel": "0507-1309-1993",
+"culHomeUrl": "https://m.blog.naver.com/PostList.nhn?blogId=kimhs0891",
+"gpsX": "126.538977360249",
+"gpsY": "37.6499757210276"
+},
+{
+"seq": "6335",
+"culName": "인천광역시립박물관",
+"culGrpName": "박물관",
+"culTel": "032-440-6750",
+"culHomeUrl": "https://www.incheon.go.kr/museum/index",
+"gpsX": "126.653179783488",
+"gpsY": "37.4207092537534"
+},
+{
+"seq": "4029",
+"culName": "은평역사한옥박물관",
+"culGrpName": "박물관",
+"culTel": "02-351-8523~4",
+"culHomeUrl": "http://museum.ep.go.kr/",
+"gpsX": "126.93800114973743",
+"gpsY": "37.64033064935363"
+},
+{
+"seq": "4036",
+"culName": "수도국산달동네박물관",
+"culGrpName": "박물관",
+"culTel": "032-770-6130",
+"culHomeUrl": "http://www.icdonggu.go.kr/open_content/schedule.do?act=list&schy=2016&schm=9&schd=28&code=E&dept=&seq=5687",
+"gpsX": "126.63916625094751",
+"gpsY": "37.47752639818689"
+},
+{
+"seq": "3311",
+"culName": "수원광교박물관",
+"culGrpName": "박물관",
+"culTel": "031-228-4175",
+"culHomeUrl": "https://smuseum.suwon.go.kr/gg/main/view",
+"gpsX": "127.05141829887121",
+"gpsY": "37.2964379112746"
+},
+{
+"seq": "3313",
+"culName": "수원화성박물관",
+"culGrpName": "박물관",
+"culTel": "031-228-4242",
+"culHomeUrl": "http://hsmuseum.suwon.go.kr/",
+"gpsX": "127.01901760097013",
+"gpsY": "37.28273825518553"
+},
+{
+"seq": "4954",
+"culName": "쎈토이박물관",
+"culGrpName": "박물관",
+"culTel": "031-885-3750",
+"culHomeUrl": "https://www.instagram.com/ssentoy100",
+"gpsX": "127.61575542",
+"gpsY": "37.2446511083"
+},
+{
+"seq": "4259",
+"culName": "헤이리화폐박물관",
+"culGrpName": "박물관",
+"culTel": "031-949-6592",
+"culHomeUrl": "https://cafe.naver.com/currencymuseum/52",
+"gpsX": "126.69726612029444",
+"gpsY": "37.79080118183759"
+},
+{
+"seq": "5664",
+"culName": "백범김구기념관",
+"culGrpName": "박물관",
+"culTel": "02-799-3400",
+"culHomeUrl": "http://www.kimkoomuseum.org",
+"gpsX": "126.95946722664597",
+"gpsY": "37.54451047539399"
+},
+{
+"seq": "3330",
+"culName": "자연생태박물관",
+"culGrpName": "박물관",
+"culTel": "032-320-3000",
+"culHomeUrl": "http://ecopark.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=149002001",
+"gpsX": "126.81653419194018",
+"gpsY": "37.50486600706241"
+},
+{
+"seq": "3314",
+"culName": "판교박물관",
+"culGrpName": "박물관",
+"culTel": "031-729-4535 ~ 7",
+"culHomeUrl": "http://www.pangyomuseum.go.kr/design/index.asp",
+"gpsX": "127.0955366159151",
+"gpsY": "37.40108305002379"
+},
+{
+"seq": "4281",
+"culName": "잔아문학박물관",
+"culGrpName": "박물관",
+"culTel": "031-771-8577",
+"culHomeUrl": "http://janamuseum.com/",
+"gpsX": "127.35452967707693",
+"gpsY": "37.59675625668375"
+},
+{
+"seq": "4273",
+"culName": "윤동주문학관",
+"culGrpName": "박물관",
+"culTel": "02-2148-4175",
+"culHomeUrl": "https://www.jfac.or.kr/site/main/content/yoondj01",
+"gpsX": "126.9670617336735",
+"gpsY": "37.59209441774221"
+},
+{
+"seq": "3503",
+"culName": "향토민속자료전시관",
+"culGrpName": "박물관",
+"culTel": "043-871-5931",
+"culHomeUrl": "https://map.naver.com/v5/entry/place/20027291?c=14214098.8482778,4429536.0360737,15,0,0,0,dh",
+"gpsX": "127.69159735074264",
+"gpsY": "36.93129518498793"
+},
+{
+"seq": "7410",
+"culName": "아해한국전통문화어린이박물관",
+"culGrpName": "박물관",
+"culTel": "02-3418-5501",
+"culHomeUrl": "http://www.ahaemuseum.org/",
+"gpsX": "127.0299744386",
+"gpsY": "37.4576296257806"
+},
+{
+"seq": "6535",
+"culName": "e스포츠 명예의 전당",
+"culGrpName": "박물관",
+"culTel": "070-4225-0975",
+"culHomeUrl": "http://esportshistory.kr/",
+"gpsX": "126.88996569528824",
+"gpsY": "37.57572173405217"
+},
+{
+"seq": "6462",
+"culName": "서울생활사박물관",
+"culGrpName": "박물관",
+"culTel": "02-3399-2900",
+"culHomeUrl": "https://museum.seoul.go.kr/sulm/index.do",
+"gpsX": "127.0769339228722",
+"gpsY": "37.62016679911242"
+},
+{
+"seq": "4298",
+"culName": "조병화문학관",
+"culGrpName": "박물관",
+"culTel": "031-674-0307, 02-762-0658",
+"culHomeUrl": "http://www.poetcho.com/",
+"gpsX": "127.221626884",
+"gpsY": "37.1120796846"
+},
+{
+"seq": "7433",
+"culName": "애니메이션박물관",
+"culGrpName": "박물관",
+"culTel": "033-245-6470",
+"culHomeUrl": "https://www.gica.or.kr/Ani/index",
+"gpsX": "127.69192476486958",
+"gpsY": "37.89302159155976"
+},
+{
+"seq": "3917",
+"culName": "여주곤충박물관",
+"culGrpName": "박물관",
+"culTel": "031-885-1400",
+"culHomeUrl": "https://www.xn--699a3bx02d1ya237aooepxj.kr/",
+"gpsX": "127.658415434",
+"gpsY": "37.278711052"
+},
+{
+"seq": "6459",
+"culName": "한독의약박물관",
+"culGrpName": "박물관",
+"culTel": "043-530-1004~5",
+"culHomeUrl": "https://www.handokmuseum.com/",
+"gpsX": "127.46530875604977",
+"gpsY": "36.97056029391663"
+},
+{
+"seq": "3815",
+"culName": "두루뫼박물관",
+"culGrpName": "박물관",
+"culTel": "031-958-6101~2",
+"culHomeUrl": "http://www.durumea.org/",
+"gpsX": "126.89598124332834",
+"gpsY": "37.85649054251581"
+},
+{
+"seq": "3355",
+"culName": "양평곤충박물관",
+"culGrpName": "박물관",
+"culTel": "031-775-8022",
+"culHomeUrl": "http://www.yim.go.kr/page/museum2_con11.asp",
+"gpsX": "127.449187085",
+"gpsY": "37.50920003"
+},
+{
+"seq": "4043",
+"culName": "짜장면박물관",
+"culGrpName": "박물관",
+"culTel": "032-773-9812",
+"culHomeUrl": "https://www.jcf.or.kr/main/space/museum4.jsp",
+"gpsX": "126.61819119571872",
+"gpsY": "37.474847567963"
+},
+{
+"seq": "5962",
+"culName": "경기도자박물관",
+"culGrpName": "박물관",
+"culTel": "031-799-1500",
+"culHomeUrl": "https://kocef.org/html/?menuid=kcf010201",
+"gpsX": "127.33477864468391",
+"gpsY": "37.3502806349598"
+},
+{
+"seq": "7405",
+"culName": "미호박물관",
+"culGrpName": "박물관",
+"culTel": "031-566-7377",
+"culHomeUrl": "https://blog.naver.com/mihonhm",
+"gpsX": "127.180637594611",
+"gpsY": "37.5926959981624"
+},
+{
+"seq": "4150",
+"culName": "예아리박물관",
+"culGrpName": "박물관",
+"culTel": "031-323-7277",
+"culHomeUrl": "http://yearee.com/default/",
+"gpsX": "127.364262874",
+"gpsY": "37.1413252323"
+},
+{
+"seq": "5925",
+"culName": "고양 어린이박물관",
+"culGrpName": "박물관",
+"culTel": "031-839-0300",
+"culHomeUrl": "http://www.goyangcm.or.kr/Main/",
+"gpsX": "126.83094408232536",
+"gpsY": "37.62947707389824"
+},
+{
+"seq": "2575",
+"culName": "수원박물관",
+"culGrpName": "박물관",
+"culTel": "031-228-4150",
+"culHomeUrl": "http://swmuseum.suwon.go.kr/index.jsp",
+"gpsX": "127.0354148508483",
+"gpsY": "37.29776830620562"
+},
+{
+"seq": "4147",
+"culName": "예당국악박물관",
+"culGrpName": "박물관",
+"culTel": "031-558-4825",
+"culHomeUrl": "http://club.cyworld.com/ydkukak",
+"gpsX": "127.168379997",
+"gpsY": "37.5899642959"
+},
+{
+"seq": "4262",
+"culName": "혜곡최순우기념관",
+"culGrpName": "박물관",
+"culTel": "02-3675-3401 ~2",
+"culHomeUrl": "http://choisunu.com/",
+"gpsX": "127.000325536381",
+"gpsY": "37.59289639106672"
+},
+{
+"seq": "2567",
+"culName": "한성백제박물관",
+"culGrpName": "박물관",
+"culTel": "02-2152-5800",
+"culHomeUrl": "http://baekjemuseum.seoul.go.kr/",
+"gpsX": "127.12090075128518",
+"gpsY": "37.51546132682412"
+},
+{
+"seq": "3795",
+"culName": "근현대디자인박물관",
+"culGrpName": "박물관",
+"culTel": "070-7010-4346~7",
+"culHomeUrl": "http://www.designmuseum.or.kr/sub/main.asp",
+"gpsX": "126.92983456971027",
+"gpsY": "37.55326330097972"
+},
+{
+"seq": "4189",
+"culName": "종이나라박물관",
+"culGrpName": "박물관",
+"culTel": "02-2279-7901",
+"culHomeUrl": "http://papermuseum.jongienara.co.kr/",
+"gpsX": "127.006152449",
+"gpsY": "37.5596486347"
+},
+{
+"seq": "3907",
+"culName": "안양박물관",
+"culGrpName": "박물관",
+"culTel": "031-687-0909",
+"culHomeUrl": "https://ayac.or.kr/museum/main/view",
+"gpsX": "126.91828545406256",
+"gpsY": "37.41841326082638"
+},
+{
+"seq": "4302",
+"culName": "둘리뮤지엄",
+"culGrpName": "박물관",
+"culTel": "02-990-2200",
+"culHomeUrl": "http://www.doolymuseum.or.kr/",
+"gpsX": "127.02762750651215",
+"gpsY": "37.65242589615426"
+},
+{
+"seq": "4304",
+"culName": "컴팩스마트시티",
+"culGrpName": "박물관",
+"culTel": "032-850-6000",
+"culHomeUrl": "http://compact.incheon.go.kr/index.do",
+"gpsX": "126.63583234264918",
+"gpsY": "37.39273776939079"
+},
+{
+"seq": "3346",
+"culName": "화성시역사박물관",
+"culGrpName": "박물관",
+"culTel": "031-5189-3797",
+"culHomeUrl": "http://hsmuseum.hscity.go.kr/",
+"gpsX": "126.92800781154132",
+"gpsY": "37.13260737106933"
+},
+{
+"seq": "6448",
+"culName": "한생연 융합교육과학관",
+"culGrpName": "박물관",
+"culTel": "1566-5071",
+"culHomeUrl": "http://www.hlsi.co.kr/main/main.php",
+"gpsX": "126.99669383552555",
+"gpsY": "37.58944104020445"
+},
+{
+"seq": "8073",
+"culName": "서울공예박물관",
+"culGrpName": "박물관",
+"culTel": "02-6450-7021",
+"culHomeUrl": "https://craftmuseum.seoul.go.kr/main",
+"gpsX": "126.98352860938915",
+"gpsY": "37.57664583078057"
+},
+{
+"seq": "8107",
+"culName": "인천도시역사관",
+"culGrpName": "박물관",
+"culTel": "032-850-6000",
+"culHomeUrl": "https://www.incheon.go.kr/museum/MU050102",
+"gpsX": "126.635889346901",
+"gpsY": "37.3928128194922"
+},
+{
+"seq": "8092",
+"culName": "한양도성박물관",
+"culGrpName": "박물관",
+"culTel": "02-724-0243",
+"culHomeUrl": "https://museum.seoul.go.kr/scwm/NR_index.do",
+"gpsX": "127.00850695695985",
+"gpsY": "37.57285348574293"
+},
+{
+"seq": "3358",
+"culName": "몽양기념관",
+"culGrpName": "박물관",
+"culTel": "031-775-5600",
+"culHomeUrl": "https://www.yp21.go.kr/museumhub/contents.do?key=954#n",
+"gpsX": "127.37352781722372",
+"gpsY": "37.53046578031456"
+},
+{
+"seq": "344",
+"culName": "삼성화재교통박물관",
+"culGrpName": "박물관",
+"culTel": "031-320-9900",
+"culHomeUrl": "http://www.stm.or.kr/",
+"gpsX": "127.21695148928633",
+"gpsY": "37.30036797413658"
+},
+{
+"seq": "5988",
+"culName": "김포독립운동기념관",
+"culGrpName": "박물관",
+"culTel": "031-996-6270",
+"culHomeUrl": "http://1931gimpo.fgy.or.kr/",
+"gpsX": "126.62963108662315",
+"gpsY": "37.65335236373394"
+},
+{
+"seq": "6624",
+"culName": "근현대사기념관",
+"culGrpName": "박물관",
+"culTel": "02-903-7580",
+"culHomeUrl": "http://mhmh.or.kr/",
+"gpsX": "127.00282133723923",
+"gpsY": "37.64343728228855"
+},
+{
+"seq": "4239",
+"culName": "한국현대의상박물관",
+"culGrpName": "박물관",
+"culTel": "02-734-7340",
+"culHomeUrl": "https://twitter.com/kmmc_museum",
+"gpsX": "127.00550452875245",
+"gpsY": "37.57548456867523"
+},
+{
+"seq": "4198",
+"culName": "철박물관",
+"culGrpName": "박물관",
+"culTel": "043-883-2321",
+"culHomeUrl": "http://www.ironmuseum.or.kr/main.php",
+"gpsX": "127.64955588343292",
+"gpsY": "37.09089482599723"
+},
+{
+"seq": "4205",
+"culName": "타임앤블레이드박물관",
+"culGrpName": "박물관",
+"culTel": "031-949-5675",
+"culHomeUrl": "http://www.time-blade.com/",
+"gpsX": "126.6979301712106",
+"gpsY": "37.78734095234113"
+},
+{
+"seq": "4212",
+"culName": "여주시립 폰박물관",
+"culGrpName": "박물관",
+"culTel": "031-887-3547",
+"culHomeUrl": "https://www.yeoju.go.kr/phone/index.do",
+"gpsX": "127.66630312345728",
+"gpsY": "37.29365902835018"
+},
+{
+"seq": "7342",
+"culName": "뮤지엄김치간",
+"culGrpName": "박물관",
+"culTel": "02-6002-6456",
+"culHomeUrl": "https://www.kimchikan.com/",
+"gpsX": "126.984903537733",
+"gpsY": "37.5736024547676"
+},
+{
+"seq": "7419",
+"culName": "한국카메라박물관",
+"culGrpName": "박물관",
+"culTel": "02-502-4123",
+"culHomeUrl": "http://www.kcpm.or.kr/",
+"gpsX": "127.005654113116",
+"gpsY": "37.4350791012276"
+},
+{
+"seq": "7329",
+"culName": "국립기상박물관",
+"culGrpName": "박물관",
+"culTel": "070-7850-8493",
+"culHomeUrl": "https://science.kma.go.kr/museum/",
+"gpsX": "126.966264876069",
+"gpsY": "37.5714163900279"
+},
+{
+"seq": "8059",
+"culName": "국립농업박물관",
+"culGrpName": "박물관",
+"culTel": "031-324-9114",
+"culHomeUrl": "https://www.namuk.or.kr/sites/kr/index.do",
+"gpsX": "126.98130540579395",
+"gpsY": "37.27614720047973"
+},
+{
+"seq": "8099",
+"culName": "국회박물관",
+"culGrpName": "박물관",
+"culTel": "02-6788-3664",
+"culHomeUrl": "https://museum.assembly.go.kr/museum/main/main.do",
+"gpsX": "126.91639572579386",
+"gpsY": "37.53290998631666"
+},
+{
+"seq": "6609",
+"culName": "이풀실내정원",
+"culGrpName": "박물관",
+"culTel": "031-437-2525",
+"culHomeUrl": "http://eunicesgarden.com",
+"gpsX": "126.88925893736125",
+"gpsY": "37.31066967837199"
+},
+{
+"seq": "11050",
+"culName": "이호철북콘서트홀",
+"culGrpName": "박물관",
+"culTel": "02-351-8581",
+"culHomeUrl": "https://lbch.kr",
+"gpsX": "126.926499742667",
+"gpsY": "37.6139964990436"
+},
+{
+"seq": "13070",
+"culName": "오페라박물관",
+"culGrpName": "박물관",
+"culTel": "02-504-2501",
+"culHomeUrl": "https://omgwacheon.com/ko",
+"gpsX": "126.979472614045",
+"gpsY": "37.4161908662899"
+},
+{
+"seq": "10837",
+"culName": "국립세계문자박물관",
+"culGrpName": "박물관",
+"culTel": "032-290-2000",
+"culHomeUrl": "https://www.mow.or.kr/kor/",
+"gpsX": "126.63788100289298",
+"gpsY": "37.39470152155725"
+},
+{
+"seq": "11246",
+"culName": "아스카게임박물관",
+"culGrpName": "박물관",
+"culTel": "010-6316-0065",
+"culHomeUrl": "https://retroboyz.modoo.at/",
+"gpsX": "126.695580755449",
+"gpsY": "37.791630766383"
+},
+{
+"seq": "11280",
+"culName": "아트린뮤지엄",
+"culGrpName": "박물관",
+"culTel": "031-946-6428",
+"culHomeUrl": "https://artrin.modoo.at/",
+"gpsX": "126.916473595814",
+"gpsY": "37.7737719224369"
+},
+{
+"seq": "11733",
+"culName": "성서역사박물관",
+"culGrpName": "박물관",
+"culTel": "031-884-0118",
+"culHomeUrl": "https://www.bibleland-museum.co.kr/",
+"gpsX": "127.641617995391",
+"gpsY": "37.2204517444731"
+},
+{
+"seq": "10796",
+"culName": "식민지역사박물관",
+"culGrpName": "박물관",
+"culTel": "0221390427",
+"culHomeUrl": "http://historymuseum.or.kr/",
+"gpsX": "126.96683633939",
+"gpsY": "37.5457847154633"
+},
+{
+"seq": "11431",
+"culName": "고양로봇박물관",
+"culGrpName": "박물관",
+"culTel": "031-962-4500",
+"culHomeUrl": "https://zoo.muv.kr/25",
+"gpsX": "126.855305120568",
+"gpsY": "37.6901320550342"
+},
+{
+"seq": "11539",
+"culName": "목멱박물관",
+"culGrpName": "박물관",
+"culTel": "031-592-0100",
+"culHomeUrl": "",
+"gpsX": "127.25561994125501",
+"gpsY": "37.5426960886332"
+},
+{
+"seq": "11451",
+"culName": "춘천강아지숲박물관",
+"culGrpName": "박물관",
+"culTel": "033-913-1400",
+"culHomeUrl": "https://dforest.co.kr/",
+"gpsX": "127.66202017881901",
+"gpsY": "37.7364350197699"
+},
+{
+"seq": "10988",
+"culName": "박두진문학관",
+"culGrpName": "박물관",
+"culTel": "031-678-2466~9",
+"culHomeUrl": "https://www.anseong.go.kr/tourPortal/munhak/contents.do?mId=0101010000",
+"gpsX": "127.310829939508",
+"gpsY": "37.0349822853468"
+},
+{
+"seq": "10734",
+"culName": "국립대한민국임시정부기념관",
+"culGrpName": "박물관",
+"culTel": "02-772-8708",
+"culHomeUrl": "https://www.nmkpg.go.kr/",
+"gpsX": "126.95441256756187",
+"gpsY": "37.575998471603"
+},
+{
+"seq": "11692",
+"culName": "석담박물관",
+"culGrpName": "박물관",
+"culTel": "0507-1342-6839",
+"culHomeUrl": "https://naver.me/xMjrsvek",
+"gpsX": "127.17421331515099",
+"gpsY": "37.5869761613085"
+},
+{
+"seq": "11700",
+"culName": "춘원당 한의약박물관",
+"culGrpName": "박물관",
+"culTel": "02-3672-2005",
+"culHomeUrl": "https://www.cwdmuseum.com/",
+"gpsX": "126.990242136551",
+"gpsY": "37.5715005448529"
+},
+{
+"seq": "7397",
+"culName": "안산어촌민속박물관",
+"culGrpName": "박물관",
+"culTel": "031-440-8310",
+"culHomeUrl": "https://www.ansanuc.net/museum/index.do",
+"gpsX": "126.64608634210117",
+"gpsY": "37.19251743219681"
+},
+{
+"seq": "6458",
+"culName": "이한열기념관",
+"culGrpName": "박물관",
+"culTel": "02-325-7216",
+"culHomeUrl": "http://www.leememorial.or.kr/",
+"gpsX": "126.9338618523287",
+"gpsY": "37.55504059093718"
+},
+{
+"seq": "12526",
+"culName": "도봉박물관",
+"culGrpName": "박물관",
+"culTel": "070-4291-1105",
+"culHomeUrl": "",
+"gpsX": "127.0471314",
+"gpsY": "37.66871613"
+},
+{
+"seq": "11777",
+"culName": "숙명여자대학교 정영양자수박물관",
+"culGrpName": "박물관",
+"culTel": "02-710-9134",
+"culHomeUrl": "https://home.sookmyung.ac.kr/sites/chungyoungyang/index.do",
+"gpsX": "126.965458400837",
+"gpsY": "37.5438324857962"
+}
+]
+}
+}
