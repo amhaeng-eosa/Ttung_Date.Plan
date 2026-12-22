@@ -86,6 +86,12 @@ def fields_of(items):
 
 
 def metro(it):
+    try:  # 문화시설 목록엔 주소가 없어 좌표로 수도권 판정 (위도 36.9~38.3, 경도 126.3~127.9)
+        x, y = float(it.get("gpsX") or 0), float(it.get("gpsY") or 0)
+        if not it.get("area") and 126.3 <= x <= 127.9 and 36.9 <= y <= 38.3:
+            return True
+    except ValueError:
+        pass
     return any(METRO.search(v or "") for k, v in it.items() if k.lower() in ("area", "sido", "place", "placeaddr", "addr", "address", "sigungu"))
 
 
