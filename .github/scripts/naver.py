@@ -60,6 +60,12 @@ SPOT_Q += ['그라운드시소 전시', '마이아트뮤지엄 전시', '더현�
            '퐁피두센터 한화 전시', '예술의전당 한가람미술관 전시', '세종미술관 전시', '롯데뮤지엄 전시', '아모레퍼시픽미술관 전시',
            '국립현대미술관 전시 개막', '국립중앙박물관 특별전', 'DDP 전시 개막', '리움미술관 전시', '대림미술관 전시', '아트선재센터 전시',
            '사진전 개막 서울', '애니메이션 전시 서울', '원화전 개막', '특별전 개막 서울', '전시 얼리버드 티켓']
+# 목록 밖 전시장도 걸리게 하는 일반 검색어(12/22 쩡밍 '검색어 더해줘'). 잡음이 많아서 제목·요약에 수도권 지명과 기간 표현이 둘 다 있는 기사만 남김.
+GEN_Q = ['전시 개막', '팝업 전시', '팝업 전시 성수', '체험형 전시 개막', '캐릭터 전시 개막', '일러스트 전시 개막',
+         '사진전 개막', '특별전 개막', '원화전', '회고전 개막', '전시 개막 경기', '전시 개막 인천', '몰입형 전시']
+SPOT_Q += GEN_Q
+REGION = re.compile(r'서울|성수|홍대|연남|강남|용산|여의도|잠실|송파|종로|을지로|한남|이태원|압구정|청담|삼청|인사동|북촌|서촌|광화문|동대문|DDP|코엑스|마곡|건대|경기|인천|수원|하남|판교|분당|성남|일산|고양|용인|화성|평택|안양|광명|과천|부천|천안')
+PERIOD = re.compile(r'\d{1,2}월\s*\d{1,2}일|\d{1,2}\.\s?\d{1,2}|까지|개막|오픈|부터')
 SPOT = re.compile(r'전시|展|전\b|특별전|사진전|원화전|회고전|개인전|팝업|개막|개장|오픈|쇼룸|미디어아트|전망대|체험|명소|페스티벌|축제')
 spots = {}
 for q in SPOT_Q:
@@ -69,9 +75,14 @@ for q in SPOT_Q:
         try: d = parsedate_to_datetime(it["pubDate"]).astimezone(KST)
         except Exception: continue
         if d < now - timedelta(days=21) or not SPOT.search(t) or FOOD.search(t): continue
+        if q in GEN_Q:
+            body = t + " " + clean(it.get("description"))
+            if not (REGION.search(body) and PERIOD.search(body)): continue
         k = re.sub(r"\W", "", t)[:40]
         if k not in spots:
             spots[k] = {"t": t, "u": it.get("originallink") or it.get("link"), "d": d.strftime("%Y-%m-%d"), "q": q}
+            if q in GEN_Q:
+                spots[k]["g"] = 1  # 일반 검색어로 잡힘(목록 밖 전시장 후보)
     time.sleep(0.2)
 
 # 2) 블로그 화제 글
