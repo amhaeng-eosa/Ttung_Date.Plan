@@ -65,6 +65,7 @@ GEN_Q = ['전시 개막', '팝업 전시', '팝업 전시 성수', '체험형 �
          '사진전 개막', '특별전 개막', '원화전', '회고전 개막', '전시 개막 경기', '전시 개막 인천', '몰입형 전시']
 SPOT_Q += GEN_Q
 REGION = re.compile(r'서울|성수|홍대|연남|강남|용산|여의도|잠실|송파|종로|을지로|한남|이태원|압구정|청담|삼청|인사동|북촌|서촌|광화문|동대문|DDP|코엑스|마곡|건대|경기|인천|수원|하남|판교|분당|성남|일산|고양|용인|화성|평택|안양|광명|과천|부천|천안')
+NOISE = re.compile(r'게임|던파|던전|로스트아크|넥슨|스마일게이트|엔씨|AGF|신작|방산|가전|TV|노트북|와인|향수|판매|출시|설명회|성료|폐막|의회|민주당|국민의힘|정당|세븐일레븐|편의점|매출|답례|6G|ARPG|오픈월드')  # 일반 검색어 잡음(게임 행사·물건 파는 팝업·정치·산업 전시)
 PERIOD = re.compile(r'\d{1,2}월\s*\d{1,2}일|\d{1,2}\.\s?\d{1,2}|까지|개막|오픈|부터')
 SPOT = re.compile(r'전시|展|전\b|특별전|사진전|원화전|회고전|개인전|팝업|개막|개장|오픈|쇼룸|미디어아트|전망대|체험|명소|페스티벌|축제')
 spots = {}
@@ -77,7 +78,7 @@ for q in SPOT_Q:
         if d < now - timedelta(days=21) or not SPOT.search(t) or FOOD.search(t): continue
         if q in GEN_Q:
             body = t + " " + clean(it.get("description"))
-            if not (REGION.search(body) and PERIOD.search(body)): continue
+            if NOISE.search(t) or not (REGION.search(body) and PERIOD.search(body)): continue
         k = re.sub(r"\W", "", t)[:40]
         if k not in spots:
             spots[k] = {"t": t, "u": it.get("originallink") or it.get("link"), "d": d.strftime("%Y-%m-%d"), "q": q}
