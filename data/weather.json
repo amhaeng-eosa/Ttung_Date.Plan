@@ -1,7 +1,7 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261223 0500",
-"fetched": "2026-12-23 06:40 KST",
+"base": "20261223 1100",
+"fetched": "2026-12-23 11:53 KST",
 "regions": {
 "서울": {
 "city": "서울",
@@ -10,7 +10,7 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 2,
+"tmin": 5,
 "tmax": 8,
 "dust": "나쁨"
 },
@@ -45,7 +45,7 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 2,
+"tmin": 5,
 "tmax": 8,
 "dust": "나쁨"
 },
@@ -80,7 +80,7 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 2,
+"tmin": 5,
 "tmax": 8,
 "dust": "나쁨"
 },
@@ -112,10 +112,10 @@
 "city": "천안",
 "days": {
 "2026-12-23": {
-"text": "흐림",
+"text": "구름많음",
 "pop": 30,
 "wet": false,
-"tmin": 1,
+"tmin": 4,
 "tmax": 9,
 "dust": "보통"
 },
@@ -150,7 +150,7 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 2,
+"tmin": 4,
 "tmax": 9,
 "dust": "보통"
 },
@@ -182,10 +182,10 @@
 "city": "대전",
 "days": {
 "2026-12-23": {
-"text": "흐림",
+"text": "맑음",
 "pop": 30,
 "wet": false,
-"tmin": 0,
+"tmin": 2,
 "tmax": 9,
 "dust": "보통"
 },
@@ -220,8 +220,8 @@
 "text": "구름많음",
 "pop": 30,
 "wet": false,
-"tmin": 0,
-"tmax": 7
+"tmin": 4,
+"tmax": 6
 },
 "2026-12-24": {
 "text": "맑음",
@@ -253,7 +253,7 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 1,
+"tmin": 5,
 "tmax": 10,
 "dust": "보통"
 },
@@ -288,7 +288,7 @@
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 1,
+"tmin": 3,
 "tmax": 10,
 "dust": "보통"
 },
@@ -323,9 +323,9 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 7,
+"tmin": 11,
 "tmax": 12,
-"dust": "좋음"
+"dust": "보통"
 },
 "2026-12-24": {
 "text": "비",
