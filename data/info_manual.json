@@ -841,10 +841,18 @@
  "국립고궁박물관 〈만국박람회〉·〈독대〉 특별전 + 경복궁": {
   "price": "무료",
   "s": [
-   "서울시 문화행사 정보: 국립고궁박물관 특별전",
-   "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160614&menuNo=200009",
-   "2026-12-21",
-   "2026-12-22"
+   [
+    "국립고궁박물관 공식 전시 안내: 만국박람회 (2026.12.5~2027.2.21)",
+    "https://www.gogung.go.kr/gogung/bbs/BMSR00002/view.do?boardId=7041&nextBoardId=&preBoardId=&menuNo=800040&gubunCd=&pageIndex=1",
+    "2026-12-24",
+    "2026-12-24"
+   ],
+   [
+    "서울시 문화행사 정보: 국립고궁박물관 특별전",
+    "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160614&menuNo=200009",
+    "2026-12-21",
+    "2026-12-22"
+   ]
   ]
  },
  "DDP 2026 서울콘 연말 축제 + 카운트다운 콘서트": {
@@ -981,6 +989,25 @@
    "https://www.gg.go.kr/myggd/vol209/3_4.php",
    "2026-11-01",
    "2026-12-23"
+  ]
+ },
+ "서울스카이 〈듄3〉 테마 공간 SEOUL SKY X DUNE + 석촌호수": {
+  "s": [
+   "인사이트 기사: SEOUL SKY X DUNE",
+   "https://www.insight.co.kr/news/585091",
+   "2026-12-07",
+   "2026-12-24"
+  ]
+ },
+ "하남역사박물관 병풍 특별전 〈그림 속으로 들어온 자연〉 + 스타필드 하남": {
+  "price": "무료",
+  "hours": "09:00~18:00 (입장 17:00 마감)",
+  "rest": "월요일, 1월 1일, 설날",
+  "s": [
+   "국제뉴스 기사: 하남역사박물관 특별기획전",
+   "https://www.gukjenews.com/news/articleView.html?idxno=3791180",
+   "2026-12-23",
+   "2026-12-24"
   ]
  }
 }
