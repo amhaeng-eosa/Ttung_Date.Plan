@@ -1,7 +1,7 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261225 2300",
-"fetched": "2026-12-26 00:57 KST",
+"base": "20261226 0500",
+"fetched": "2026-12-26 06:34 KST",
 "regions": {
 "서울": {
 "city": "서울",
@@ -27,14 +27,14 @@
 "pop": 0,
 "wet": false,
 "tmin": -3,
-"tmax": 3
+"tmax": 2
 },
 "2026-12-29": {
 "text": "맑음",
 "pop": 0,
 "wet": false,
 "tmin": -6,
-"tmax": 2
+"tmax": 1
 }
 }
 },
@@ -62,14 +62,14 @@
 "pop": 20,
 "wet": false,
 "tmin": -3,
-"tmax": 3
+"tmax": 2
 },
 "2026-12-29": {
 "text": "맑음",
 "pop": 0,
 "wet": false,
-"tmin": -6,
-"tmax": 2
+"tmin": -5,
+"tmax": 1
 }
 }
 },
@@ -113,7 +113,7 @@
 "days": {
 "2026-12-26": {
 "text": "맑음",
-"pop": 0,
+"pop": 20,
 "wet": false,
 "tmin": -11,
 "tmax": -5,
@@ -131,8 +131,8 @@
 "text": "맑음",
 "pop": 20,
 "wet": false,
-"tmin": -2,
-"tmax": 6
+"tmin": -3,
+"tmax": 5
 },
 "2026-12-29": {
 "text": "맑음",
@@ -147,9 +147,9 @@
 "city": "서산",
 "days": {
 "2026-12-26": {
-"text": "맑음",
-"pop": 0,
-"wet": false,
+"text": "눈",
+"pop": 60,
+"wet": true,
 "tmin": -9,
 "tmax": -4,
 "dust": "좋음"
@@ -167,14 +167,14 @@
 "pop": 0,
 "wet": false,
 "tmin": -2,
-"tmax": 5
+"tmax": 4
 },
 "2026-12-29": {
 "text": "맑음",
 "pop": 0,
 "wet": false,
 "tmin": -6,
-"tmax": 3
+"tmax": 2
 }
 }
 },
@@ -183,7 +183,7 @@
 "days": {
 "2026-12-26": {
 "text": "맑음",
-"pop": 0,
+"pop": 20,
 "wet": false,
 "tmin": -10,
 "tmax": -4,
@@ -201,7 +201,7 @@
 "text": "맑음",
 "pop": 0,
 "wet": false,
-"tmin": -2,
+"tmin": -1,
 "tmax": 6
 },
 "2026-12-29": {
@@ -234,14 +234,14 @@
 "text": "맑음",
 "pop": 20,
 "wet": false,
-"tmin": -3,
+"tmin": -4,
 "tmax": 3
 },
 "2026-12-29": {
 "text": "맑음",
 "pop": 0,
 "wet": false,
-"tmin": -6,
+"tmin": -5,
 "tmax": 2
 }
 }
@@ -277,7 +277,7 @@
 "pop": 0,
 "wet": false,
 "tmin": 0,
-"tmax": 6
+"tmax": 7
 }
 }
 },
@@ -304,7 +304,7 @@
 "text": "맑음",
 "pop": 20,
 "wet": false,
-"tmin": 0,
+"tmin": -1,
 "tmax": 7
 },
 "2026-12-29": {
