@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="filter01"</script>
+<script>window.FB_LAZY=1;window.APP_VER="draw01"</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -594,7 +594,8 @@ const lenOf=d=>d==='반나절'||d==='저녁'?'short':d==='하루'?'day':d==='1�
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let saved=load('dateplan.saved',[]);
-let seen=load('dateplan.seen',[]);let hidden=load('dateplan.hidden',[]),partnerHidden=load('dateplan.partnerHidden',[]);
+// 코스 뽑기 기록은 앱을 켜 있는 동안만 기억함. 앱을 껐다 켜면 비어서 예전에 나온 코스도 다시 나옴
+let seen=[];try{localStorage.removeItem('dateplan.seen')}catch(e){}let hidden=load('dateplan.hidden',[]),partnerHidden=load('dateplan.partnerHidden',[]);
 const isHidden=x=>hidden.includes(x.t)||partnerHidden.includes(x.t);
 Object.assign(st,load('dateplan.filters2',{}));st.cur=null;if(!CATS.some(c=>c[0]===st.cat))st.cat='all';if(!LENS.some(c=>c[0]===st.len))st.len='all';
 
@@ -1017,13 +1018,18 @@ function renderCmp(list){const btn=$('cmp-btn'),box=$('cmp');if(!btn)return;list
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(){
   const p=pool();if(!p.length){st.cur=null;renderPlan(null);return}
-  // 한 바퀴 다 볼 때까지 이미 본 코스는 다시 안 뽑음 (조건 안 코스를 다 보면 그 조건만 초기화)
-  let fresh=p.filter(x=>!seen.includes(x.t)&&x!==st.cur);
-  if(!fresh.length){const ts=new Set(p.map(x=>x.t));seen=seen.filter(t=>!ts.has(t));fresh=p.length>1&&st.cur?p.filter(x=>x!==st.cur):p}
-  // 계절 필터를 꺼 둬도 지금 계절에 맞는 코스를 먼저 뽑고, 그걸 다 본 뒤에야 철 지난 코스가 나옴
-  {const ok=fresh.filter(inSeason);if(ok.length)fresh=ok}
-  const pick=fresh[Math.floor(Math.random()*fresh.length)];
-  seen=[...seen.filter(t=>t!==pick.t),pick.t];save('dateplan.seen',seen);
+  // 이번에 앱을 켠 뒤 안 나온 코스만 뽑음. 지금 보고 있는 코스는 빼고(코스가 하나뿐이면 그대로)
+  const cand=p.length>1&&st.cur?p.filter(x=>x!==st.cur):p;
+  let fresh=cand.filter(x=>!seen.includes(x.t)),pick;
+  if(fresh.length){
+    // 계절 필터를 꺼 둬도 지금 계절에 맞는 코스를 먼저 뽑고, 그걸 다 본 뒤에야 철 지난 코스가 나옴
+    {const ok=fresh.filter(inSeason);if(ok.length)fresh=ok}
+    pick=fresh[Math.floor(Math.random()*fresh.length)];
+  }else{
+    // 조건 안 코스를 이번에 다 봤으면 가장 오래전에 나온 코스부터 다시 보여 줌
+    pick=cand.reduce((a,x)=>seen.indexOf(x.t)<seen.indexOf(a.t)?x:a);
+  }
+  seen=[...seen.filter(t=>t!==pick.t),pick.t];
   const t=$('ticket');detailOpen=false;
   if(reduce||!st.cur){st.cur=pick;renderPlan(pick);return}
   t.classList.add('out');
