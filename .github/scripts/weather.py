@@ -3,6 +3,13 @@
 import json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
+# GitHub 실행 서버에서 apis.data.go.kr 에 아예 연결이 안 될 때가 있음(실패한 실행은 요청 전부가 timed out).
+# 예전엔 요청마다 60초 x 3번을 기다려서 45분쯤 돌다 실패했음. 이제는 짧게 기다리고, 연결이 안 되면 바로 멈춤.
+TIMEOUT = 20          # 요청 하나 최대 대기(초)
+TRIES = 2             # 요청 하나 시도 횟수
+DEADLINE = time.monotonic() + 8 * 60   # 받기 전체 시간 한도
+KEEP_HOURS = 12       # 서버가 안 될 때, 저장된 날씨가 이보다 새것이면 실패로 치지 않음
+
 KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
 if not KEY:
     sys.exit("DATA_GO_KR_KEY 비밀값이 없어요")
@@ -32,21 +39,58 @@ else:
     base = (t - timedelta(days=1)).replace(hour=23, minute=0)
 bd, bt = base.strftime("%Y%m%d"), base.strftime("%H00")
 
+class Unreachable(Exception):
+    pass
+
+net_fail = 0   # 응답을 한 번도 못 받은 채 연속으로 연결 실패한 횟수
+got_any = False
+
+def get_json(url):
+    """연결 실패가 이어지면(처음 두 번 연속, 또는 시간 한도 초과) Unreachable 을 던짐."""
+    global net_fail, got_any
+    err = "?"
+    for i in range(TRIES):
+        if time.monotonic() > DEADLINE:
+            raise Unreachable("시간 한도 초과")
+        try:
+            with urllib.request.urlopen(url, timeout=TIMEOUT) as r:
+                d = json.load(r)
+            net_fail, got_any = 0, True
+            return d
+        except (OSError, ValueError) as e:   # 연결·시간초과(URLError, timeout)와 깨진 응답
+            err = str(e)
+            print("retry", i + 1, err)
+            time.sleep(3)
+    if not got_any:
+        net_fail += 1
+        if net_fail >= 2:
+            raise Unreachable(err)
+    raise RuntimeError(err)
+
 def fetch(nx, ny):
     q = urllib.parse.urlencode({"serviceKey": KEY, "pageNo": 1, "numOfRows": 2000,
                                 "dataType": "JSON", "base_date": bd, "base_time": bt, "nx": nx, "ny": ny})
     url = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst?" + q
-    for i in range(3):
-        try:
-            with urllib.request.urlopen(url, timeout=60) as r:
-                d = json.load(r)
-            if d["response"]["header"]["resultCode"] == "00":
-                return d["response"]["body"]["items"]["item"]
-            err = d["response"]["header"]["resultMsg"]
-        except Exception as e:
-            err = str(e)
+    for i in range(TRIES):
+        d = get_json(url)
+        if d["response"]["header"]["resultCode"] == "00":
+            return d["response"]["body"]["items"]["item"]
+        err = d["response"]["header"]["resultMsg"]
         time.sleep(3)
     raise RuntimeError(err)
+
+def give_up(why):
+    """서버에 연결이 안 될 때: 저장된 날씨가 아직 쓸 만하면 경고만 남기고 성공으로 끝냄(다음 예약 실행이 다시 받음)."""
+    try:
+        old = json.load(open("data/weather.json", encoding="utf-8"))
+        t = datetime.strptime(old["fetched"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+        age = (now - t).total_seconds() / 3600
+    except Exception:
+        age = None
+    if age is not None and age < KEEP_HOURS:
+        print(f"::warning::기상청 서버 연결 안 됨({why}). 저장된 날씨({age:.0f}시간 전)를 그대로 두고 다음 실행에서 다시 받음")
+        sys.exit(0)
+    sys.exit(f"기상청 서버 연결 안 됨({why}), 저장된 날씨도 {KEEP_HOURS}시간 넘게 지났어요")
 
 PTYNAME = {1: "비", 2: "비·눈", 3: "눈", 4: "소나기"}
 SKYNAME = {1: "맑음", 3: "구름많음", 4: "흐림"}
@@ -56,6 +100,8 @@ out = {"source": "기상청 단기예보 조회서비스", "base": f"{bd} {bt}",
 for name, (city, nx, ny) in REGIONS.items():
     try:
         items = fetch(nx, ny)
+    except Unreachable as e:
+        give_up(e)
     except Exception as e:
         print("skip", name, e)
         continue
@@ -92,13 +138,11 @@ for code in ("PM10", "PM25"):
     for sd in sorted({now.strftime("%Y-%m-%d"), (now - timedelta(days=1)).strftime("%Y-%m-%d")}):
         q = urllib.parse.urlencode({"serviceKey": KEY, "returnType": "json", "numOfRows": 100, "pageNo": 1, "searchDate": sd, "InformCode": code})
         items = None
-        for i in range(3):
-            try:
-                with urllib.request.urlopen("https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth?" + q, timeout=60) as r:
-                    items = json.load(r)["response"]["body"]["items"] or []
-                break
-            except Exception as e:
-                print("dust retry", code, sd, e); time.sleep(3)
+        try:
+            d = get_json("https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth?" + q)
+            items = d["response"]["body"]["items"] or []
+        except Exception as e:   # 미세먼지는 덤: 못 받아도 날씨는 저장
+            print("dust skip", code, sd, e)
         if items is None: continue
         for it in sorted(items, key=lambda x: x.get("dataTime", "")):  # 나중 발표가 덮어씀
             day = it.get("informData")
