@@ -1,6 +1,6 @@
 {
 "source": "Google News RSS",
-"fetched": "2026-12-28 04:36 KST",
+"fetched": "2026-12-29 07:17 KST",
 "items": [
 {
 "t": "치킨 빅3, 야간 배달 벗고 점심 장사…유휴 주방 살린다",
@@ -87,13 +87,6 @@
 "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1jM3N3ZVdvV3VMb3FFUlRCN0d2aVBFVVZLeHFtS3FOUTZpV285bm1JOTJtRzFDRkpETEdWV0ViTnZFRHNlcTE4eTFMVmRPUQ?oc=5"
 },
 {
-"t": "노희영표 K디저트 ‘서울호랭이’, 명동 1호점 오픈…“글로벌 브랜드로 성장 목표”",
-"src": "이투데이",
-"d": "2026-12-14",
-"q": "성수 1호점 오픈",
-"u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBhdjdkdzVnbGs3ZG1hbVdnR0k5dm5VQkFXbEdYRzNFb0c4VmtTNHFULTFvVmRfOE0tNXdMaTZraWxJTk01S01fdTJXNjdoTXhfS0NlNw?oc=5"
-},
-{
 "t": "디저트 브랜드 '서울호랭이', 명동 1호점 오픈… 노희영 브랜딩 총괄",
 "src": "머니투데이",
 "d": "2026-12-14",
@@ -105,7 +98,7 @@
 "src": "Daum",
 "d": "2026-12-12",
 "q": "더현대 서울 1호점",
-"u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBXVHo1VmV4bktycTBnTHh6UkFqQ0JyVF9PNG00bHBYeDNEbVd1MzBySXp4U1h0NnhSMWRBMklFSTRzeU11OXZhZkI5RQ?oc=5"
+"u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1YenIyNGhmUnBCcFl2LWZ0QTI3LTB0V2hxM2QyX241d2JtZnl3MWxhT0hfd2xDTnZBSWVWamE3UG5xY0FmdmdVVVdzZw?oc=5"
 },
 {
 "t": "커피빈으로 연결된 졸리비와 커피서울, 이제는 저가 커피 경쟁",
@@ -169,6 +162,13 @@
 "d": "2026-12-08",
 "q": "오픈런 맛집 웨이팅",
 "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE01cGFKMENHSWJoQ2ZvVmdscTRpYXYxVlR3SEJEQVZ4Nlg4SVl0bnROa3BRRHNrZVV6U0dPa0ViMVdYWTE0Rmh2SE1GUUNNMlhmSHR6MmJWVERPV09QZFJaQWRseWNOQ3Uy?oc=5"
+},
+{
+"t": "유명 레스토랑은 예약 전쟁...한끼 95만원 코스에도 몰렸다",
+"src": "쿡앤셰프",
+"d": "2026-12-08",
+"q": "미쉐린 셰프 레스토랑 오픈",
+"u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBKY1lncFBtVGJTTlZXWkNtY1RycFoyOWhCcWkzVUhTcEtGRWdDSTJjLS1WXzNoYnBqanM2cG1mdnhPR0VENmVBT2VRc1NzMXBTZU9aeDdqdTBPWFQ3QmZXN19R0gFaQVVfeXFMTUhkcC16REt6UXJQWTJNTHlFSW9TRUNiVVQtTjBqS3AxcWVyb3FEeEJrdG1RajhZSHJlTXgyalZQdTYzalotYUNGWDVqUGVQRFgtbGs1TlNkVlBn?oc=5"
 },
 {
 "t": "BBQ, 아프리카로 K치킨 영토 확장… 내달 에티오피아 1호점",
@@ -246,6 +246,13 @@
 "d": "2026-12-03",
 "q": "강남대로 1호점",
 "u": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPTXJQWTBrOWg1RDZEeWRtMmhYTl9KT2t6N1ZYSWlKMmVoNmZvY1MxOE5TREhkQ2p0ZTMxTExXUmZrR0FCbXdHaFF5aW9qdllqZVBWcG1OUWo1SlRKSUtGYUk5VlMxRXkxakkxWF9qNGI3aHR1RUlTb0dGUllWcG1nQUl3SlptQ2FmU1FBUDNMdHdIaW95OWJxUkplaHdiRlRsaldNTHRBN1U5WUU2RkRiWThMVkdJRDBjWXpPQ29xaUdMa3E3S2VudWZVZ2xuM3pvNDJXejZzU0FhTkhGUFlzQkJ4bHRyd3lvalM3dUQ1SWJZX2FyUXRsRjl2NHZ6cmhtSDM1ZFdEUjlGRjk1VHdUT29FNk0weDNCdzluRENiMy1UM1BrRGxMeGFR?oc=5"
+},
+{
+"t": "외식업계 ‘아침 전쟁’… 버거부터 샌드위치까지 조식 시장 각축전",
+"src": "식품외식경제",
+"d": "2026-12-03",
+"q": "성수 1호점 오픈",
+"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVRjhBVDczZEVKeVZpM3JwR1pPcmpjR1p0ZGpsVEFhckxCejM1RGR2bmxqekc1Y1EtbW1GeEJ4eVBydFhfQkZrWndPbmZiOXB4ZFduNkQyS3M5eGQwQjJKZG1GMElvNVBvODhkag?oc=5"
 },
 {
 "t": "CJ푸드빌, '커먼이츠' 1호점 오픈…이건일 \"웰니스 라이트밀 표준 제시\"",
@@ -428,13 +435,6 @@
 "d": "2026-12-01",
 "q": "미쉐린 셰프 레스토랑 오픈",
 "u": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxOdU5UX2N0dWRPTktxUjFfUWQtT19ENVlMX3RrbmQ5NVIyVFoxeU5DV0dWemZqUFUyTWVWeTBlcTNpb1BtOW9mTzhOUzNZZElCT3ItQk5QZ2dMaHU3RTI5aWxYbS1ZX0NqOXJneTIxOWlqZXh0UXNJRFMtTnpMODFzcUhueFc1OW1Zenp2NlNfSGJJRlRqRkQ3VEprZTdrd3BhMFVUWGtUTzMxV2M5a2VFTl9BZDdJU3BGWlZ4NExvWjJQRjdXOWZJNDRBMU1wU1JLeTYxMkpoV2IxdllsT1V1YkRvamdJOFExQVN6Q19Tc0U0cmw3Q2JHeGdzX3lTYzFBZ1NtX1B5NDVoZXJYbmQxRVZHaEpaajBtSjJlc1lLX25nalVTcnJYUg?oc=5"
-},
-{
-"t": "이디야커피, 토론토 출점…한국식 음료로 북미 공략",
-"src": "블로그",
-"d": "2026-11-30",
-"q": "더현대 서울 1호점",
-"u": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5sWDJrM1dKam5oOWxXMDNjVXhEWHdUUXlvZ0dsTjE5VUt5UFExT0NIQ1cxbS1TcXBxZVJjTHZsWXk0cFVNZDZhV2tQRkxNUFVoTWRYM0tnenNqc2FIck56SmJDem1fTWtnT1NYbHd4TEp6aXl6TVdGVkt1TW0wQQ?oc=5"
 }
 ]
 }
