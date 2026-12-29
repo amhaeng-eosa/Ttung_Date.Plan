@@ -1,7 +1,7 @@
 {
 "source": "기상청 단기예보 조회서비스",
-"base": "20261229 1100",
-"fetched": "2026-12-29 12:12 KST",
+"base": "20261229 2000",
+"fetched": "2026-12-29 22:01 KST",
 "regions": {
 "서울": {
 "city": "서울",
@@ -11,14 +11,14 @@
 "pop": 0,
 "wet": false,
 "tmin": -1,
-"tmax": 2,
+"tmax": -1,
 "dust": "보통"
 },
 "2026-12-30": {
 "text": "맑음",
 "pop": 30,
 "wet": false,
-"tmin": -4,
+"tmin": -5,
 "tmax": 5,
 "dust": "보통"
 },
@@ -26,15 +26,23 @@
 "text": "비·눈",
 "pop": 60,
 "wet": true,
-"tmin": -5,
-"tmax": 3
+"tmin": -6,
+"tmax": 3,
+"dust": "보통"
 },
 "2027-01-01": {
 "text": "맑음",
 "pop": 0,
 "wet": false,
-"tmin": -11,
-"tmax": -6
+"tmin": -12,
+"tmax": -7
+},
+"2027-01-02": {
+"text": "맑음",
+"pop": 0,
+"wet": false,
+"tmin": -10,
+"tmax": -3
 }
 }
 },
@@ -45,8 +53,8 @@
 "text": "맑음",
 "pop": 0,
 "wet": false,
-"tmin": -2,
-"tmax": 3,
+"tmin": -1,
+"tmax": -1,
 "dust": "보통"
 },
 "2026-12-30": {
@@ -61,15 +69,23 @@
 "text": "비·눈",
 "pop": 60,
 "wet": true,
-"tmin": -5,
-"tmax": 5
+"tmin": -6,
+"tmax": 5,
+"dust": "보통"
 },
 "2027-01-01": {
 "text": "맑음",
+"pop": 20,
+"wet": false,
+"tmin": -13,
+"tmax": -7
+},
+"2027-01-02": {
+"text": "맑음",
 "pop": 10,
 "wet": false,
-"tmin": -12,
-"tmax": -6
+"tmin": -10,
+"tmax": -2
 }
 }
 },
@@ -81,7 +97,7 @@
 "pop": 0,
 "wet": false,
 "tmin": -2,
-"tmax": 3,
+"tmax": -1,
 "dust": "보통"
 },
 "2026-12-30": {
@@ -89,7 +105,7 @@
 "pop": 30,
 "wet": false,
 "tmin": -4,
-"tmax": 6,
+"tmax": 5,
 "dust": "보통"
 },
 "2026-12-31": {
@@ -97,14 +113,22 @@
 "pop": 60,
 "wet": true,
 "tmin": -5,
-"tmax": 4
+"tmax": 4,
+"dust": "보통"
 },
 "2027-01-01": {
+"text": "맑음",
+"pop": 20,
+"wet": false,
+"tmin": -11,
+"tmax": -6
+},
+"2027-01-02": {
 "text": "맑음",
 "pop": 10,
 "wet": false,
 "tmin": -10,
-"tmax": -5
+"tmax": -3
 }
 }
 },
@@ -116,7 +140,7 @@
 "pop": 0,
 "wet": false,
 "tmin": -2,
-"tmax": 4,
+"tmax": -2,
 "dust": "보통"
 },
 "2026-12-30": {
@@ -131,15 +155,23 @@
 "text": "비·눈",
 "pop": 60,
 "wet": true,
-"tmin": -3,
-"tmax": 5
+"tmin": -4,
+"tmax": 6,
+"dust": "보통"
 },
 "2027-01-01": {
 "text": "맑음",
 "pop": 20,
 "wet": false,
+"tmin": -11,
+"tmax": -5
+},
+"2027-01-02": {
+"text": "눈",
+"pop": 60,
+"wet": true,
 "tmin": -10,
-"tmax": -4
+"tmax": -1
 }
 }
 },
@@ -151,14 +183,14 @@
 "pop": 0,
 "wet": false,
 "tmin": -3,
-"tmax": 3,
+"tmax": -2,
 "dust": "보통"
 },
 "2026-12-30": {
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": -5,
+"tmin": -4,
 "tmax": 5,
 "dust": "보통"
 },
@@ -166,15 +198,23 @@
 "text": "비·눈",
 "pop": 60,
 "wet": true,
-"tmin": -4,
-"tmax": 4
+"tmin": -5,
+"tmax": 5,
+"dust": "보통"
 },
 "2027-01-01": {
 "text": "눈",
 "pop": 60,
 "wet": true,
 "tmin": -8,
-"tmax": -4
+"tmax": -5
+},
+"2027-01-02": {
+"text": "눈",
+"pop": 60,
+"wet": true,
+"tmin": -7,
+"tmax": -2
 }
 }
 },
@@ -186,15 +226,15 @@
 "pop": 0,
 "wet": false,
 "tmin": -3,
-"tmax": 4,
+"tmax": -2,
 "dust": "보통"
 },
 "2026-12-30": {
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": -5,
-"tmax": 7,
+"tmin": -4,
+"tmax": 6,
 "dust": "보통"
 },
 "2026-12-31": {
@@ -202,14 +242,22 @@
 "pop": 60,
 "wet": true,
 "tmin": -2,
-"tmax": 5
+"tmax": 6,
+"dust": "보통"
 },
 "2027-01-01": {
 "text": "눈",
 "pop": 60,
 "wet": true,
-"tmin": -8,
+"tmin": -9,
 "tmax": -3
+},
+"2027-01-02": {
+"text": "눈",
+"pop": 60,
+"wet": true,
+"tmin": -9,
+"tmax": -1
 }
 }
 },
@@ -221,7 +269,7 @@
 "pop": 0,
 "wet": false,
 "tmin": -3,
-"tmax": 2
+"tmax": -2
 },
 "2026-12-30": {
 "text": "흐림",
@@ -234,15 +282,22 @@
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 0,
-"tmax": 6
+"tmin": -2,
+"tmax": 7
 },
 "2027-01-01": {
 "text": "맑음",
 "pop": 0,
 "wet": false,
+"tmin": -11,
+"tmax": -1
+},
+"2027-01-02": {
+"text": "맑음",
+"pop": 0,
+"wet": false,
 "tmin": -9,
-"tmax": 0
+"tmax": -2
 }
 }
 },
@@ -254,7 +309,7 @@
 "pop": 0,
 "wet": false,
 "tmin": 1,
-"tmax": 7,
+"tmax": 1,
 "dust": "보통"
 },
 "2026-12-30": {
@@ -262,15 +317,16 @@
 "pop": 30,
 "wet": false,
 "tmin": -2,
-"tmax": 9,
-"dust": "좋음"
+"tmax": 7,
+"dust": "보통"
 },
 "2026-12-31": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 3,
-"tmax": 9
+"tmin": 1,
+"tmax": 9,
+"dust": "좋음"
 },
 "2027-01-01": {
 "text": "맑음",
@@ -278,6 +334,13 @@
 "wet": false,
 "tmin": -5,
 "tmax": 3
+},
+"2027-01-02": {
+"text": "맑음",
+"pop": 20,
+"wet": false,
+"tmin": -5,
+"tmax": 4
 }
 }
 },
@@ -288,8 +351,8 @@
 "text": "맑음",
 "pop": 0,
 "wet": false,
-"tmin": -1,
-"tmax": 5,
+"tmin": -2,
+"tmax": -2,
 "dust": "보통"
 },
 "2026-12-30": {
@@ -297,22 +360,30 @@
 "pop": 30,
 "wet": false,
 "tmin": -3,
-"tmax": 8,
+"tmax": 7,
 "dust": "보통"
 },
 "2026-12-31": {
 "text": "비",
 "pop": 60,
 "wet": true,
-"tmin": 0,
-"tmax": 6
+"tmin": -1,
+"tmax": 6,
+"dust": "좋음"
 },
 "2027-01-01": {
 "text": "눈",
 "pop": 60,
 "wet": true,
 "tmin": -7,
-"tmax": -1
+"tmax": -2
+},
+"2027-01-02": {
+"text": "비·눈",
+"pop": 60,
+"wet": true,
+"tmin": -6,
+"tmax": 1
 }
 }
 },
@@ -324,29 +395,37 @@
 "pop": 0,
 "wet": false,
 "tmin": 5,
-"tmax": 9,
+"tmax": 5,
 "dust": "좋음"
 },
 "2026-12-30": {
 "text": "흐림",
 "pop": 30,
 "wet": false,
-"tmin": 3,
+"tmin": 4,
 "tmax": 11,
 "dust": "좋음"
 },
 "2026-12-31": {
 "text": "비",
-"pop": 70,
+"pop": 60,
 "wet": true,
-"tmin": 7,
-"tmax": 14
+"tmin": 6,
+"tmax": 12,
+"dust": "좋음"
 },
 "2027-01-01": {
-"text": "비",
+"text": "비·눈",
 "pop": 60,
 "wet": true,
 "tmin": 2,
+"tmax": 5
+},
+"2027-01-02": {
+"text": "비",
+"pop": 60,
+"wet": true,
+"tmin": 3,
 "tmax": 7
 }
 }
