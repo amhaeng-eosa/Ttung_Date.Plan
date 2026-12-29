@@ -1,7 +1,21 @@
 {
 "source": "Google News RSS",
-"fetched": "2026-12-29 07:22 KST",
+"fetched": "2026-12-30 02:06 KST",
 "items": [
+{
+"t": "[여행의 시간들] 졸업식 자장면에서 시작된 한국인의 외식 풍경 반세기",
+"src": "관광레저신문",
+"d": "2026-12-29",
+"q": "\"국내 첫 매장\" 외식",
+"u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTWURqNHI2aHg3TjROeHZDXzdvSXdObnhoRnhURmloOXJWamdlUWgyMlFBZHE0SnRveF9naHBKZDFsMDJKZjNINWhSUnJMR25udkZpaFBBWGJrN3FnWEUyVHV3Nnl0TXVLU2c?oc=5"
+},
+{
+"t": "한울앤제주 \"K디저트 '서울호랭이', 테니스 스타 사발렌카 가방에 등장\"",
+"src": "머니투데이",
+"d": "2026-12-29",
+"q": "더현대 서울 1호점",
+"u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE45a3VpMl85RGhrQ0p5RkQ4VXVwOUxTcXJUNW8xRmhTTFdOTGFpNi10RnlWYUFJcnYySER0c25IS2F6eWV0SHkybnoyeTZsS3F4UzUxSjB3cHFtbUxNOFBNcDg1RFdjTkxT0gFuQVVfeXFMTTVZbmF2dzZJdlBQTEE0SXZPQUxsY1dfRUhaSUFvZDd3bnN2bk4yWjhjem5QT1cyY2RsMDhzMTVKdDhjWEV3M01VLTdXX1hoQ3hEQ1NuQUU4OUxZLXI0SThEY0NxdloybEsxWWlMYUE?oc=5"
+},
 {
 "t": "치킨 빅3, 야간 배달 벗고 점심 장사…유휴 주방 살린다",
 "src": "동행일보",
@@ -14,7 +28,7 @@
 "src": "세계일보",
 "d": "2026-12-26",
 "q": "더현대 서울 1호점",
-"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBxemoxQ0FTR1NfX0JPUTJscmt0eTFrVVYwM2x0UHdwelU3OERHdzRyR2RNRmpET2xNUHg1U2gwRnJPd1AwQktjZVhBckVya0V3?oc=5"
+"u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5EUFpHdm1uYW9ibldqWWh2QVFPWkhGSmh5Vm5lRDBuNks3SHgyR2J0MFlsOUFqSjJOWndaa0pZMWNQbjYyTjZDY2NVZ0REa2dZZy01VWl3?oc=5"
 },
 {
 "t": "노작골부대찌개에서 닭갈비 배워 오픈한 창업 가족식당들",
@@ -22,13 +36,6 @@
 "d": "2026-12-24",
 "q": "수원 맛집 오픈",
 "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5pdEh4UVJJWl8zRWduZU85TGEtZFhEcFJ2NEJISTVPNExWU2txNTRGWno5V0p2eDEzUU1mN083Zl9vN0o0cVMxQVFVMENMc3Z4b1E?oc=5"
-},
-{
-"t": "슬로베니아, 미쉐린 레스토랑 74곳 기록…‘히샤 프란코’ 3스타 유지",
-"src": "www.digitalchosunw.co.kr",
-"d": "2026-12-23",
-"q": "미쉐린 셰프 레스토랑 오픈",
-"u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE55X3hjZzF4ZHE0MEZNcHVGcG82U3ltLVlodF9hZHlyZEVjX1JWeXBzU2o2c0Y1eDhFb2lHVXJHMVhOUVlvQ2hFZTQ1d2YyczRYUlFwY1BrRWgyS1NmbG5JR1ZibEdxQ2NnNUFwRmdlM2hXeGs?oc=5"
 },
 {
 "t": "케이비젼 '빵고미', 2027년 무신사 협업·해외 진출 확대",
@@ -43,13 +50,6 @@
 "d": "2026-12-22",
 "q": "\"국내 첫 매장\" 외식",
 "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOM3JIMWdWc2VwZDBPVG0tLVUzUU9PWEtSVE5PU0gwR3B3YUVmUnFsRFFZQ01SX2szQmtZV1d5OWl2UVU1QTdPN0tLcmFHMjVQZ0c5RlN5Y3M1MTliOUF0UjlMVEhjcjdGXzBWYm9TS1VnNmlNZUJTcnpZcTZMSWtNUg?oc=5"
-},
-{
-"t": "'쉐이크쉑 10년' 허희수, 치폴레도 흥행몰이…아시아 외식 영토 넓힌다",
-"src": "더구루",
-"d": "2026-12-22",
-"q": "신세계 강남 1호점",
-"u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBRTkI5Z1pCeFZDSTNlUkhoNXFmWjFXVDYzeFlGQ29KUUZlUmo2aXJvczdOUVRaQWJRMTRfdE9ySlAxYnREZWc2aWJ6S1EzY19GLW1IbUgwbTlwZEo3WGxrT0tXWQ?oc=5"
 },
 {
 "t": "[포토] 폴바셋, 베이커리 카페 '폴앤밀도' 2호점 오픈",
@@ -73,13 +73,6 @@
 "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83UWdEbS1hcEVRemNqWnppSk4zcVFVUDdselpQYnl2RTByZTczOVNqczNLNVM3R3dSV2VEWGMyUzNKTUxkdERGOGl2bjVvakRVREdlOTI1LWNwZw?oc=5"
 },
 {
-"t": "‘콩다방’ 간판 내린다…커피빈 본사, 25년 만에 한국 운영사와 결별",
-"src": "이데일리",
-"d": "2026-12-18",
-"q": "\"국내 첫 매장\" 외식",
-"u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOcFlTdHFpMWZ1ZGVEMURIMHB1bU9GU2hmVUYxbE9XLW8zUW9PeXJ6WHBUcDBUbDNmbUNvZHVZMHVOR0ZEM0RyU2QyTVdWMGN5NTFlVGhmOUF2dE5kWVpUMlI4bXVmalpOTlJWWGNPM2xEYTZvazJMbEtqSFB4dlcxbg?oc=5"
-},
-{
 "t": "허희수표 글로벌 외식사업 전략 통했다…치폴레 2호점도 흥행",
 "src": "전자신문",
 "d": "2026-12-16",
@@ -94,11 +87,18 @@
 "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTRXBCVExQV01ZNWgtVnh6WDg2YUFfX3ExR3A3Sm5iTWpKYkxldGd3NTBPdFRBSGZfaEhwZ1J0WmlpeEJTVWhHT3NsUU1NLURCekZsU2doc3ktMDNCTDdsTDVqYmphN2V2T2fSAW9BVV95cUxPenE1UGZRRE5NRVRrNGMyNlk0SjlFZmlhUUttZjYxRWN3cFdsM2xwVnBfaHE1VWJTeHNlbUE5UjUtOE0xSDBxekFZMmJQZmlIbmtjQVdnUUVmeVpPcVBtbGdrelNpWF92azlZZWxtUFE?oc=5"
 },
 {
+"t": "치킨 6조각 7900원, 피자 한 조각 2990원…혼밥족 잡으려 작아진 외식 메뉴",
+"src": "세계일보",
+"d": "2026-12-13",
+"q": "\"국내 첫 매장\" 외식",
+"u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE14Tkl2WDJyX2VxZkExVkFnOXh3LU9iUG1lNTRlN0NZSGJ4emxrRkpWZTl4YUNXaGxyaTFDVHlWUlZUZ0VJUjhOLV9pYWFKVW1FMlE2NTJlOGM?oc=5"
+},
+{
 "t": "나란히 미국 버거 들여왔는데…쉐이크쉑과 파이브가이즈의 다른 길",
 "src": "Daum",
 "d": "2026-12-12",
 "q": "더현대 서울 1호점",
-"u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1YenIyNGhmUnBCcFl2LWZ0QTI3LTB0V2hxM2QyX241d2JtZnl3MWxhT0hfd2xDTnZBSWVWamE3UG5xY0FmdmdVVVdzZw?oc=5"
+"u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBXVHo1VmV4bktycTBnTHh6UkFqQ0JyVF9PNG00bHBYeDNEbVd1MzBySXp4U1h0NnhSMWRBMklFSTRzeU11OXZhZkI5RQ?oc=5"
 },
 {
 "t": "커피빈으로 연결된 졸리비와 커피서울, 이제는 저가 커피 경쟁",
@@ -162,13 +162,6 @@
 "d": "2026-12-08",
 "q": "오픈런 맛집 웨이팅",
 "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE01cGFKMENHSWJoQ2ZvVmdscTRpYXYxVlR3SEJEQVZ4Nlg4SVl0bnROa3BRRHNrZVV6U0dPa0ViMVdYWTE0Rmh2SE1GUUNNMlhmSHR6MmJWVERPV09QZFJaQWRseWNOQ3Uy?oc=5"
-},
-{
-"t": "유명 레스토랑은 예약 전쟁...한끼 95만원 코스에도 몰렸다",
-"src": "쿡앤셰프",
-"d": "2026-12-08",
-"q": "미쉐린 셰프 레스토랑 오픈",
-"u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBKY1lncFBtVGJTTlZXWkNtY1RycFoyOWhCcWkzVUhTcEtGRWdDSTJjLS1WXzNoYnBqanM2cG1mdnhPR0VENmVBT2VRc1NzMXBTZU9aeDdqdTBPWFQ3QmZXN19R0gFaQVVfeXFMTUhkcC16REt6UXJQWTJNTHlFSW9TRUNiVVQtTjBqS3AxcWVyb3FEeEJrdG1RajhZSHJlTXgyalZQdTYzalotYUNGWDVqUGVQRFgtbGs1TlNkVlBn?oc=5"
 },
 {
 "t": "BBQ, 아프리카로 K치킨 영토 확장… 내달 에티오피아 1호점",
@@ -269,6 +262,13 @@
 "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zNzFNWG9GOWhOQWJCZ25JN19HVXFvN0pyUGdNUmJCc09BdGFjRXkwZ2xMclhvdy1zOVJIRXZibVVoMUlSNEFSZUdDdWlmT2pEUlo3YTNhVTA0VnA1TDg0YjZFMjJ1ZC1ldkHSAW5BVV95cUxPS1dBdlpKUE9rblQ3eHBZTnNDRzVrN3k2V2tNOE01aDQwLWRaSTJxMXpnWEN0Nm9VOHJUOTN5Y2xfUC1UM0NzMS1BZlp6V3l5VWI2Ui16Y0RkUUstRDdGenVuQi1VY25pOF9DVzVDZw?oc=5"
 },
 {
+"t": "CJ푸드빌, 라이트밀 신규 브랜드 '커먼이츠' 강남역 1호점 3일 오픈",
+"src": "위키트리",
+"d": "2026-12-02",
+"q": "강남역 1호점 오픈",
+"u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1pU3dubUZwdXBFaVNsajR5eFhacE5GYUptLTBjeTZnSkZsR0VRZWxtcEFibWdnV0dMa3NQS1A4amZ4c2k1eEZobjBEd2JVcGlTSDZ4VUVn?oc=5"
+},
+{
 "t": "CJ푸드빌, 서울 강남역에 라이트밀 브랜드 '커먼이츠' 1호점 오픈",
 "src": "비즈트리뷴",
 "d": "2026-12-02",
@@ -311,18 +311,18 @@
 "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBzTU4wSzJIVnlBZmNNZmkxaFMzRl9Td1p6V0FNbU14MHkxdVFKaDBNQkRheXhac3ZaVmhFUXpuZFdZTVlINE1oY1dheG5DTmF6Ui1qZ19IUXh0OUpjeXUyMUp1ay1YckIzVlRoOG1UMlQ0RE0?oc=5"
 },
 {
-"t": "빕스·뚜레쥬르 이을 승부수…CJ푸드빌, '커먼이츠' 론칭",
-"src": "뉴스톱",
-"d": "2026-12-02",
-"q": "강남역 1호점 오픈",
-"u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9STExqZUJtZTcycGJoME45ajJrYXpKM0Voc3RkWm9wZUhVWFBGSnA1T3EtRWpNZDhEZ1RvVlhWNndlMjNzWnRMUGw5U2FxVFF3a0pPYW5mU3hRTFo5b2c?oc=5"
-},
-{
 "t": "쉑쉑버거 옆에 오렌지 간판… CJ푸드빌, 따뜻한 샌드위치로 강남역 직장인 잡는다",
 "src": "Chosunbiz",
 "d": "2026-12-02",
 "q": "강남역 1호점 오픈",
 "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcE95NzBPdkZnczlLV3FOQ0hXdnZIbTRTZ2Y4S0w5cy1hRV9DRU1qak9FNVpkNWxJZVBUQkZhYTRkSDZvYkdOU0UtVTRSalZwcl9tcGV5R1RkaHNpUXJjZEFURmMxUFZLSm4xLXEzbUZNbmN5WXZJeWRUUUxHNU9hbjdqSEUwQdIBmgFBVV95cUxQaEhBQnh1UEZTNTZ5a3FWVEQ3SEF5bmJmcUZ0ek5lTDJWS2M3WFVEdVVDQzNSQUEyMk84UmRZZDFmVFVjcy00WHdrVUFtbmRkNXZjNHpha3dUZ010YVY2TURjUDlUZXlRZDU3UzBIc2Z4UFpJSFR5Z18waXFMU0JRaWwwMUh3TExTYkIxTlp0djlZVFJMX1hYVklB?oc=5"
+},
+{
+"t": "빕스·뚜레쥬르 이을 승부수…CJ푸드빌, '커먼이츠' 론칭",
+"src": "뉴스톱",
+"d": "2026-12-02",
+"q": "강남역 1호점 오픈",
+"u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9STExqZUJtZTcycGJoME45ajJrYXpKM0Voc3RkWm9wZUhVWFBGSnA1T3EtRWpNZDhEZ1RvVlhWNndlMjNzWnRMUGw5U2FxVFF3a0pPYW5mU3hRTFo5b2c?oc=5"
 },
 {
 "t": "CJ푸드빌, 신규 라이트밀 브랜드 '커먼이츠' 강남역에 1호점",
@@ -400,13 +400,6 @@
 "d": "2026-12-02",
 "q": "강남대로 1호점",
 "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5RUjFsTUxPN2ZjQW95V0FKM1dlNUJ5WWRwUEJYT1BpV2oxbmhfeGVzZS12cVo2Nks3TGdheFZZNy1GYjhrV093a3JYbmY5T0ZMZ1dOYlY0VGlrMHc2WXUw?oc=5"
-},
-{
-"t": "CJ푸드빌 '커먼이츠', 한끼 1만원의 행복…\"편의성·맛·건강 모두 잡을 것\"",
-"src": "톱데일리",
-"d": "2026-12-02",
-"q": "신세계 강남 1호점",
-"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9XTDJxcjExMW50OFZDS19pSlg4VFAxaDBud3RrQXZCczNVR3EyQ1FvWTA5XzBKOGxsQnVzVUg1aGtiMzZVenBMbkFISTVrenMw?oc=5"
 },
 {
 "t": "[현장]\"바쁜 직장인을 위한 건강한 간편식\" CJ푸드빌 '커먼이츠' 출격",
