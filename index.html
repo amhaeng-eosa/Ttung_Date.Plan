@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.FB_LAZY=1;window.APP_VER="draw01"</script>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>window.FB_LAZY=1;window.APP_VER="shell01"</script>
+<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -35,8 +35,7 @@
 :root[data-theme="dark"]{
   --bg:#18131A; --paper:#231C25; --ink:#F3EBF0; --muted:#A898AC; --line:#3A2F3D;
   --accent:#F0677F; --accent-ink:#1A0F14; --pine:#7CC3AF; --chip:#2E2531; color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
 .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
 header h1{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1.15;margin:0;text-wrap:balance}
 header p{margin:6px 0 0;color:var(--muted)}
@@ -117,7 +116,7 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
 .filebtn{align-self:flex-start;cursor:pointer}
 .gear{background:none;border:0;color:var(--ink);padding:6px;cursor:pointer;border-radius:10px;line-height:0}
 .gear:focus-visible,.sheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet{position:absolute;inset:0;z-index:30;background:var(--bg);overflow-y:auto;overscroll-behavior-y:contain;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .sheet-bar{position:sticky;top:0;background:var(--bg);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));z-index:1}
 .sheet-bar h2{margin:0;text-align:center;font-family:var(--display);font-weight:400;font-size:1.25rem}
 .sheet-back{font-size:2rem;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;padding:0 8px}
@@ -150,7 +149,14 @@ section.saved h2{font-family:var(--display);font-weight:400;font-size:1.3rem;mar
   --display:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--body:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151113;--paper:#201A1D;--ink:#F4ECEF;--muted:#A3959C;--line:#332A2E;--accent:#F0647F;--accent-ink:#1A0E12;--chip:#151113;--soft:#3A2028;--pine:#A3959C;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#151113;--paper:#201A1D;--ink:#F4ECEF;--muted:#A3959C;--line:#332A2E;--accent:#F0647F;--accent-ink:#1A0E12;--chip:#151113;--soft:#3A2028;--pine:#A3959C;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
-body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:8px calc(160px + env(safe-area-inset-bottom,0px))}
+body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+/* 앱 틀(12/30): 페이지(문서)는 스크롤하지 않고 .scroll 안쪽만 스크롤. 아이폰 홈 화면 앱에서 문서를 스크롤하면 position:fixed인 버튼·탭이 화면 중간으로 밀려 올라오는 일이 있어서.
+   그래서 화면에 붙는 요소(.cta .tabs .toast .fsheet .fscrim .sheet)는 body 바로 아래에 두고 position:absolute로 붙임. 화면 맨 위로 보내기는 toTop() */
+html{height:100%;overflow:hidden;background:var(--bg)}
+body{position:fixed;inset:0;overflow:hidden}
+.scroll{position:absolute;inset:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;padding:calc(8px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(160px + 2*env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+/* 아이폰만: 내용이 짧아도 안쪽이 1px은 스크롤되게 해서, 밀었을 때 문서가 대신 움직이지 않게 */
+@supports (-webkit-touch-callout:none){.scroll>.wrap{min-height:calc(100% + 1px)}}
 .wrap{max-width:440px;gap:0}
 .view{display:flex;flex-direction:column;gap:14px}
 .brand{margin:6px 0 0;padding:8px 0}
@@ -165,9 +171,9 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .fsum svg{flex:none;color:var(--muted)}
 .fsum span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
 .fsum small{color:var(--muted);font-size:.8rem;flex:none;font-variant-numeric:tabular-nums}
-.fscrim{position:fixed;inset:0;background:rgba(20,10,15,.35);z-index:40;opacity:0;transition:opacity .2s}
+.fscrim{position:absolute;inset:0;background:rgba(20,10,15,.35);z-index:40;opacity:0;transition:opacity .2s}
 .fscrim.on{opacity:1}
-.fsheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:86%;overflow-y:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:10px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));transform:translateY(100%);transition:transform .25s ease;box-sizing:border-box}
+.fsheet{position:absolute;left:0;right:0;bottom:0;z-index:41;max-height:86%;overflow-y:auto;overscroll-behavior-y:contain;background:var(--paper);border-radius:24px 24px 0 0;padding:10px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));transform:translateY(100%);transition:transform .25s ease;box-sizing:border-box}
 .fsheet.on{transform:none}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
 .fsheet-in{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
@@ -230,7 +236,7 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .wx b{color:var(--ink);font-weight:600}
 .wx b.w{color:var(--accent)}
 .heart.nope{width:44px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:400px;justify-content:space-between;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:45;max-width:calc(100% - 40px);box-sizing:border-box;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:.85rem;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.toast{position:absolute;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:400px;justify-content:space-between;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:45;max-width:calc(100% - 40px);box-sizing:border-box;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:.85rem;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
 .toast button{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;padding:0}
 .hlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px var(--line) inset;overflow:hidden}
 .hlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
@@ -245,10 +251,10 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;over
 .eat .maps a{color:var(--accent);text-decoration:none}
 .hint{text-align:center;font-size:.75rem;color:var(--muted);margin:0}
 .empty{padding:10px 0}
-.cta{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;padding:0 max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));pointer-events:none;z-index:25}
+.cta{position:absolute;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;padding:0 max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));pointer-events:none;z-index:25}
 .cta .draw{pointer-events:auto;flex:none;width:100%;max-width:400px;min-width:0;height:56px;padding:0;border-radius:18px;font-family:var(--body);font-weight:700;font-size:1.05rem;box-shadow:0 8px 24px rgba(210,60,95,.35)}
 .cta .draw:active{transform:scale(.98)}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px max(12px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px max(12px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .tabs nav{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs button{background:none;border:0;font:inherit;font-size:.68rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
 .tabs button[aria-current="page"]{color:var(--ink);font-weight:600}
@@ -390,6 +396,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
 .hot .tag{font-size:.7rem;padding:2px 7px;border-radius:999px;background:var(--chip);margin-left:6px;vertical-align:middle}
 </style>
 
+<div class="scroll" id="scroll">
 <div class="wrap">
 <section class="view" id="v-home">
   <header>
@@ -404,7 +411,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
       <input type="file" id="cfg-photo" accept="image/*" hidden>
       <div class="actions"><button class="btn draw small" id="brand-save">저장</button><button class="btn ghost" id="brand-close">닫기</button></div>
       <p class="note" id="brand-note">다시 설치하는 법: ① 홈 화면 아이콘을 길게 눌러 삭제 ② Safari에서 앱 주소를 열고 같은 Google 계정으로 로그인 ③ 바뀐 아이콘이 보이면 공유 → 홈 화면에 추가</p>
-    </section>
+  </section>
   </header>
   <div class="seg" role="group" aria-label="모드"><button id="mode-do" aria-pressed="true">뭐 할까</button><button id="mode-eat" aria-pressed="false">뭐 먹지</button></div>
   <div id="eat-view" hidden>
@@ -426,28 +433,6 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
   <button class="fsum" id="open-filter" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="fsum-text"></span><small id="count"></small></button>
 
 
-  <div class="fscrim" id="fscrim" hidden></div>
-  <div class="fsheet" id="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsheet-t" hidden><div class="grab"></div><div class="fsheet-in">
-  <h3 id="fsheet-t">어떤 데이트가 좋아요?</h3>
-  <button type="button" class="fresh-chip" id="f-fresh" aria-pressed="false"><span id="fresh-label">새 코스만 보기</span><small id="fresh-n"></small></button>
-  <p class="note" id="fresh-note" hidden>새 코스만 볼 땐 아래 조건은 쉬어요. 아래 조건을 누르면 다시 조건대로 골라요.</p>
-  <div class="filters" id="fbody">
-    <div class="frow"><span class="flabel">빠른 선택</span><div class="chips" id="f-preset"></div></div>
-    <div class="frow" id="when-row" hidden><span class="flabel">언제 가요? (날씨 반영)</span><div class="chips" id="f-when"></div><p class="note" id="when-note"></p></div>
-    <div class="frow"><span class="flabel">기간</span><div class="chips" id="f-len"></div></div>
-    <button type="button" class="fmore" id="fmore" aria-expanded="false" aria-controls="fmore-body"><span class="fmore-t"><span class="flabel">출발·이동·예산 등</span><span id="fmore-sum"></span></span><span class="fmore-x" id="fmore-x">바꾸기</span></button>
-    <div class="filters" id="fmore-body" hidden>
-      <div class="frow"><span class="flabel">어디서 출발해요?</span><div class="chips" id="f-from"></div></div>
-      <div class="frow"><span class="flabel">편도 이동은 최대</span><div class="chips" id="f-time"></div></div>
-      <div class="frow"><span class="flabel">예산 (2인)</span><div class="chips" id="f-budget"></div></div>
-      <div class="frow"><span class="flabel">종류</span><div class="chips" id="f-cat"></div></div>
-      <div class="frow"><span class="flabel">지역</span><div class="chips" id="f-region"></div></div>
-      <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
-      <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
-    </div>
-  </div>
-  <button class="fdone" id="fdone"></button>
-  </div></div>
 
   <article class="ticket" id="ticket" aria-live="polite"></article>
   <p class="hint">카드를 옆으로 밀면 다른 코스가 나와요</p>
@@ -502,6 +487,29 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
     <div class="emptybox" id="log-empty"><b>다녀온 데이트가 여기 쌓여요</b>코스 카드에서 체크 버튼(다녀왔어요)을 누르거나 위에서 직접 기록해 보세요. 커플 연결을 했다면 둘의 기록이 같이 보여요.</div>
   </section>
 </div>
+</div>
+  <div class="fscrim" id="fscrim" hidden></div>
+  <div class="fsheet" id="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsheet-t" hidden><div class="grab"></div><div class="fsheet-in">
+  <h3 id="fsheet-t">어떤 데이트가 좋아요?</h3>
+  <button type="button" class="fresh-chip" id="f-fresh" aria-pressed="false"><span id="fresh-label">새 코스만 보기</span><small id="fresh-n"></small></button>
+  <p class="note" id="fresh-note" hidden>새 코스만 볼 땐 아래 조건은 쉬어요. 아래 조건을 누르면 다시 조건대로 골라요.</p>
+  <div class="filters" id="fbody">
+    <div class="frow"><span class="flabel">빠른 선택</span><div class="chips" id="f-preset"></div></div>
+    <div class="frow" id="when-row" hidden><span class="flabel">언제 가요? (날씨 반영)</span><div class="chips" id="f-when"></div><p class="note" id="when-note"></p></div>
+    <div class="frow"><span class="flabel">기간</span><div class="chips" id="f-len"></div></div>
+    <button type="button" class="fmore" id="fmore" aria-expanded="false" aria-controls="fmore-body"><span class="fmore-t"><span class="flabel">출발·이동·예산 등</span><span id="fmore-sum"></span></span><span class="fmore-x" id="fmore-x">바꾸기</span></button>
+    <div class="filters" id="fmore-body" hidden>
+      <div class="frow"><span class="flabel">어디서 출발해요?</span><div class="chips" id="f-from"></div></div>
+      <div class="frow"><span class="flabel">편도 이동은 최대</span><div class="chips" id="f-time"></div></div>
+      <div class="frow"><span class="flabel">예산 (2인)</span><div class="chips" id="f-budget"></div></div>
+      <div class="frow"><span class="flabel">종류</span><div class="chips" id="f-cat"></div></div>
+      <div class="frow"><span class="flabel">지역</span><div class="chips" id="f-region"></div></div>
+      <label class="toggle" for="f-season"><input type="checkbox" id="f-season"> <span id="season-label">지금 계절에 어울리는 것만</span></label>
+      <label class="toggle" for="f-hot"><input type="checkbox" id="f-hot"> <span>요즘 핫한 곳만 (기사·여행사 트렌드 기준)</span></label>
+    </div>
+  </div>
+  <button class="fdone" id="fdone"></button>
+  </div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="cta" id="cta"><button class="btn draw" id="draw">다른 코스 뽑기</button></div>
 <div class="tabs"><nav>
@@ -571,7 +579,7 @@ section.saved h2,.vtitle{font-family:var(--body);font-weight:700;font-size:1.5re
   </div>
 </div>
 
-<script src="data/courses.js" onerror="document.body.insertAdjacentHTML('afterbegin','<p style=&quot;padding:16px;text-align:center&quot;>코스 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>')"></script>
+<script src="data/courses.js" onerror="document.getElementById('scroll').insertAdjacentHTML('afterbegin','<p style=&quot;padding:16px;text-align:center&quot;>코스 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>')"></script>
 <script>
 let EAT={},EATCHECK='';let INFO={},REV={},REVDATE='';let TOLL={},TOLLDATE='',FUEL=null;
 
@@ -1044,13 +1052,16 @@ function openFilter(){$('fscrim').hidden=false;$('fsheet').hidden=false;requestA
 function closeFilter(){$('fscrim').classList.remove('on');$('fsheet').classList.remove('on');setTimeout(()=>{$('fscrim').hidden=true;$('fsheet').hidden=true},220)}
 $('open-filter').onclick=openFilter;$('fscrim').onclick=closeFilter;
 $('fdone').onclick=()=>{closeFilter();if(!st.cur||!pool().includes(st.cur))draw()};
+const toTop=()=>{$('scroll').scrollTop=0};
+// 키보드가 닫힌 뒤 아이폰이 화면을 조금 밀어 둔 채로 두는 일이 있어 제자리로
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))window.scrollTo(0,0)},100));
 let curTab='home';
 function tab(t){curTab=t;
   document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   for(const v of ['home','saved','log'])$('v-'+v).hidden=v!==t;if(t==='log'){renderLog();renderWish()}if(t==='saved'){renderCmtFeed();seeCmt()}if(t!=='log'&&$('log-form'))closeLogForm();
   $('cta').hidden=t!=='home';
   if(t==='set'){$('settings').hidden=false;if(typeof openPage==='function')openPage('home')}else{$('settings').hidden=true}
-  window.scrollTo(0,0)}
+  toTop()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fsheet').hidden)closeFilter();
   if(curTab==='home'&&$('fsheet').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))drawAny()});
