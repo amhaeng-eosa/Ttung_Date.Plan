@@ -26,6 +26,10 @@ with cf.ThreadPoolExecutor(8) as ex:
         if n:
             if n not in names:names[n]=len(names)
             g[r*cols+c]=names[n]
+miss=sum(x<0 for x in g)
+try: was=sum(x<0 for x in json.load(open('data/region_grid.json'))['g'])
+except Exception: was=len(g)
+if miss>was+len(g)*.02: print('못 받은 칸이 많음',miss,'→ 기존 파일 유지');raise SystemExit(1)
 names={('화성 발안' if k=='화성시 향남읍' else k):v for k,v in names.items()}  # 공개 저장소 개인정보 검사(향남) 때문에 흔히 쓰는 이름으로
 json.dump({'lat0':LAT0,'lng0':LNG0,'st':ST,'rows':rows,'cols':cols,'names':list(names),'g':g,'src':'카카오 좌표→법정동(coord2regioncode)'},open('data/region_grid.json','w'),ensure_ascii=False,separators=(',',':'))
 print(rows,cols,len(names),sum(x>=0 for x in g))

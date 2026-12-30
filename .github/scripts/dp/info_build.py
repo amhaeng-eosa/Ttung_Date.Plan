@@ -2,23 +2,19 @@
 # 코스 카드 '한눈에' 정보: 가격·예약·소요시간·주차·운영시간
 # 1) 코스 근거(VER)가 한국관광공사(ktriptips) 페이지인 코스는 TourAPI detailIntro2/detailInfo2 값을 그대로 가져옴
 # 2) info_manual.json(공식·지자체·언론 페이지를 직접 열어 확인한 값, 근거 링크+확인일)이 있으면 그 칸을 덮어씀
-# 모르는 칸은 비워 둠(지어내지 않음). 결과: data/info.json {date, d:{코스이름:{...}}}
-import json, re, urllib.request, urllib.parse, time, os
+# API가 실패한 코스는 기존 값을 그대로 둠(keep.py). 모르는 칸은 비워 둠(지어내지 않음). 결과: data/info.json {date, d:{코스이름:{...}}}
+import json, re, urllib.parse, time, os
+from keep import Api, load, save
 D = ''
 K = os.environ['DATA_GO_KR_KEY'].strip()
 B = 'https://apis.data.go.kr/B551011/KorService2/'
 TODAY = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 9 * 3600))
 
-def api(op, **q):
+A = Api('관광공사')
+def api(op, **q):  # 목록, 결과 없으면 [], 실패하면 None
     q.update(serviceKey=K, MobileOS='ETC', MobileApp='DatePlan', _type='json')
     u = B + op + '?' + urllib.parse.urlencode(q, safe='%')
-    for i in range(3):
-        try:
-            b = json.load(urllib.request.urlopen(u, timeout=20))['response']['body']
-            return (b.get('items') or {}).get('item') or []
-        except Exception:
-            time.sleep(3)
-    return None
+    return A.get(u, lambda j: (j['response']['body'].get('items') or {}).get('item') or [])
 
 def clean(t):
     t = re.sub(r'<br\s*/?>', ' / ', t or '', flags=re.I)
@@ -56,8 +52,17 @@ for k, lab, url, dt in re.findall(r"^\s*(\w+):\['([^']*)','([^']*)','([^']*)'\]"
     ver.setdefault('src:' + k, [lab, url, dt])
 courses = [(t, v or ('src:' + re.search(r"src:'(\w+)'", l).group(1) if re.search(r"src:'(\w+)'", l) else '')) for (t, v), l in zip(courses, [l for l in body.split('\n') if l.startswith('{')])]
 
+OLD = load(D + 'data/info.json')['d']
+def was(t):
+    """기존 info.json 에서 관광공사로 받은 칸 (직접 확인한 값은 뒤에서 info_manual.json 으로 다시 덮어씀)"""
+    e = OLD.get(t) or {}
+    s = [x for x in e.get('s') or [] if len(x) > 2 and str(x[2]).startswith('관광공사 수정')]
+    return dict({k: x for k, x in e.items() if k in ('hours', 'rest', 'price', 'park', 'dur', 'rsv')}, s=s[-1]) if s else None
+
 out = {}
+kept = []
 for t, v in courses:
+    f0 = A.fails
     if not v or v not in ver or 'ktriptips.com' not in ver[v][1]:
         continue
     cid = re.search(r'/(\d+)', ver[v][1]).group(1)
@@ -68,6 +73,8 @@ for t, v in courses:
         if hit:
             cid = hit[0]['contentid']; com = api('detailCommon2', contentId=cid)
     if not com:
+        if A.fails > f0 and was(t):
+            out[t] = was(t); kept.append(t); print('못 받음 → 기존 값', t); continue
         print('skip', t); continue
     ct, mod = com[0]['contenttypeid'], com[0]['modifiedtime'][:8]
     it = (api('detailIntro2', contentId=cid, contentTypeId=ct) or [{}])[0]
@@ -87,6 +94,8 @@ for t, v in courses:
         elif RSV.search(n) and not e['rsv']:
             e['rsv'] = x
     e = {k: cut(tidy(x)) for k, x in e.items() if x}
+    if A.fails > f0 and was(t):  # 일부 호출만 실패 → 빈 칸은 기존 값으로
+        e = {**{k: x for k, x in was(t).items() if k != 's'}, **e}; kept.append(t)
     if e:
         e['s'] = [ver[v][0], ver[v][1] if cid in ver[v][1] else f'https://www.ktriptips.com/kor/{"leisure" if ct == "28" else "culture" if ct == "14" else "tourspot"}/{cid}', f'관광공사 수정 {mod[:4]}-{mod[4:6]}-{mod[6:]}', TODAY]
         out[t] = e
@@ -112,6 +121,7 @@ for t, m in man.items():
 for e in out.values():
     if e['s'] and not isinstance(e['s'][0], list):
         e['s'] = [e['s']]
+    e['s'] = [x for i, x in enumerate(e['s']) if x not in e['s'][:i]]  # 똑같은 출처가 두 번 들어가지 않게
 
-json.dump({'date': TODAY, 'd': out}, open(D + 'data/info.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('saved data/info.json', len(out), 'courses')
+print(len(out), 'courses · 기존 값 유지', kept)
+save(D + 'data/info.json', out, ok=not A.down)

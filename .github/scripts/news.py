@@ -11,6 +11,7 @@ QUERIES = [
     '오픈런 맛집 웨이팅', '팝업 레스토랑 성수', '미쉐린 셰프 레스토랑 오픈',
     '강남역 1호점 오픈', '신논현 오픈 매장', '강남대로 1호점', '성수 1호점 오픈', '더현대 서울 1호점', '신세계 강남 1호점',
     '수원 맛집 오픈', '동탄 맛집 오픈', '천안 맛집 오픈', '평택 맛집 오픈',
+    '플래그십 매장 오픈 카페', '새 외식 브랜드 론칭 매장', '흑백요리사 셰프 레스토랑', '베이커리 카페 오픈', '광교 맛집 오픈', '판교 분당 1호점 오픈',
 ]
 FOOD = re.compile(r'버거|피자|카페|커피|레스토랑|식당|맛집|디저트|베이커리|도넛|치킨|라멘|스시|타코|브런치|외식|다이닝|셰프|베이글|훠궈|마라|오니기리|국밥|냉면|빵|아이스크림|푸드')
 items = {}
@@ -43,7 +44,7 @@ for q in QUERIES:
         items[key] = {"t": title, "src": source, "d": d.strftime("%Y-%m-%d"), "q": q, "u": it.findtext("link")}
     time.sleep(1)
 out = {"source": "Google News RSS", "fetched": now.strftime("%Y-%m-%d %H:%M KST"),
-       "items": sorted(items.values(), key=lambda x: x["d"], reverse=True)[:150]}
+       "items": sorted(items.values(), key=lambda x: x["d"], reverse=True)[:250]}
 os.makedirs("data", exist_ok=True)
 json.dump(out, open("data/news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("news saved", len(out["items"]))
