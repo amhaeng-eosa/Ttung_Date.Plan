@@ -1,8 +1,127 @@
 [
  {
   "k": "news",
-  "t": "꾸브라꼬숯불치킨, 말레이시아 1호점 오픈…글로벌 브랜드 도약 나서 (네이버 뉴스)",
-  "u": "https://www.gpkorea.com/news/articleView.html?idxno=150039",
+  "t": "한울앤제주 \"K디저트 '서울호랭이', 테니스 스타 사발렌카 가방에 등장... (네이버 뉴스)",
+  "u": "https://www.mt.co.kr/stock/2026/12/29/2026122915332667388",
+  "d": "2026-12-29",
+  "c": "원문 기사 주소 · 지켜보던 성수 1호점 이름이 나온 기사",
+  "same": 27,
+  "w": 1
+ },
+ {
+  "k": "news",
+  "t": "'외국인이 이걸 먹겠어?'…'마녀' 노희영의 팥 승부수 [씬메이커] (네이버 뉴스)",
+  "u": "https://www.hankyung.com/article/202612213111g",
+  "d": "2026-12-22",
+  "c": "원문 기사 주소 · 지켜보던 서울호랭이 이름이 나온 기사",
+  "w": 1
+ },
+ {
+  "k": "news",
+  "t": "동지에 팥죽만 먹나요? 서울 팥죽·팥 디저트 맛집 12곳 (네이버 뉴스)",
+  "u": "https://www.harpersbazaar.co.kr/article/1914979",
+  "d": "2026-12-19",
+  "c": "원문 기사 주소 · 지켜보던 요즘 디저트 맛집 이름이 나온 기사",
+  "w": 1
+ },
+ {
+  "k": "news",
+  "t": "[현장&] 로봇셰프가 끓인 뜨끈한 돼지국밥을 맛봤다… 현실이 된 '미래... (네이버 뉴스)",
+  "u": "https://www.ajunews.com/view/20261215175920375",
+  "d": "2026-12-17",
+  "c": "원문 기사 주소 · 지켜보던 강가옥 잠실 이름이 나온 기사",
+  "w": 1
+ },
+ {
+  "k": "news",
+  "t": "[기획] 내수 한계 넘는다…외국인 고객에 눈 돌리는 K외식 (네이버 뉴스)",
+  "u": "https://www.m-i.kr/news/articleView.html?idxno=2031851",
+  "d": "2026-12-16",
+  "c": "원문 기사 주소 · 지켜보던 서울호랭이 이름이 나온 기사",
+  "w": 1
+ },
+ {
+  "k": "news",
+  "t": "오니기리 고리짱, 부산에 국내 2호점 오픈 (네이버 뉴스)",
+  "u": "https://www.enetnews.co.kr/news/articleView.html?idxno=57254",
+  "d": "2026-12-09",
+  "c": "원문 기사 주소 · 지켜보던 오니기리 고리짱 이름이 나온 기사",
+  "same": 1,
+  "w": 1
+ },
+ {
+  "k": "news",
+  "t": "[급등락주 짚어보기] 양자보안·초전도체주 무더기 상한가…라닉스ㆍ신... (네이버 뉴스)",
+  "u": "https://www.etoday.co.kr/news/view/2657133",
+  "d": "2026-12-04",
+  "c": "원문 기사 주소 · 지켜보던 강가옥 잠실 이름이 나온 기사",
+  "w": 1
+ },
+ {
+  "k": "news",
+  "t": "디스플레이 장비사 파인텍, 조리 로봇 식당 연다 (네이버 뉴스)",
+  "u": "https://www.thelec.kr/news/articleView.html?idxno=66396",
+  "d": "2026-12-04",
+  "c": "원문 기사 주소 · 지켜보던 강가옥 잠실 이름이 나온 기사",
+  "w": 1,
+  "same": 4
+ },
+ {
+  "k": "news",
+  "t": "햄버거 때문에 5시간 줄 섰다…뜻밖의 '새벽 오픈런' 속사정 [2026 트렌드... (네이버 뉴스)",
+  "u": "https://www.hankyung.com/article/202612297693i",
+  "d": "2026-12-30",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "매머드커피, 부산대 상권에 두 번째 플래그십 스토어 '로그 웨이브점' ... (네이버 뉴스)",
+  "u": "https://www.newspim.com/news/view/20261229000258",
+  "d": "2026-12-29",
+  "c": "원문 기사 주소",
+  "same": 6
+ },
+ {
+  "k": "news",
+  "t": "이재현 철학 담은 CJ 이탈리안 레스토랑 ‘올리페페’ 이촌에 5호점 추... (네이버 뉴스)",
+  "u": "https://biz.heraldcorp.com/article/10983158?ref=naver",
+  "d": "2026-12-29",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "베이커리 카페 ‘대방장’, 서울 첫 매장 은평뉴타운점 문 열어 (네이버 뉴스)",
+  "u": "https://economist.co.kr/article/view/ecn202612290044",
+  "d": "2026-12-29",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "\"이젠 광화문 직장인 맛집\"…15년 만에 돌아온 빵집의 대변신 [현장+] (네이버 뉴스)",
+  "u": "https://www.hankyung.com/article/202612297475g",
+  "d": "2026-12-29",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "4대째 맛집 vs 미쉐린 2스타…‘흑백요리사3’ 간판 건 맛의 전쟁 (네이버 뉴스)",
+  "u": "https://sports.donga.com/ent/article/all/20261229/135280980/1",
+  "d": "2026-12-29",
+  "c": "원문 기사 주소",
+  "same": 1
+ },
+ {
+  "k": "news",
+  "t": "식감 천재 디저트의 등장 머랭 롤케이크 맛집 4 (네이버 뉴스)",
+  "u": "https://woman.donga.com/3/all/12/6513109/1",
+  "d": "2026-12-28",
+  "c": "원문 기사 주소",
+  "same": 3
+ },
+ {
+  "k": "news",
+  "t": "해외선 “먹고싶다” 난리인데…“한국선 한식당 7000곳 폐업” BBC가 꼬... (네이버 뉴스)",
+  "u": "https://www.etnews.com/20261228000305",
   "d": "2026-12-28",
   "c": "원문 기사 주소"
  },
@@ -15,31 +134,18 @@
  },
  {
   "k": "news",
-  "t": "노작골부대찌개에서 닭갈비 배워 오픈한 창업 가족식당들 (브런치)",
-  "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5pdEh4UVJJWl8zRWduZU85TGEtZFhEcFJ2NEJISTVPNExWU2txNTRGWno5V0p2eDEzUU1mN083Zl9vN0o0cVMxQVFVMENMc3Z4b1E?oc=5",
-  "d": "2026-12-24",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "매머드커피, 대학로에 첫 플래그십 스토어 '로그원점' 오픈 (네이버 뉴스)",
-  "u": "https://www.newspim.com/news/view/20261224000642",
+  "t": "얼리먹답터 주목, 미리 예약해야 할 ‘흑백요리사 시즌 3’ 레스토랑 6 (네이버 뉴스)",
+  "u": "https://www.gqkorea.co.kr/2026/12/24/%ec%96%bc%eb%a6%ac%eb%a8%b9%eb%8b%b5%ed%84%b0-%ec%a3%bc%eb%aa%a9-%eb%af%b8%eb%a6%ac-%ec%98%88%ec%95%bd%ed%95%b4%ec%95%bc-%ed%95%a0-%ed%9d%91%eb%b0%b1%ec%9a%94%eb%a6%ac%ec%82%ac-%ec%8b%9c%ec%a6%8c-3/?utm_source=naver&utm_medium=partnership",
   "d": "2026-12-24",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "매머드커피, 대학로 플래그십 '로그원' 오픈…29일 부산대 '로그웨이브... (네이버 뉴스)",
-  "u": "http://www.bizwnews.com/news/articleView.html?idxno=156452",
+  "t": "르못베이커리, 24일 정식 오픈…연중 무휴 운영 (네이버 뉴스)",
+  "u": "http://www.thevaluenews.co.kr/news/view.php?idx=204709",
   "d": "2026-12-24",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "[TOP's Pick] K-디저트 브랜드 '서울호랭이', 동지팥죽 나눔…1호점 인지... (네이버 뉴스)",
-  "u": "https://www.topdaily.kr/articles/113599",
-  "d": "2026-12-23",
-  "c": "원문 기사 주소"
+  "c": "원문 기사 주소",
+  "same": 6
  },
  {
   "k": "news",
@@ -50,143 +156,189 @@
  },
  {
   "k": "news",
-  "t": "[단독] CJ제일제당 '비비고 밥상' 필리핀 상륙…인도 이어 K푸드 외식 확... (네이버 뉴스)",
-  "u": "https://www.news1.kr/industry/distribution/6395394",
+  "t": "도미노피자·써브웨이 ‘한지붕 동거’…1200호점 외식 공룡 뜬다 (이데일리)",
+  "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOM3JIMWdWc2VwZDBPVG0tLVUzUU9PWEtSVE5PU0gwR3B3YUVmUnFsRFFZQ01SX2szQmtZV1d5OWl2UVU1QTdPN0tLcmFHMjVQZ0c5RlN5Y3M1MTliOUF0UjlMVEhjcjdGXzBWYm9TS1VnNmlNZUJTcnpZcTZMSWtNUg?oc=5",
+  "d": "2026-12-22",
+  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+ },
+ {
+  "k": "news",
+  "t": "컷팅과일 전문 디저트카페 ‘모던프루츠’, 강남직영점 오픈으로 가맹사... (네이버 뉴스)",
+  "u": "https://www.gosiweek.com/article/1065592395621798",
+  "d": "2026-12-22",
+  "c": "원문 기사 주소",
+  "same": 1
+ },
+ {
+  "k": "news",
+  "t": "[포토] 폴바셋, 프리미엄 베이커리 '폴&밀도' 2호점 오픈 (네이버 뉴스)",
+  "u": "https://www.ajunews.com/view/20261222151603659",
+  "d": "2026-12-22",
+  "c": "원문 기사 주소",
+  "same": 12
+ },
+ {
+  "k": "news",
+  "t": "뚜레쥬르 이어 빕스도 간판 바꾼다…CJ푸드빌, 브랜드 새단장 속도 (네이버 뉴스)",
+  "u": "https://www.ebn.co.kr/news/articleView.html?idxno=1734997",
+  "d": "2026-12-22",
+  "c": "원문 기사 주소",
+  "same": 2
+ },
+ {
+  "k": "news",
+  "t": "[현장] 매드포갈릭, 데이트 맛집인 줄 알았는데… 직장인 회식·70대 모... (네이버 뉴스)",
+  "u": "https://www.nbntv.co.kr/news/articleView.html?idxno=4029538",
   "d": "2026-12-22",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "두쫀쿠·피자설기 바통 받은 '머랭롤'···오픈런 열기에 유통家 '총력... (네이버 뉴스)",
-  "u": "https://www.todaykorea.co.kr/news/articleView.html?idxno=410776",
-  "d": "2026-12-22",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "[포토] 폴바셋, 베이커리 카페 '폴앤밀도' 2호점 오픈 (한국경제)",
-  "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5DUU0tZHpibVNPWTFsLUZGMFRPZGR6eGxmNnotaUlzQW1aTGdqV0FDZ29qTnNNN3JSU25vazdsal9xUHV1Mmp3VFlfN2NGZTkzLVFwb1cwbDBTUQ?oc=5",
+  "t": "겨울 여행 갈 때 챙겨가기 좋은 밀키트 포장 맛집 5곳 (네이트뷰)",
+  "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5GdGJOOXdDd1YyZkFSaVp3TkcwVXl0cUR6VjJNN0tYakYxR05CS0hDa3NmYUxNM09ncldYVnFyVXZNZjdBTjVNbnNyRlFDV1ZQLWhB0gFYQVVfeXFMTVRtQVpqQnJqTWZreGJiWGxBRE9CTXNzWG8yX2xoRnc4RU1pb1lRX0RKRlBPQ2FFdVBYU1hFdnk0c2NWVU45VzVXUXpkZUJQX1hkUHlIN1lwcg?oc=5",
   "d": "2026-12-21",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
  {
   "k": "news",
-  "t": "H 마트 새크라멘토점 그랜드 오픈 (네이버 뉴스)",
-  "u": "https://www.koreatimes.com/article/11636034?utm_source=naver",
-  "d": "2026-12-19",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "H마트 새크라멘토점 그랜드오픈… 북가주도 확장 (네이버 뉴스)",
-  "u": "https://www.koreatimes.com/article/11635927?utm_source=naver",
+  "t": "“치킨 대신 점심 한 끼”…교촌, ‘교촌앤밀스’로 외식 영토 확장 (네이버 뉴스)",
+  "u": "https://www.mydaily.co.kr/page/view/2026121811095663614",
   "d": "2026-12-18",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "K-저가커피, 미국·일본서 연이어 1호점 열며 해외 영토 확장 (네이버 뉴스)",
-  "u": "https://www.newsis.com/view/NISX20261217_0003913354",
+  "t": "프렌치 다이닝 '폴', 광화문점 오픈→롯데웰푸드, '칸쵸 탐정하우스' 인... (네이버 뉴스)",
+  "u": "https://www.slist.kr/news/articleView.html?idxno=790905",
+  "d": "2026-12-18",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "남가주 곳곳 '맛집' 들어선다…내년 초 식당 10곳 오픈 (네이버 뉴스)",
+  "u": "https://www.koreadaily.com/article/20261217220916201",
+  "d": "2026-12-18",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "\"파인다이닝은 죽었다\"…세계 3위 레스토랑 '파격 결정' (네이버 뉴스)",
+  "u": "https://www.hankyung.com/article/2026121770671",
   "d": "2026-12-17",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "K저가커피 '컴포즈커피', 日 첫 진출…24일 도쿄 신주쿠에 1호점 연다 (네이버 뉴스)",
-  "u": "https://www.theguru.co.kr/news/article.html?no=111116",
-  "d": "2026-12-16",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "피자 프랜차이즈 ‘피자먹다’, 우즈베키스탄 타슈켄트 1호점 오픈… 중... (네이버 뉴스)",
-  "u": "https://www.socialvalue.kr/news/view/1065590132154818",
+  "t": "추억의 메뉴 살리고 매장 새단장… 패밀리 레스토랑 연말 고객 잡기 (네이버 뉴스)",
+  "u": "https://www.chosun.com/economy/market_trend/2026/12/15/KMYMUNZCJ5A2VLOXUACVHT4JXI/?utm_source=naver&utm_medium=referral&utm_campaign=naver-news",
   "d": "2026-12-15",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "디저트 브랜드 '서울호랭이', 명동 1호점 오픈… 노희영 브랜딩 총괄 (머니투데이)",
-  "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTRXBCVExQV01ZNWgtVnh6WDg2YUFfX3ExR3A3Sm5iTWpKYkxldGd3NTBPdFRBSGZfaEhwZ1J0WmlpeEJTVWhHT3NsUU1NLURCekZsU2doc3ktMDNCTDdsTDVqYmphN2V2T2fSAW9BVV95cUxPenE1UGZRRE5NRVRrNGMyNlk0SjlFZmlhUUttZjYxRWN3cFdsM2xwVnBfaHE1VWJTeHNlbUE5UjUtOE0xSDBxekFZMmJQZmlIbmtjQVdnUUVmeVpPcVBtbGdrelNpWF92azlZZWxtUFE?oc=5",
+  "t": "[단독] 유튜브 열풍 탄 이삭토스트, 브런치 브랜드 '릭더스푼' 론칭 (네이버 뉴스)",
+  "u": "https://bizhankook.com/articles/isaac-toast-launches-lick-the-spoon.html",
   "d": "2026-12-14",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "트리 명소에서 사진찍고 맛집으로…서비스 공개 (네이버 뉴스)",
+  "u": "https://www.newsis.com/view/NISX20261214_0003907246",
+  "d": "2026-12-14",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "'맛집 대신 점집 간다고?'…요즘 2030 우르르 몰려간 곳 [박수림의 요즘... (네이버 뉴스)",
+  "u": "https://www.hankyung.com/article/202612113540g",
+  "d": "2026-12-13",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "\"이 경험을 꼭 해보셨으면\" 프렌치파파가 키우고 싶다는 레스토랑 (네이버 뉴스)",
+  "u": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293218&CMPT_CD=P0010&utm_source=naver&utm_medium=newsearch&utm_campaign=naver_news",
+  "d": "2026-12-12",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "차승원, 여의도에 밥차 열었다…박명수·엔믹스까지 줄 선 맛집 인증 ('... (네이버 뉴스)",
+  "u": "https://www.tenasia.co.kr/article/2026121133474",
+  "d": "2026-12-11",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "롯데·신세계·현대百, 식품관에 승부수···맛집·프리미엄 장보기로... (네이버 뉴스)",
+  "u": "https://www.polinews.co.kr/news/articleView.html?idxno=750507",
+  "d": "2026-12-11",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "매일유업, 발달장애인·느린학습자 셰프학교 수료생 운영 팝업 레스토랑 후원 (비즈니스포스트)",
+  "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1YTjdOSlpEaXNKdGZmdXlpd091bjd6UmNMZGRxazlPS0N0MFo2T3lBbE5rcW9kbVh0aHJuNFZHaG1wSGNXM3VTZFZEV1padmlrdXhITW1BcnNZUXFxa1hubmg4ZUFBZ3NXekNjVm5DcTZPdDg?oc=5",
+  "d": "2026-12-10",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
  {
   "k": "news",
-  "t": "디저트 브랜드 '서울호랭이', 명동 1호점 오픈… 노희영 브랜딩 총괄 (네이버 뉴스)",
-  "u": "https://www.mt.co.kr/living/2026/12/14/2026121415262050774",
-  "d": "2026-12-14",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "서울호랭이, 명동 1호점 오픈…노희영 손잡고 '한국 대표 K디저트' 도전 (네이버 뉴스)",
-  "u": "https://view.asiae.co.kr/article/2026121414555496591",
-  "d": "2026-12-14",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "노희영표 K디저트 ‘서울호랭이’, 명동 1호점 오픈…“글로벌 브랜드로... (네이버 뉴스)",
-  "u": "https://www.etoday.co.kr/news/view/2660573",
-  "d": "2026-12-14",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "서울호랭이, 명동 1호점 오픈…전통 식재료 '팥' 앞세워 K디저트 시장 공... (네이버 뉴스)",
-  "u": "https://daily.hankooki.com/news/articleView.html?idxno=1435225",
-  "d": "2026-12-14",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "[단독] 미숫가루·인절미빵으로 뉴욕 공략…메가커피 미국 상륙 (네이버 뉴스)",
-  "u": "https://www.mk.co.kr/article/12233454",
-  "d": "2026-12-14",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "메가MGC커피, 미국 1호점 가오픈... 내년 1분기 정식 개점 (네이버 뉴스)",
-  "u": "https://www.meconomynews.com/news/articleView.html?idxno=204838",
-  "d": "2026-12-14",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "오니기리 고리짱, 부산에 국내 2호점 오픈 (이넷뉴스)",
-  "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBLMWpldXdRbjNTdE5aNWVlNFpwa2k1OGVTNzRuOWF1RWU1RG9vMFBPM2djbXRlQ1FHZ0I1VTJsTHpyV2EwSVBCRDRVYkNMaGpXN2stU1l0Z1JSSm85V3J0UjBjMEs2cFlQclJketIBcEFVX3lxTFB6VE9DT3BZbm5oQWliNEgwZFdvLVp5R3BzV18xR3JaRkN6clZnQkZHdmVqeUF4XzAtOWVXdUtYLTZMYVdKVEg5LVV0ZmpHNDNJMEhTc2toYjMxTlV2bC1PX2JheFd5RWlzT2w0X2dFdW4?oc=5",
+  "t": "오뚜기 타바스코, 성수동 레스토랑 8곳과 크리스마스 캠페인 (푸드투데이)",
+  "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE90WjgxMUVJZXhON0dUc0VaNTJVTHpKNWJzaGdHVEhyWk5NTms3VHdnTDRfTlJ1emI5WTZxNGdybHJLWlc5bGtTam1XNkdHZktza2E4dGJhQjJ0dndtdFM4RHlLUGtJUQ?oc=5",
   "d": "2026-12-09",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
  {
   "k": "news",
-  "t": "[현장POP] 치폴레도 커먼이츠도 강남으로…외식기업 1호점은 왜 '강남대로'를 선택할까? (데일리팝)",
-  "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9tNGdzWTh2aVk4S3E5X05KQW9vTnU3OEZPeV9zb1kteHlWWUMybVU0YkpzaWE3TV9aSVR6dEN5WW15aUR6bnEyZVF1bWplTnlYMng2eUR3WmZpU1JxRHlldUxTNnRqMkJu?oc=5",
+  "t": "'빕스 고급화·신규 론칭'…이건일 CJ푸드빌 대표, 외식 경쟁력 키운다 (네이버 뉴스)",
+  "u": "https://www.insightkorea.co.kr/news/articleView.html?idxno=260945",
+  "d": "2026-12-09",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "배달 음식점·무인 카페 집중 점검했더니…맛집 간판 무색한 위생관리 (www.ebn.co.kr)",
+  "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE01cGFKMENHSWJoQ2ZvVmdscTRpYXYxVlR3SEJEQVZ4Nlg4SVl0bnROa3BRRHNrZVV6U0dPa0ViMVdYWTE0Rmh2SE1GUUNNMlhmSHR6MmJWVERPV09QZFJaQWRseWNOQ3Uy?oc=5",
   "d": "2026-12-08",
   "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
  },
  {
   "k": "news",
-  "t": "[현장POP] 치폴레도 커먼이츠도 강남으로…외식기업 1호점은 왜 '강남대... (네이버 뉴스)",
-  "u": "http://www.dailypop.kr/news/articleView.html?idxno=105475",
+  "t": "유명 레스토랑은 예약 전쟁...한끼 95만원 코스에도 몰렸다 (네이버 뉴스)",
+  "u": "https://cooknchefnews.com/news/view/1065579523160187",
   "d": "2026-12-08",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "BBQ, 아프리카로 K치킨 영토 확장… 내달 에티오피아 1호점 (파이낸셜뉴스)",
-  "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBEX1FQbnZtZ0lUbmhKSFI2NF9CQWVVLThQaEc2bW1CVnIwMkdGSWpMMVdSOE42SzgwZ1RTYjMyZGxSOUFYWlF5R2ExMGdoLWVuNG0taDMxSTRFQQ?oc=5",
-  "d": "2026-12-07",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+  "t": "백화점‧기차역‧편의점에서부터 유명 맛집까지..더 가까워진 '우리술' (네이버 뉴스)",
+  "u": "https://www.newsam.co.kr/news/article.html?no=44653",
+  "d": "2026-12-08",
+  "c": "원문 기사 주소",
+  "same": 2
  },
  {
   "k": "news",
-  "t": "[역사속 오늘리뷰] 12월 4일 버거킹 첫 매장 오픈 (파이낸셜리뷰)",
-  "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA2bG14NFdQSnRERVgwSjQ4ajZCcnN0WXpOeGdjNEZvbkEzeFF0OHdfTUczNXJGazJja1JWU19leUVGVml0SDVfeV85QVFCRmp0eW1wUWdfYTFFdjlJNjdJcTBKWG9xV1hOaU9DZTI4QTU4RWJZaVE?oc=5",
-  "d": "2026-12-04",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+  "t": "전통주, 기차역·백화점·유명 맛집 '진출' (네이버 뉴스)",
+  "u": "https://news.tf.co.kr/read/economy/2397620.htm",
+  "d": "2026-12-07",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "\"우리 동네 잡채 붕어빵 맛집 어디야?\"…뷔페같은 '붕세권' 섭렵하려면... (네이버 뉴스)",
+  "u": "https://view.asiae.co.kr/article/2026120415493616161",
+  "d": "2026-12-06",
+  "c": "원문 기사 주소"
+ },
+ {
+  "k": "news",
+  "t": "한섬 '사델스 앳 키스', 크리스마스 다이닝 사전예약 오픈 (네이버 뉴스)",
+  "u": "https://www.slist.kr/news/articleView.html?idxno=787477",
+  "d": "2026-12-06",
+  "c": "원문 기사 주소"
  },
  {
   "k": "news",
@@ -211,171 +363,112 @@
  },
  {
   "k": "news",
-  "t": "CJ푸드빌, ‘커먼이츠’ 강남 1호점 개점···‘따뜻한 건강식’으로 직장인 공략 (캠페인 인사이트)",
-  "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5vX0pmSTRrc0lwdVFWcmdpUzltQlgwMVJXamdLX21YX1B3OEVndEFTSmM1UWpjbzhmYW1WYi1PN2hKc19sYmlkTy1yMXo3N25OU0VwbWo5Mkd1UEVzT1RicmRVRnYxZ1JFYlFwT0E3YlhfYVZM?oc=5",
-  "d": "2026-12-03",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
+  "t": "[기획] 빵 성장 한계에…외식 영토 넓히는 CJ푸드빌 (네이버 뉴스)",
+  "u": "https://www.tleaves.co.kr/news/articleView.html?idxno=10250",
+  "d": "2026-12-04",
+  "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "[현장] CJ푸드빌 신규 외식 브랜드 ‘커먼이츠’… 강남역 1호점 오픈 (미디어워치)",
-  "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5idzE2bUt4NUVXTUJTa0I1NjlGYy15bmw1S1N6MUlZd0M1Ul8zVFpsSWhZX1F1TEFWaDZHUlBkalgtSVotSmV0azhYandYckJheHQ0YTBJN29ZM2ZrOTRjTlRpdw?oc=5",
-  "d": "2026-12-03",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 강남역에 건강 간편식 브랜드 '커먼이츠' 1호점 개점 (서울경제TV)",
-  "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB1Q2VhWlhRSE1FOE1KS0hEN1ZrN3FLdHlXR3pLZ3MwRnJaNTUybTVlWDlsZ004bkdSNlJoaHZlSGNGcTBpWXpVWWxLc2luM2t2VzhyWTdscnFNYkl1WWkyR2tmZUI?oc=5",
-  "d": "2026-12-03",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "[현장] “마트야 카페야?”…CJ푸드빌 ‘커먼이츠’ 1호점 가보니 (네이버 뉴스)",
-  "u": "https://www.ekn.kr/web/view.php?key=20261203022418010",
+  "t": "잠실 한복판 '층간 대결'까지…패밀리레스토랑 4사 4색 생존법[NW리포트... (네이버 뉴스)",
+  "u": "https://www.newsway.co.kr/news/view?ud=2026120315370439741",
   "d": "2026-12-03",
   "c": "원문 기사 주소"
  },
  {
   "k": "news",
-  "t": "[현장] CJ푸드빌 신규 외식 브랜드 ‘커먼이츠’… 강남역 1호점 오픈 (네이버 뉴스)",
-  "u": "https://www.mediawatch.kr/news/article.html?no=261994",
-  "d": "2026-12-03",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 강남역에 건강 간편식 브랜드 '커먼이츠' 1호점 개점 (네이버 뉴스)",
-  "u": "https://www.sentv.co.kr/article/view/sentv202612030035",
-  "d": "2026-12-03",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 직장인 점심 겨냥 ‘커먼이츠’ 오픈…강남·광화문에 새 매... (네이버 뉴스)",
-  "u": "https://www.sedaily.com/article/20121979?ref=naver",
-  "d": "2026-12-03",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌 ‘커먼이츠’ 1호점… 건강 간편식 시장 공략 (네이버 뉴스)",
-  "u": "https://www.donga.com/news/Economy/article/all/20261202/135133032/2",
-  "d": "2026-12-03",
-  "c": "원문 기사 주소"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, '커먼이츠' 1호점 오픈…이건일 \"웰니스 라이트밀 표준 제시\" (뉴스포스트)",
-  "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA2SkM0NkdqNUQxRmJIM3VtRG9SS3prQ0RGdEVaeWR3X2p0R3hyOE1xdXk0UGYtWDljc0lGQ0xHdjVWOEZVVnlnYm1VZFd0azZNWlhXdlNIM0FTN04zY3dlWVVRWkJESjhKUkE?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 라이트밀 브랜드 ‘커먼이츠(COMMON EATS)’ 공개… 3일 강남역 1호점 오픈 (파이낸셜투데이)",
-  "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zNzFNWG9GOWhOQWJCZ25JN19HVXFvN0pyUGdNUmJCc09BdGFjRXkwZ2xMclhvdy1zOVJIRXZibVVoMUlSNEFSZUdDdWlmT2pEUlo3YTNhVTA0VnA1TDg0YjZFMjJ1ZC1ldkHSAW5BVV95cUxPS1dBdlpKUE9rblQ3eHBZTnNDRzVrN3k2V2tNOE01aDQwLWRaSTJxMXpnWEN0Nm9VOHJUOTN5Y2xfUC1UM0NzMS1BZlp6V3l5VWI2Ui16Y0RkUUstRDdGenVuQi1VY25pOF9DVzVDZw?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 라이트밀 신규 브랜드 '커먼이츠' 강남역 1호점 3일 오픈 (위키트리)",
-  "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1pU3dubUZwdXBFaVNsajR5eFhacE5GYUptLTBjeTZnSkZsR0VRZWxtcEFibWdnV0dMa3NQS1A4amZ4c2k1eEZobjBEd2JVcGlTSDZ4VUVn?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 서울 강남역에 라이트밀 브랜드 '커먼이츠' 1호점 오픈 (비즈트리뷴)",
-  "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50cDdLSzMzbFJmWW9IMWh0M3hreWFJU2NyNTBLeTdlVnQ0ZU1LelRSR09zOVRoeFRDVk82dmhnalI1cHFPeGZNcEQyRGJRVDVMaFhrNjgxVU56NVQzRGZhdEVNX1VHTDJrQTdPT0x5Ylc?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 건강 간편식 브랜드 '커먼이츠' 강남역에 1호점 오픈 (스포츠한국)",
-  "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5aZWlvY0pITUtEVFpMdGZUeWJDNUx0eXFkNG1rdHQ4QlJJZWFSVnh6ckRvZlA1QzZsQ0lxdUVVa0hLZlRmYUdRX2xVSS1vTnpNRlg1amljQV9HNm5DXzhFSEhMU1NMT19SaUx4Tm9XRlLSAXRBVV95cUxPT1ZfVEYwMF9SaUJfR3d5aXpFYU5ZRkFacDFXUFZMTDhteXJjd09DQ1JyWHY4VTVwWEVFQnlHQVpvdlNiaDl0YTBIV3dMSHVGdGJOY21Gdnc1MldfWXVLSGpXOG1lQWtwS3NXNGFaN3AxWTZNZA?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "[현장] CJ푸드빌 '커먼이츠' 강남역 첫선…\"가장 높은 기준으로 보통의 식사를\" (핀포인트뉴스)",
-  "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBzTU4wSzJIVnlBZmNNZmkxaFMzRl9Td1p6V0FNbU14MHkxdVFKaDBNQkRheXhac3ZaVmhFUXpuZFdZTVlINE1oY1dheG5DTmF6Ui1qZ19IUXh0OUpjeXUyMUp1ay1YckIzVlRoOG1UMlQ0RE0?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 신규 라이트밀 브랜드 '커먼이츠' 강남역에 1호점 (스트레이트뉴스)",
-  "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8wdWdQVjZFMnJOZUt1c0lVMzlpMzlCazNfUWhjc05aRVpIUWI0STFic2dKSmVaRW51MEVFWlh6X0hFbTlwNUxLX3gzQkU5SlJILUZfMXN4ckZreTVTWTRiWHY1cFM2T2RIQXFrdVEwakljUEXSAXdBVV95cUxNa1pnZmpBM204UHo5bEFxZUx5S2wtTGVIV19aSG9RdHNEeW1qaW93ZEFtcEFmVU1qY1Y2ZUVibGNOMTZueEZyX3NwOVlyQVNPdVZNeUQ0Zkxpd210SGRKd2hFeWJKQXVreERJRmRONTFCSm5qS3IzYw?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 주요 오피스·주거 상권 공략..‘COMMON EATS’ 1호점 강남점 선봬 (한국정경신문)",
-  "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9faS0weVloSHRJNGZGQ2ZJQmxyODYxS2E0Z2FselBlNDJZV1N5Q2JHUVpFMnI5SW1QVzg0blM3Vi1RZjNiblJSQU1pbENoUDJCU1E?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, '커먼이츠' 강남역 첫선...라이트밀 시장 공략 나서 (뉴스후플러스)",
-  "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1sT0cyLUtQWGpudnF2cEVITTRGMXpTWVNReFpWVkhBdm51Nm9YU3dzYVVyMHY2b2lDSDFmZTBHSWp4RjVDbDRfS01OVERETXhXUWpqbjRzMWRQcmUxNXRjQm5BSGU2YjRwU1JCbVVn?oc=5",
-  "d": "2026-12-02",
-  "c": "구글 뉴스 링크라 원문은 제목으로 다시 찾아 확인"
- },
- {
-  "k": "news",
-  "t": "CJ푸드빌, 라이트밀 브랜드 '커먼이츠' 강남역에 1호점 (네이버 뉴스)",
-  "u": "http://www.breaknews.com/1256213",
+  "t": "삼양식품, 식물성 데일리 푸드브랜드 '칙키피' 선보여 (네이버 뉴스)",
+  "u": "http://www.biztribune.co.kr/news/articleView.html?idxno=363621",
   "d": "2026-12-02",
   "c": "원문 기사 주소"
  },
  {
-  "k": "news",
-  "t": "CJ푸드빌, 서울 강남역에 라이트밀 브랜드 '커먼이츠' 1호점 오픈 (네이버 뉴스)",
-  "u": "http://www.biztribune.co.kr/news/articleView.html?idxno=363617",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
+  "k": "blog",
+  "t": "한국 상륙한 오니기리 고리짱 더현대서울점 후기 줄서서먹는 일본 주먹밥 맛집",
+  "u": "https://blog.naver.com/bchr523/224512270662",
+  "d": "2026-12-11",
+  "c": "더현대서울에서 쇼핑하다가 사람들이 줄을 서 있는 매장을 발견했는데요. 무슨 맛집이길래 이렇게 줄을 서나 궁금해서 저도 한번 먹어보기로 했어요. ​ 알고 보니...인기를 얻은 오니기리 전문점인데요. ​ 2026년 11월 13일 더현대서울에 국내 1호점을 오픈하면서 한국에서도 맛볼 수 있게",
+  "w": 1
  },
  {
-  "k": "news",
-  "t": "CJ푸드빌, 라이트밀 브랜드 ‘커먼이츠’ 선보여…강남역에 1호점 (네이버 뉴스)",
-  "u": "https://www.lawissue.co.kr/view.php?ud=202612021704029571204ead0791_12",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
+  "k": "blog",
+  "t": "일본 인기 아부라소바 기린지 한국 1호점 합정 오픈 예정! 위치 정보",
+  "u": "https://blog.naver.com/nhjcjs/224493697762",
+  "d": "2026-11-26",
+  "c": "취향에 따라 식초와 고추기름을 추가해 먹는 것도 아부라소바의 매력이죠! 요즘 국내에서도 아부라소바에 대한 관심이 높아지고 있는데 일본 인기 브랜드까지...합정역맛집 #합정신상맛집 #합정라멘 #홍대아부라소바 #홍대신상맛집 #일본아부라소바 #일본라멘 #일본맛집한국상륙 #한국1호점 #합정오픈",
+  "w": 1
  },
  {
-  "k": "news",
-  "t": "CJ푸드빌, 주요 오피스·주거 상권 공략..‘COMMON EATS’ 1호점 강남점... (네이버 뉴스)",
-  "u": "https://kpenews.com/View.aspx?No=4340317",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
+  "k": "blog",
+  "t": "강남 신사역 맛집 회식 장소 추천 치보 신사점, 일본 오사카에서 상륙한 본토 오코노미야끼",
+  "u": "https://blog.naver.com/yaungsubin/224490486203",
+  "d": "2026-11-25",
+  "c": "2024년 국내에 첫 1호점을 오픈했다고 한다. ​ 아싸, 바로 우리 회사 앞 ㅎㅎ~ ​ ​ 그간 가봐야지, 가봐야지 싶다가 치보 신사 가로수길점에 드디어 다녀왔다. ​ 일본식 철판요리를 좋아하는 편이기도 하고, 오코노미야끼 종류에 따라 어떻게 다른지 궁금했던 터라 기대했던 곳. ​ ​",
+  "w": 1
  },
  {
-  "k": "news",
-  "t": "CJ푸드빌, '커먼이츠' 론칭…3일 강남역 인근 1호점 그랜드 오픈 (네이버 뉴스)",
-  "u": "http://www.srtimes.kr/news/articleView.html?idxno=219306",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
+  "k": "blog",
+  "t": "천안 신세계백화점 차백도 평일 웨이팅 없이 방문 NCT 재민픽 망고포멜로사고 솔직후기",
+  "u": "https://blog.naver.com/ok8202_2/224533649934",
+  "d": "2026-12-28",
+  "c": "평일 웨이팅 없이 방문 NCT 재 픽 망고포멜로사고 솔직후기 성탄절 연휴에 교보문고 쇼핑하러 간김에 푸드코트에 들러 천안 신세계백화점에 오픈한 핫플레이스 차백도(ChaPanda) 다녀왔습니다. #차백도 ​ 천안사람들 신세계백화점에 모두 모였나봐요. 아니 무슨 사람들이 이렇게 많은지...",
+  "near": 1
  },
  {
-  "k": "news",
-  "t": "'CJ 웰니스' 시험대 오른 커먼이츠 1호점…버거와 포케 사이 '1만원대 점... (네이버 뉴스)",
-  "u": "https://www.newspim.com/news/view/20261202001147",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
+  "k": "blog",
+  "t": "[서포터즈] 교촌 앤 밀스 1호점 | 서현역 근처 맛집 추천 | 팝업스토어 | 신규 오픈",
+  "u": "https://blog.naver.com/lemonlos2y/224533044286",
+  "d": "2026-12-27",
+  "c": "스페셜 버거번 옵션 ​ 참고하셔서 방문하게 되실 때 꼭 먹어 보시길 바라요! ​ 치밥(CHI-BAP) 치킨덮밥 여러분은 치밥 좋아하시나요? ​ 저는 전 날 먹고 남은 식은 치킨과 밥 먹는게 너무 맛있어서 일부러 치킨을 많이 남기기도 할 정도로 치킨+밥 조합을 정말 좋아하는데요! ​ 교촌",
+  "near": 1
  },
  {
-  "k": "news",
-  "t": "CJ푸드빌, 강남역에 ‘커먼이츠’ 1호점…라이트밀 시장 공략 (네이버 뉴스)",
-  "u": "https://www.segye.com/newsView/20261202516764?OutUrl=naver",
-  "d": "2026-12-02",
-  "c": "원문 기사 주소"
+  "k": "blog",
+  "t": "치킨의 새로운 변신! 교촌 앤 밀스 서현역 1호점 오픈 소식🙌🏻",
+  "u": "https://blog.naver.com/qrqr1515/224532881314",
+  "d": "2026-12-27",
+  "c": "든든한 버거를 즐기고 싶다면 직화더블스테이크치버도 주목해 보세요. 갈비소스로 맛을 낸 닭다리살 패티 두 장을 직접 그릴에 구워 직화의 풍미를 살린 메뉴라고 합니다. ​ ​ [[ 든든하게 즐기는 치밥(CHI-BAP) ]] 치킨에 밥 조합, 다들 좋아하시죠? 치밥은 교촌만의 노하우로 조리한",
+  "near": 1
+ },
+ {
+  "k": "blog",
+  "t": "천안 신부동 마음의평화, 서촌 감성 제철 한식 맛집 오픈런 후기",
+  "u": "https://blog.naver.com/sesame_yoon/224532289515",
+  "d": "2026-12-27",
+  "c": "공유) 신부동 웨이팅 23팀이라는 신상 한식집…! 직접 먹어봤습니닷 오픈한 지 얼마 안 됐는데 벌써 웨이팅…?! 걍 평범한 인스타 갬성맛집 아닐까 궁금하더라구요? 주말 오픈 30분 전에 갔는데 이미 대기 두 팀 ㄷㄷ 저는 20분 정도 기다렸는데 나올 때 보니까 웨이팅 23팀에 예상 대기",
+  "near": 1
+ },
+ {
+  "k": "blog",
+  "t": "상품 가득 교촌앤밀스 1호점- 분당 서현역 내돈내산 솔직 방문 후기",
+  "u": "https://blog.naver.com/done1t/224531594339",
+  "d": "2026-12-26",
+  "c": "11:00 - 19:00 (15:00 - 16:00 브레이크타임) ​ 12/30(수) 정식 오픈부터 10:00-24:00 오픈 23:00 라스트오더 홀 영업의 경우 오후 10시 종료. 아마 반응보고...잘 돼서 글로벌로 수출되면 국위선양이지 싶어요. 실물 메뉴판이에요. 버거는 7500원",
+  "near": 1
+ },
+ {
+  "k": "blog",
+  "t": "교촌치킨의 새로운 한 끼! 치버부터 소스바까지, 교촌 앤 밀스 서현역 1호점 오픈 소식 🍗",
+  "u": "https://blog.naver.com/yunlog404/224530615527",
+  "d": "2026-12-25",
+  "c": "보틀에 한국적인 요소를 더했다는 점이 재미있었어요. ​ 좌석 구성 역시 다양한 라이프 스타일을 고려했다고 해요. 혼자서 편하게 식사할 수 있는 바 테이블부터...공간 곳곳에 세심하게 신경 쓴 점이 돋보여요. 4. 드디어 신규오픈! 📍 교촌앤밀스 1호점 서현역점 ​ 그렇다면 교촌앤밀스의 ",
+  "near": 1
+ },
+ {
+  "k": "blog",
+  "t": "웨이팅만 2시간? 동탄 분하소 과일 찹쌀떡 맛집 솔직 리뷰(+꿀팁)",
+  "u": "https://blog.naver.com/hearts1012/224529911882",
+  "d": "2026-12-25",
+  "c": "신상 리뷰어 육하망칙입니다. ​ 요즘 과일 찹쌀떡이 진짜 인기인데 동탄에도 오픈 전부터 줄 서는 유명한 과일 찹쌀떡 맛집이 있다고 해서 한번 오픈런 후 구매해...찹쌀떡 솔직 리뷰 시작해보도록 하겠습니다. ​ ​ 📍목차 ① 동탄 과일 찹쌀떡 맛집 &#39;분하소&#39; 정보 및 웨이팅",
+  "near": 1
+ },
+ {
+  "k": "blog",
+  "t": "[교촌치킨 K-스피커스 13기] 교촌치킨 교촌 앤 밀스 메뉴 추천! 서현역 1호점 오픈 전 알아보기",
+  "u": "https://blog.naver.com/hongji8767/224527035411",
+  "d": "2026-12-23",
+  "c": "밀스는 버거부터 밥, 볼, 롤까지 다양한 형태의 치킨 식사를 제안하고 있습니다. ​ 방문하는 사람의 취향이나 식사 상황에 따라 메뉴를 선택할 수 있다는 점이 매력적입니다. ​ ​ 2. 소스 하나로 달라지는 나만의 한 끼! ​ 교촌 앤 밀스에서 특히 기대되는 공간 중 하나는 바로 소스바입",
+  "near": 1
  },
  {
   "k": "blog",
@@ -386,17 +479,24 @@
  },
  {
   "k": "blog",
+  "t": "국밥창업 24시 상권에 여는 서울 첫 매장! 지장수전주콩나물국밥",
+  "u": "https://blog.naver.com/crowed_best/224536170580",
+  "d": "2026-12-30",
+  "c": "가족 외식, 반주 손님 뚝배기불고기, 제육철판 밤 10시 이후 막차를 놓친 사람, 혼자 야식을 먹는 사람 해장국, 메밀전병 아래 시간대별 고객과 메뉴는 상권 검토를 위한 예시다. 다섯 시간대를 한 메뉴로 채우기는 어렵다. 이 브랜드가 30여 가지 메뉴를 두는 이유가 여기에 있다. 새벽 "
+ },
+ {
+  "k": "blog",
+  "t": "일본 스퀴시 전문점 '푸닛코 바이 토코토이즈' 한국 1호점 오픈 총정리, 쫀득 토마토 시리즈·사전 초대...",
+  "u": "https://untruth1.tistory.com/9",
+  "d": "2026-12-30",
+  "c": "모으고 싶어지는 사랑스러운 디자인이 특징으로, 수플레·컵케이크 등 진짜 디저트를 꼭 닮은 오리지널 비주얼의 스퀴시를 주력으로 합니다. 일본에서는 2026년...매장을 넓혀 왔습니다. 이번 현대백화점 신촌 U-PLEX점이 해외 1호점이자 한국 1호점입니다. 매장이 들어서는 신촌은 여러 대"
+ },
+ {
+  "k": "blog",
   "t": "이치란 라멘 한국 입점 루머와 오사카 웨이팅 후기 총정리",
   "u": "https://blog.naver.com/pry282/224535220297",
   "d": "2026-12-29",
   "c": "분이 손꼽아 기다리시는 이치란 라멘 한국 입점 소식은 아직 확정된 식당 오픈이 아니라는 점 다시 한번 짚어드립니다. 오프라인 1호점 식당이든 새로운 간편식...맛있는 하루 보내세요 굳굳! ​ ​ #이치란라멘한국입점 #이치란라멘 #이치란라멘웨이팅 #오사카이치란라멘 #이치란라멘가격 #이치란"
- },
- {
-  "k": "blog",
-  "t": "호치민 쉐이크쉑 타오디엔｜베트남 1호점 쉑버거 12만 5천 동 후기",
-  "u": "https://how0to0live0in0vn.tistory.com/157",
-  "d": "2026-12-29",
-  "c": "334,800동. 호치민 쉐이크쉑(Shake Shack) 타오디엔점, 베트남 1호점에서 쉑버거와 치즈 프라이, 바닐라 쉐이크를 시키고 키오스크에 찍힌 금액이에요. 웨이팅을...쉑 타오디엔 쉐이크쉑 타오디엔점은 2026년 12월 6일 문을 열었어요. 오픈한다는 이야기는 진작 들었는데, 막"
  },
  {
   "k": "blog",
@@ -428,6 +528,13 @@
  },
  {
   "k": "blog",
+  "t": "📍부산 남포동 자갈치시장 맛집 _ 백화양곱창 1호점 추천",
+  "u": "https://blog.naver.com/lullukkk/224534999248",
+  "d": "2026-12-29",
+  "c": "휴무 매달 1,3,5번째 일요일) ​ ​ ​ 저녁엔 3-40분 웨이팅했었는데 점심시간이라 한가해서 바로 입장 성공 이번엔 1호점으로 함 가봤어요 ​ 오픈시간 딱맞춰 들어왔는데도 1호점에는 벌써 많이들 앉아계셨음,,! ​ ​ ​ 1호점 굳이굳이 최대단점이라 하면 바로 문앞이라 문 열릴때마"
+ },
+ {
+  "k": "blog",
   "t": "사당 소곱창 웨이팅 모임 장소로 인기 있는 바른황소곱창",
   "u": "https://blog.naver.com/dpdlcl612/224534907259",
   "d": "2026-12-29",
@@ -435,17 +542,10 @@
  },
  {
   "k": "blog",
-  "t": "강남역맛집 치폴레 강남점 평일 저녁 웨이팅 메뉴 추천 가격 포장 꿀팁",
-  "u": "https://blog.naver.com/behappyrn/224527191485",
-  "d": "2026-12-29",
-  "c": "강남역 쉐이크쉑 바로 옆이라 찾기도 쉽답니다 자체 주차는 불가한 곳이니까 차 가져오시기보다는 대중교통 추천드려요 ! ​ 2026년 9월에 문을 연 한국 1호점이자 아시아 첫 매장이라 그런지 방문객이 정말 꾸준한 편이에요 ​ 매장은 약 96석 규모에 오픈키친으로 넓고 쾌적해요 셀프 스테이"
- },
- {
-  "k": "blog",
   "t": "2026년 12월 기준 서울 핫한 맛집 BEST 10 엄선! (위치·영업시간·대표메뉴·웨이팅 꿀팁)",
   "u": "https://mynews7351.tistory.com/5",
   "d": "2026-12-29",
-  "c": "전 새 주소(중구 퇴계로 129)를 꼭 확인하고 가시는 것이 좋습니다. 진한 닭 육수에 고소하게 볶은 다진 고기 고명과 부드러운 완탕, 야들야들한 면발이...안내받습니다. 약 420석 규모의 대형 매장이라 회전이 매우 빠른 편이며, 오픈 직후나 오후 3~4시에 들르시면 여유롭게 식사하실"
+  "c": "넷플릭스 &#39;흑백요리사&#39;에서 &#39;만찢남&#39;으로 큰 화제를 모았던 조광효 셰프의 조광201이 2026년 12월 23일 서울숲·뚝섬역 앞으로 확장 이전 오픈하며 다시 한 번 폭발적인 관심을 받고 있습니다. 기존 송파 시절의 협소한 좌석 아쉬움을 덜어 내고 훨씬 넉넉한"
  },
  {
   "k": "blog",
@@ -463,13 +563,6 @@
  },
  {
   "k": "blog",
-  "t": "천안 신세계백화점 차백도 평일 웨이팅 없이 방문 NCT 재민픽 망고포멜로사고 솔직후기",
-  "u": "https://blog.naver.com/ok8202_2/224533649934",
-  "d": "2026-12-28",
-  "c": "평일 웨이팅 없이 방문 NCT 재 픽 망고포멜로사고 솔직후기 성탄절 연휴에 교보문고 쇼핑하러 간김에 푸드코트에 들러 천안 신세계백화점에 오픈한 핫플레이스 차백도(ChaPanda) 다녀왔습니다. #차백도 ​ 천안사람들 신세계백화점에 모두 모였나봐요. 아니 무슨 사람들이 이렇게 많은지..."
- },
- {
-  "k": "blog",
   "t": "이치란라멘 한국 상륙 드디어 현실로? 2027년 1월 1일 오픈 예고 한국 1호점 위치는?",
   "u": "https://blog.naver.com/13-00/224533477170",
   "d": "2026-12-28",
@@ -481,6 +574,13 @@
   "u": "https://blog.naver.com/rubi14/224534268880",
   "d": "2026-12-28",
   "c": "점심은 미쉐린 가이드 서울 2026에 소개된 서촌 맛집 ‘안덕’에서 먹었어요. 추운 날 따뜻한 국물이 당겨 찾아간 곳인데, 손만둣국과 함께 주문한 콩전도 기억...걸 수 있어서, 추운 날 매장 앞에 오래 서 있지 않아도 돼서 편했어요. 오픈 시간에 맞출 수 있다면 오픈런을 추천하고, 저"
+ },
+ {
+  "k": "blog",
+  "t": "[송파 마천동 맛집] 제주토방탕수육 마천1호점 특대 사이즈 솔직 후기 (서울페이 가능)",
+  "u": "https://blog.naver.com/mihee826/224534150051",
+  "d": "2026-12-28",
+  "c": "가족 외식이나 야식 메뉴로 정말 자주 이용하는 곳이에요. 직접 포장해 온 돼지고기 탕수육 특대(25,000원) 후기와 함께 방문 전 꼭 알아야 할 영업시간, 마감시간, 메뉴 정보를 깔끔하게 정리해 드립니다. ​ ​ 제주토방탕수육 마천1호점 기본 정보 및 영업시간 방문이나 전화 주문 전,"
  },
  {
   "k": "blog",
@@ -512,20 +612,6 @@
  },
  {
   "k": "blog",
-  "t": "[서포터즈] 교촌 앤 밀스 1호점 | 서현역 근처 맛집 추천 | 팝업스토어 | 신규 오픈",
-  "u": "https://blog.naver.com/lemonlos2y/224533044286",
-  "d": "2026-12-27",
-  "c": "스페셜 버거번 옵션 ​ 참고하셔서 방문하게 되실 때 꼭 먹어 보시길 바라요! ​ 치밥(CHI-BAP) 치킨덮밥 여러분은 치밥 좋아하시나요? ​ 저는 전 날 먹고 남은 식은 치킨과 밥 먹는게 너무 맛있어서 일부러 치킨을 많이 남기기도 할 정도로 치킨+밥 조합을 정말 좋아하는데요! ​ 교촌"
- },
- {
-  "k": "blog",
-  "t": "치킨의 새로운 변신! 교촌 앤 밀스 서현역 1호점 오픈 소식🙌🏻",
-  "u": "https://blog.naver.com/qrqr1515/224532881314",
-  "d": "2026-12-27",
-  "c": "든든한 버거를 즐기고 싶다면 직화더블스테이크치버도 주목해 보세요. 갈비소스로 맛을 낸 닭다리살 패티 두 장을 직접 그릴에 구워 직화의 풍미를 살린 메뉴라고 합니다. ​ ​ [[ 든든하게 즐기는 치밥(CHI-BAP) ]] 치킨에 밥 조합, 다들 좋아하시죠? 치밥은 교촌만의 노하우로 조리한"
- },
- {
-  "k": "blog",
   "t": "남양주 별내 장어의꿈 총정리｜민물장어 1kg 31,000원·상차림 5,000원·웨이팅·주차",
   "u": "https://blog.naver.com/leememe/224531173335",
   "d": "2026-12-26",
@@ -547,13 +633,6 @@
  },
  {
   "k": "blog",
-  "t": "상품 가득 교촌앤밀스 1호점- 분당 서현역 내돈내산 솔직 방문 후기",
-  "u": "https://blog.naver.com/done1t/224531594339",
-  "d": "2026-12-26",
-  "c": "11:00 - 19:00 (15:00 - 16:00 브레이크타임) ​ 12/30(수) 정식 오픈부터 10:00-24:00 오픈 23:00 라스트오더 홀 영업의 경우 오후 10시 종료. 아마 반응보고...잘 돼서 글로벌로 수출되면 국위선양이지 싶어요. 실물 메뉴판이에요. 버거는 7500원"
- },
- {
-  "k": "blog",
   "t": "함평 키친205 본점 : 크리스마스 당일 오픈런(10:30) 웨이팅·인당 구매제한(1판+2조각)·딸기밭케이크...",
   "u": "https://blog.naver.com/dngurtldhs/224530744550",
   "d": "2026-12-25",
@@ -561,24 +640,10 @@
  },
  {
   "k": "blog",
-  "t": "교촌치킨의 새로운 한 끼! 치버부터 소스바까지, 교촌 앤 밀스 서현역 1호점 오픈 소식 🍗",
-  "u": "https://blog.naver.com/yunlog404/224530615527",
-  "d": "2026-12-25",
-  "c": "보틀에 한국적인 요소를 더했다는 점이 재미있었어요. ​ 좌석 구성 역시 다양한 라이프 스타일을 고려했다고 해요. 혼자서 편하게 식사할 수 있는 바 테이블부터...공간 곳곳에 세심하게 신경 쓴 점이 돋보여요. 4. 드디어 신규오픈! 📍 교촌앤밀스 1호점 서현역점 ​ 그렇다면 교촌앤밀스의 "
- },
- {
-  "k": "blog",
   "t": "2026년 12월 25일 오늘의 전국 맛집 TOP 10 | 흑백요리사3·성탄절 오픈런·생생정보 화제 맛집 (광고...",
   "u": "https://blog.naver.com/todayjupjup-/224530812916",
   "d": "2026-12-25",
   "c": "220명·뉴스 10건. → https://todayjupjup.com/food/seoul-horang-ee/ 4. 레스토랑 괴르츠 (서울 마포·상수) 캐치트렌드 12월 4주차 &#39;로맨틱 데이트&#39; 1위...하지메진 롯데백화점 부산본점 (부산 서면) 도쿄 니혼바시 돈카츠의 한국"
- },
- {
-  "k": "blog",
-  "t": "울산 삼산 훠궈 맛집 용가회전훠궈, 웨이팅 83번 실화? 캐치테이블 웨이팅 꿀팁",
-  "u": "https://blog.naver.com/juiisalwaysbusy/224529565028",
-  "d": "2026-12-24",
-  "c": "유명한 훠궈 맛집이 드디어 울산에! ​ 용가회전훠궈는 2015년 중국 칭다오에서 시작된 회전식 훠궈 전문 브랜드라고 해요. ​ 2024년 12월 강남역에 국내 1호점을 오픈한 이후 명동, 건대, 대학로 등으로 매장을 확장하며 웨이팅 맛집으로 유명해졌는데요. ​ 이번에 14호점 동대문점에"
  },
  {
   "k": "blog",
@@ -596,10 +661,10 @@
  },
  {
   "k": "blog",
-  "t": "[교촌치킨 K-스피커스 13기] 교촌치킨 교촌 앤 밀스 메뉴 추천! 서현역 1호점 오픈 전 알아보기",
-  "u": "https://blog.naver.com/hongji8767/224527035411",
-  "d": "2026-12-23",
-  "c": "밀스는 버거부터 밥, 볼, 롤까지 다양한 형태의 치킨 식사를 제안하고 있습니다. ​ 방문하는 사람의 취향이나 식사 상황에 따라 메뉴를 선택할 수 있다는 점이 매력적입니다. ​ ​ 2. 소스 하나로 달라지는 나만의 한 끼! ​ 교촌 앤 밀스에서 특히 기대되는 공간 중 하나는 바로 소스바입"
+  "t": "행궁동맛집 깔끔한 곰탕 슾슾 내돈내산 웨이팅 점심식사 솔직후기",
+  "u": "https://blog.naver.com/camtono_/224529319490",
+  "d": "2026-12-24",
+  "c": "ㅠ_ㅠ (캄토노커플의 개인적인 견해입니다!) ​ ​ 오픈한지 그렇게 오래되지 않은 행궁동 신상맛집이라 가게도 너무 깔끔하고 인테리어도 예쁘더라구요 ​ 저희가...힘들더라구요 ​ 그만큼 다른 분들 입맛에는 잘 맞다는 말이겠죠?!! 수원 행궁동 맛집으로 인기가 많은 곳이랍니다 ​ 요즘 날씨"
  },
  {
   "k": "blog",
@@ -624,13 +689,6 @@
  },
  {
   "k": "blog",
-  "t": "치폴레 신세계강남점 총정리 | 고속터미널역 위치·영업시간·메뉴 가격·웨이팅 팁 (2026)",
-  "u": "https://blog.naver.com/sosofate/224524605836",
-  "d": "2026-12-21",
-  "c": "강남신세계점이 문을 열었어요. ​ 지난 9월 2일 강남역 인근에 문을 연 1호점(강남대로점) 이후 두 달 만에 나온 국내 2호점이자 아시아 2호점이에요. ​ 98석 규모...방문 후기를 교차 확인해 정리했어요. ​ ​ ▶ 오픈 첫날부터 100팀 대기 ​ 치폴레 한국 운영사 에스앤씨레스토"
- },
- {
-  "k": "blog",
   "t": "신림역 맛집 전주익산｜신림 순대타운 백순대·순대곱창 메뉴 가격·웨이팅·주차 총정리",
   "u": "https://loveskynara.tistory.com/29",
   "d": "2026-12-20",
@@ -652,6 +710,13 @@
  },
  {
   "k": "blog",
+  "t": "[서울] 이태원 신상술집 &#34;핫밤부&#34; 전교일등 전일이 영원언니와 2번째 만남! (웨이팅, 메뉴, 꿀팁)",
+  "u": "https://blog.naver.com/flower_jju/224518883628",
+  "d": "2026-12-16",
+  "c": "사진 맛집입니다! ​ 아니 이거 매직거울 아닌가요? 진짜 몸매 좋게 나와서 기분이 좋더라구요~ 그리고 30분 후 영원언니 친구인 애양님 입장! 애양언니는 실물 갑이에요. 저랑 같은 몸무게이신데 다른 몸매.... 몸매도 좋으시고 무엇보다 소두 중 소두 저 얼굴 크기에 화들짝! ​ 너무 기"
+ },
+ {
+  "k": "blog",
   "t": "[배달] 미국 3대장 지미존스 샌드위치 아시아 1호점 강남역 상륙 - 배달 후기",
   "u": "https://blog.naver.com/thinkmeatjam/224514511280",
   "d": "2026-12-13",
@@ -659,24 +724,10 @@
  },
  {
   "k": "blog",
-  "t": "신세계백화점 강남점, 치폴레(2호점) 주말 웨이팅 후기 & 메뉴 주문",
-  "u": "https://blog.naver.com/zzing_717/224513304685",
-  "d": "2026-12-12",
-  "c": "2일 1호점 강남점이 문을 열며 쉑쉑버거 급의 열풍을 일으켰던 치폴레가 10월 28일 2호점인 강남신세계점을 오픈했다 ​ 인기가 한풀 꺾이면 강남점에 가볼 생각이었는데, 주말에 신세계백화점에 들렀다가 파이브가이즈 바로 옆에 자리 잡은 치폴레를 발견했다 ​ 회전율이 꽤 빠르다는 이야기를 "
- },
- {
-  "k": "blog",
   "t": "한때 오픈런 줄 세우던 파이브가이즈, 결국 이런 소문까지 터졌다는데",
   "u": "https://blog.naver.com/bittna80/224512249298",
   "d": "2026-12-11",
   "c": "파이브가이즈를 들여온 것으로 알려져 있습니다. 2021년 강남에 1호점을 열면서 처음 소개됐고, 오픈 초반에는 대기 줄이 몇 시간씩 이어질 정도로 화제였습니다...매장을 하나둘 늘려가며 서울 주요 상권을 중심으로 자리를 잡아왔습니다. ​ 고가 버거라는 인식이 있었지만 그만큼 품질에 대한"
- },
- {
-  "k": "blog",
-  "t": "한국 상륙한 오니기리 고리짱 더현대서울점 후기 줄서서먹는 일본 주먹밥 맛집",
-  "u": "https://blog.naver.com/bchr523/224512270662",
-  "d": "2026-12-11",
-  "c": "더현대서울에서 쇼핑하다가 사람들이 줄을 서 있는 매장을 발견했는데요. 무슨 맛집이길래 이렇게 줄을 서나 궁금해서 저도 한번 먹어보기로 했어요. ​ 알고 보니...인기를 얻은 오니기리 전문점인데요. ​ 2026년 11월 13일 더현대서울에 국내 1호점을 오픈하면서 한국에서도 맛볼 수 있게"
  },
  {
   "k": "web",
@@ -719,26 +770,5 @@
   "u": "https://blog.naver.com/noppakuc/224496332023",
   "d": "2026-11-28",
   "c": "한국 상륙 가능성 ​ 스카이락 홀딩스가 파격적인 인수가를 제시한 첫 번째 배경은 외식 대기업이 자체 라멘 브랜드를 새로 만들면 &#39;프랜차이즈 공산품&#39;이라는 선입견 탓에 성공하기 어렵기 때문에, 신신라멘이 23년간 쌓아 올린 팬덤과 충성도를 시간과 함께 단숨에 사들이는 전략을"
- },
- {
-  "k": "blog",
-  "t": "일본 인기 아부라소바 기린지 한국 1호점 합정 오픈 예정! 위치 정보",
-  "u": "https://blog.naver.com/nhjcjs/224493697762",
-  "d": "2026-11-26",
-  "c": "취향에 따라 식초와 고추기름을 추가해 먹는 것도 아부라소바의 매력이죠! 요즘 국내에서도 아부라소바에 대한 관심이 높아지고 있는데 일본 인기 브랜드까지...합정역맛집 #합정신상맛집 #합정라멘 #홍대아부라소바 #홍대신상맛집 #일본아부라소바 #일본라멘 #일본맛집한국상륙 #한국1호점 #합정오픈"
- },
- {
-  "k": "blog",
-  "t": "강남에 상륙한 치폴레, 사람들이 줄 서는 식당 가격은? 아시아 첫 매장 위치·가격·주문 꿀팁 완벽 가이드",
-  "u": "https://blog.naver.com/refillmall/224452606819",
-  "d": "2026-11-25",
-  "c": "있습니다. ​ 국내 및 아시아 확장 로드맵 운영사인 에스앤씨레스토랑홀딩스는 연내 서울 주요 핵심 상권에 3호점까지 추가 출점할 예정이며, 한국 시장에서의 성공적 정착 모델을 바탕으로 2027년 상반기 싱가포르 1호점을 오픈하여 아시아 전역으로 영토를 넓힐 계획입니다. ​ 5. 강남점 방"
- },
- {
-  "k": "blog",
-  "t": "강남 신사역 맛집 회식 장소 추천 치보 신사점, 일본 오사카에서 상륙한 본토 오코노미야끼",
-  "u": "https://blog.naver.com/yaungsubin/224490486203",
-  "d": "2026-11-25",
-  "c": "2024년 국내에 첫 1호점을 오픈했다고 한다. ​ 아싸, 바로 우리 회사 앞 ㅎㅎ~ ​ ​ 그간 가봐야지, 가봐야지 싶다가 치보 신사 가로수길점에 드디어 다녀왔다. ​ 일본식 철판요리를 좋아하는 편이기도 하고, 오코노미야끼 종류에 따라 어떻게 다른지 궁금했던 터라 기대했던 곳. ​ ​"
  }
 ]
