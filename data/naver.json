@@ -1,8 +1,14 @@
 {
 "source": "NAVER API HUB (검색·데이터랩)",
-"fetched": "2026-12-30 09:49 KST",
-"calls": 144,
+"fetched": "2026-12-31 02:11 KST",
+"calls": 146,
 "news": [
+{
+"t": "미쉐린★보다 빛났다… 발달장애 셰프들의 ‘특별 만찬’",
+"u": "https://www.chosun.com/culture-life/culture_general/2026/12/31/SE2UQMWA3NCOVPFNCJAFGA3HUA/?utm_source=naver&utm_medium=referral&utm_campaign=naver-news",
+"d": "2026-12-31",
+"q": "흑백요리사 식당"
+},
 {
 "t": "아워홈, K푸드 수출 경쟁력 입증…농식품부 장관 표창",
 "u": "https://www.financialpost.co.kr/news/articleView.html?idxno=309436",
@@ -14,6 +20,12 @@
 "u": "https://www.sedaily.com/article/20132351?ref=naver",
 "d": "2026-12-30",
 "q": "한국 1호점 오픈"
+},
+{
+"t": "[똑똑한유통] 신세계그룹, 쿠팡, 롯데마트, 달바글로벌, 스킨푸드, 더샘...",
+"u": "https://www.ekn.kr/web/view.php?key=20261230029129527",
+"d": "2026-12-30",
+"q": "국내 첫 매장 오픈"
 },
 {
 "t": "건물주가 직접 운영…작심스터디카페 부산구서역점, 7층까지 확장 추진",
@@ -46,10 +58,29 @@
 "q": "미쉐린 셰프 레스토랑 오픈"
 },
 {
+"t": "‘흑백요리사 3’ 공개 전 찜해둘 백수저·흑수저 식당 9곳",
+"u": "https://www.harpersbazaar.co.kr/article/1915679",
+"d": "2026-12-30",
+"q": "흑백요리사 식당"
+},
+{
+"t": "식당 대항전 '흑백요리사3'에 식재료 140여 품목…지난 시즌보다 약 45%...",
+"u": "https://www.youngnong.co.kr/news/articleView.html?idxno=73224",
+"d": "2026-12-30",
+"q": "흑백요리사 식당"
+},
+{
 "t": "파스타는 2만6000원 선뜻, 한식은 1만원도 부담?…‘한식당 위기’ 조명...",
 "u": "https://www.segye.com/newsView/20261229505156?OutUrl=naver",
 "d": "2026-12-30",
 "q": "흑백요리사 식당"
+},
+{
+"t": "희망트리에 소망 걸고 이웃에게 사랑 전하고",
+"u": "https://www.catholictimes.org/article/20261230500083",
+"d": "2026-12-30",
+"q": "서울호랭이",
+"w": 1
 },
 {
 "t": "[Weekly 식품·식음료] CJ푸드빌ㆍ롯데웰푸드ㆍ롯데GRSㆍ투썸플레이스 ㆍ...",
@@ -317,14 +348,14 @@
 "q": "흑백요리사 식당"
 },
 {
-"t": "'흑백요리사' 셰프 협업 매출 520억 돌파...CJ제일제당, 시즌3도 참여",
-"u": "https://www.financialpost.co.kr/news/articleView.html?idxno=309151",
+"t": "[유통 포커스] 식재료부터 주방·외식까지…기업들, '흑백요리사3'에 올...",
+"u": "https://www.newsian.co.kr/news/articleView.html?idxno=103999",
 "d": "2026-12-28",
 "q": "흑백요리사 식당"
 },
 {
-"t": "[유통 포커스] 식재료부터 주방·외식까지…기업들, '흑백요리사3'에 올...",
-"u": "https://www.newsian.co.kr/news/articleView.html?idxno=103999",
+"t": "'흑백요리사' 셰프 협업 매출 520억 돌파...CJ제일제당, 시즌3도 참여",
+"u": "https://www.financialpost.co.kr/news/articleView.html?idxno=309151",
 "d": "2026-12-28",
 "q": "흑백요리사 식당"
 },
@@ -341,14 +372,14 @@
 "q": "흑백요리사 식당"
 },
 {
-"t": "한샘, '흑백요리사3' 주방 책임진다…160명 셰프의 협업 공간 구현",
-"u": "https://www.e-science.co.kr/news/articleView.html?idxno=143257",
+"t": "한샘, 160명 셰프의 요리 경연 참여…'흑백요리사3' 키친 솔루션 지원",
+"u": "https://www.100ssd.co.kr/news/articleView.html?idxno=215691",
 "d": "2026-12-28",
 "q": "흑백요리사 식당"
 },
 {
-"t": "한샘, 160명 셰프의 요리 경연 참여…'흑백요리사3' 키친 솔루션 지원",
-"u": "https://www.100ssd.co.kr/news/articleView.html?idxno=215691",
+"t": "한샘, '흑백요리사3' 주방 책임진다…160명 셰프의 협업 공간 구현",
+"u": "https://www.e-science.co.kr/news/articleView.html?idxno=143257",
 "d": "2026-12-28",
 "q": "흑백요리사 식당"
 },
@@ -373,18 +404,6 @@
 {
 "t": "CJ제일제당, '흑백요리사3' 공식 파트너…글로벌 K-푸드 협업 확대",
 "u": "http://www.babytimes.co.kr/news/articleView.html?idxno=75210",
-"d": "2026-12-28",
-"q": "흑백요리사 식당"
-},
-{
-"t": "CJ제일제당, '흑백요리사3'도 함께한다…식당 대항전에 식재료 140여개 ...",
-"u": "https://www.newsinside.kr/news/articleView.html?idxno=5081409",
-"d": "2026-12-28",
-"q": "흑백요리사 식당"
-},
-{
-"t": "한샘, '흑백요리사3' 주방 맡는다...40개 식당 160명 셰프 맞춤 지원",
-"u": "http://www.bizwnews.com/news/articleView.html?idxno=156627",
 "d": "2026-12-28",
 "q": "흑백요리사 식당"
 },
@@ -435,30 +454,6 @@
 "u": "https://biz.heraldcorp.com/article/10979679?ref=naver",
 "d": "2026-12-24",
 "q": "한국 1호점 오픈"
-},
-{
-"t": "첫 플래그십 '로그원'으로 새로운 출발에 나선 매머드커피",
-"u": "https://www.goodkyung.com/news/articleView.html?idxno=294829",
-"d": "2026-12-24",
-"q": "국내 첫 매장 오픈"
-},
-{
-"t": "매머드커피, 대학로에 첫 플래그십 스토어 '로그원점' 오픈",
-"u": "https://www.newspim.com/news/view/20261224000642",
-"d": "2026-12-24",
-"q": "국내 첫 매장 오픈"
-},
-{
-"t": "매머드커피, 대학로에서 새로운 브랜드 공간 ‘로그원’ 선보여",
-"u": "https://www.edaily.co.kr/News/Read?newsId=03683446645681800&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
-"d": "2026-12-24",
-"q": "국내 첫 매장 오픈"
-},
-{
-"t": "매머드커피, 대학로 플래그십 '로그원' 오픈…29일 부산대 '로그웨이브...",
-"u": "http://www.bizwnews.com/news/articleView.html?idxno=156452",
-"d": "2026-12-24",
-"q": "국내 첫 매장 오픈"
 },
 {
 "t": "경기 어렵지만 크리스마스는 '특별하게'… 식당 예약 2배↑",
@@ -1469,14 +1464,14 @@
 "q": "백화점 맛집 입점"
 },
 {
-"t": "백화점·기차역·편의점부터 유명 맛집까지…우리술 판로 넓힌다",
-"u": "https://www.mediapen.com/news/view/1142836",
+"t": "기차역부터 맛집까지⋯우리술 만날 곳 늘어난다",
+"u": "https://www.etoday.co.kr/news/view/2657635",
 "d": "2026-12-07",
 "q": "백화점 맛집 입점"
 },
 {
-"t": "기차역부터 맛집까지⋯우리술 만날 곳 늘어난다",
-"u": "https://www.etoday.co.kr/news/view/2657635",
+"t": "백화점·기차역·편의점부터 유명 맛집까지…우리술 판로 넓힌다",
+"u": "https://www.mediapen.com/news/view/1142836",
 "d": "2026-12-07",
 "q": "백화점 맛집 입점"
 },
@@ -1811,6 +1806,12 @@
 "q": "강남역 1호점"
 },
 {
+"t": "외식 브랜드 다시 늘리는 CJ푸드빌…직장인 점심 겨냥 '커먼이츠' 출격",
+"u": "https://www.ajunews.com/view/20261202161941936",
+"d": "2026-12-02",
+"q": "강남역 1호점"
+},
+{
 "t": "'건강한 한 끼'에 꽂힌 CJ푸드빌···커먼이츠로 외식 새판 짠다",
 "u": "https://www.sisajournal-e.com/news/articleView.html?idxno=425482",
 "d": "2026-12-02",
@@ -1819,12 +1820,6 @@
 {
 "t": "[현장] \"샐러드만으론 부족했다\"…CJ푸드빌, 따뜻한 건강식 '커먼이츠'로...",
 "u": "https://www.industrynews.co.kr/news/articleView.html?idxno=90648",
-"d": "2026-12-02",
-"q": "강남역 1호점"
-},
-{
-"t": "외식 브랜드 다시 늘리는 CJ푸드빌…직장인 점심 겨냥 '커먼이츠' 출격",
-"u": "https://www.ajunews.com/view/20261202161941936",
 "d": "2026-12-02",
 "q": "강남역 1호점"
 },
@@ -1839,44 +1834,296 @@
 "u": "https://news.tf.co.kr/read/economy/2396120.htm",
 "d": "2026-12-02",
 "q": "강남역 1호점"
+},
+{
+"t": "\"건강한데 맛있는 거 없을까\"···CJ푸드빌, '커먼이츠' 출격",
+"u": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=261847",
+"d": "2026-12-02",
+"q": "강남역 1호점"
 }
 ],
 "spots": [
 {
-"t": "백화점 3사, 새해맞이 바겐세일 판촉전 본격화…·롯데하이마트 세일 경...",
-"u": "https://www.seoultimes.news/news/article.html?no=2000104161",
+"t": "[르포] K캐릭터의 이유 있는 돌풍... '만두기 24시 사우나' 팝업 첫날부...",
+"u": "https://www.meconomynews.com/news/articleView.html?idxno=205357",
+"d": "2026-12-31",
+"q": "팝업스토어 오픈 성수"
+},
+{
+"t": "'BTS 진 와인' 지니스램프, 한남동 '온더램프 로제' 팝업 개막",
+"u": "https://www.fntimes.com/html/view.php?ud=202612301415359492fa6b69a559_18",
+"d": "2026-12-30",
+"q": "브랜드 전시 개막 서울"
+},
+{
+"t": "LG전자, AI가전 체험 전시 선봬... Z세대와 접점 확대",
+"u": "https://www.sedaily.com/article/20132903?ref=naver",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "LG전자, AI 아트로 Z세대와 소통…금성전파사서 내년 5월까지 무료 전시",
+"u": "https://www.consumernews.co.kr/news/articleView.html?idxno=771668",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "LG전자, Z세대와 손잡고 ‘AI 가전이 바꿀 미래 일상’ 전시",
+"u": "https://www.mk.co.kr/article/12245944",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "LG전자, 경동시장 금성전파사서 'AI 가전이 바꿀 미래 일상' AI 아트 전시",
+"u": "https://www.moneystorm.kr/news/articleView.html?idxno=10202",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "LG전자, 경동시장 금성전파사서 대학생들과 AI 아트 전시",
+"u": "https://biz.chosun.com/it-science/ict/2026/12/30/6M4JKJJ47JBWNBXGUOB3UY2FNI/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "LG전자 '금성전파사' 팝업→상설 거점으로..국민대와 인공지능 전시 개...",
+"u": "https://kpenews.com/View.aspx?No=4379424",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "LG전자, 대학생과 AI가 바꿀 미래 일상 그린다…체험형 아트 전시 개최",
+"u": "https://www.joongangenews.com/news/articleView.html?idxno=574166",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "LG전자, 국민대생 AI 아트 작품 전시",
+"u": "https://www.kfenews.co.kr/news/articleView.html?idxno=670921",
+"d": "2026-12-30",
+"q": "디자인 전시 개막 성수"
+},
+{
+"t": "현대백화점, 새해 첫 할인 행사 '더 세일'···IP 팝업으로 팬덤 공략",
+"u": "https://www.cnbnews.com/news/articleView.html?idxno=1030765",
 "d": "2026-12-30",
 "q": "팝업스토어 더현대 서울"
 },
 {
-"t": "롯데·현대·신세계百, 새해 첫 정기세일 돌입…최대 70% 할인에 팝업까...",
-"u": "https://www.news2day.co.kr/article/20261230500012",
+"t": "현대백화점, 겨울 패션부터 이색 팝업까지···신년 수요 공략",
+"u": "http://www.finomy.com/news/articleView.html?idxno=271410",
 "d": "2026-12-30",
 "q": "팝업스토어 더현대 서울"
 },
 {
-"t": "현대백화점, 신년 할인전 '더 세일' 진행…최대 70% 할인",
-"u": "https://www.asiatime.co.kr/article/20261229500426",
+"t": "Y-3, 롯데 에비뉴엘 잠실점에 장기 팝업 오픈",
+"u": "http://www.apparelnews.co.kr/news/news_view/?idx=229941",
 "d": "2026-12-30",
 "q": "팝업스토어 더현대 서울"
 },
 {
-"t": "현대백화점, 새해 첫 정기 할인전...패션·리빙부터 이색 팝업까지",
-"u": "http://www.popcornnews.net/news/articleView.html?idxno=145834",
+"t": "현대백화점, 2027년 첫 할인 '더 세일' 1월 2일 개막…300여 브랜드 최대...",
+"u": "https://www.gokorea.kr/news/articleView.html?idxno=890933",
 "d": "2026-12-30",
 "q": "팝업스토어 더현대 서울"
 },
 {
-"t": "현대백화점, 내년 1월 2일 더 세일 개막...\"쇼핑 혜택과 즐길거리 한자...",
-"u": "http://www.kdfnews.com/news/articleView.html?idxno=192898",
+"t": "[자동차] 현대차그룹, 美 IIHS 충돌 안전 평가 3년 연속 최다 수상…KGM,...",
+"u": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2434700",
 "d": "2026-12-30",
-"q": "팝업스토어 더현대 서울"
+"q": "스타필드 전시"
 },
 {
-"t": "[스마트리빙] 명동은 롯데, 팝업은 현대…AI가 먼저 꺼낸 한국 백화점 어...",
-"u": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612290907464210098",
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 운영...11월 'PHEV' 관심도 급등",
+"u": "https://www.thebigdata.co.kr/view.php?ud=202612301320333227d0a8833aad_23",
 "d": "2026-12-30",
-"q": "팝업스토어 더현대 서울"
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 연다…수도권·부산 순회",
+"u": "http://www.newslock.co.kr/news/articleView.html?idxno=143758",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어...수도권·부산 고객 만난다",
+"u": "http://www.financialreview.co.kr/news/articleView.html?idxno=47649",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "[車업계 이모저모] 르노 '필랑트' 올해의 차 3관왕…KGM 팝업·볼보 신모...",
+"u": "http://www.bizwnews.com/news/articleView.html?idxno=157024",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 패밀리 SUV ‘렉스턴 PHEV’ 팝업스토어 운영",
+"u": "https://www.cnet.co.kr/view/?no=20261230151019",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "스타필드·코스트코서 만나는 렉스턴 PHEV…KGM, 팝업 4곳 운영",
+"u": "https://www.news2day.co.kr/article/20261230500113",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KG모빌리티, 새해 첫날부터 '렉스턴 PHEV' 팝업스토어 운영",
+"u": "https://www.moneystorm.kr/news/articleView.html?idxno=10216",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 수도권·부산서 ‘렉스턴 PHEV’ 팝업스토어 운영",
+"u": "https://www.metroseoul.co.kr/article/20261230500524",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 운영...신차 고객 접점 확대",
+"u": "https://www.joongangenews.com/news/articleView.html?idxno=574219",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 신차 ‘렉스턴 PHEV’ 팝업스토어 운영",
+"u": "https://www.sportsworldi.com/newsView/20261230511145",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 렉스턴 PHEV 팝업스토어 운영…마케팅 본격화",
+"u": "https://www.econovill.com/news/articleView.html?idxno=762825",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 운영…하남·고척·부산 등 4곳",
+"u": "https://www.seoultimes.news/news/article.html?no=2000104177",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KG모빌리티, 새해 대형 쇼핑몰서 '렉스턴 PHEV' 팝업스토어 운영",
+"u": "https://www.etnews.com/20261230000228",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "[위클리오늘] KGM, 새해부터 '렉스턴 PHEV' 팝업스토어 4곳 운영",
+"u": "http://www.weeklytoday.com/news/articleView.html?idxno=807334",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "스타필드 별마당도서관, 크리스마스 전시에 소설 접목…웹북 독서 2만건...",
+"u": "https://www.financialpost.co.kr/news/articleView.html?idxno=309514",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 내년 2월7일까지 차세대 패밀리 SUV '렉스턴 PHEV' 팝업스토어 운영",
+"u": "https://www.womentimes.co.kr/news/articleView.html?idxno=109248",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "장 보러 갔다가 신차 구경까지... KGM, 새해맞이 '렉스턴 PHEV' 팝업스토...",
+"u": "https://www.insight.co.kr/news/587992",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 렉스턴 PHEV 체험 공간 운영…대형 쇼핑시설 4곳 순회",
+"u": "https://www.businessplus.kr/news/articleView.html?idxno=122329",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 운영…수도권·부산 4곳 순회",
+"u": "https://www.cnbizm.com/news/articleView.html?idxno=326398",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 내년 1월 1일부터 렉스턴 PHEV 팝업스토어 운영",
+"u": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2510032",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 수도권·부산 4곳서 렉스턴 PHEV 팝업스토어 운영",
+"u": "https://www.getnews.co.kr/news/articleView.html?idxno=892443",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 수도권·부산서 렉스턴 PHEV 팝업 연다",
+"u": "https://www.seoulfn.com/news/articleView.html?idxno=647231",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, ‘렉스턴 PHEV’ 팝업스토어 운영…스타필드 하남 등 4곳 순회",
+"u": "https://www.inthenews.co.kr/news/article.html?no=96544",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, ‘렉스턴 PHEV’ 내년 1월 팝업스토어 연다",
+"u": "https://sateconomy.co.kr/news/view/1065575208977874",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 쇼핑시설로 찾아가는 '렉스턴 PHEV'…체험형 매장 운영",
+"u": "http://www.kdfnews.com/news/articleView.html?idxno=192925",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 팝업 스토어로 '렉스턴 PHEV' 기대감↑",
+"u": "https://daily.hankooki.com/news/articleView.html?idxno=1440080",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 체험 마케팅 확대…수도권·부산 팝업 운영",
+"u": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5100833",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 대형 쇼핑 시설에서 '렉스턴 PHEV' 팝업스토어 운영…스타필드 하남...",
+"u": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=519125",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 렉스턴 PHEV 고객 접점 확대…수도권·부산서 팝업스토어 운영",
+"u": "https://www.ddaily.co.kr/page/view/2026123009573849800",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 차세대 패밀리 SUV '렉스턴 PHEV' 팝업스토어 운영",
+"u": "https://www.newsmap.co.kr/news/articleView.html?idxno=7505",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 운영···판매가 4390만원부터",
+"u": "https://www.smartbizn.com/news/articleView.html?idxno=163841",
+"d": "2026-12-30",
+"q": "스타필드 전시"
+},
+{
+"t": "KGM, 전기로 141㎞ 달리는 '렉스턴 PHEV' 팝업스토어 운영",
+"u": "https://zdnet.co.kr/view/?no=20261230095351",
+"d": "2026-12-30",
+"q": "스타필드 전시"
 },
 {
 "t": "KGM, 수도권·부산 4곳서 ‘렉스턴 PHEV’ 팝업스토어 선보인다",
@@ -1891,58 +2138,352 @@
 "q": "스타필드 전시"
 },
 {
-"t": "KGM, 렉스턴 PHEV 체험 마케팅 강화…수도권·부산 팝업스토어 운영",
-"u": "https://www.edaily.co.kr/News/Read?newsId=02820806645683768&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+"t": "KG모빌리티, 패밀리 SUV '렉스턴 PHEV' 팝업 4곳 순차 운영",
+"u": "http://www.finomy.com/news/articleView.html?idxno=271494",
 "d": "2026-12-30",
-"q": "스타필드 전시"
+"q": "스타필드 팝업"
 },
 {
-"t": "KGM, 대형 쇼핑몰서 '렉스턴 PHEV' 팝업스토어",
-"u": "https://view.asiae.co.kr/article/2026123009391390888",
+"t": "KGM, 새해 첫날부터 ‘렉스턴 PHEV’ 팝업스토어 연다",
+"u": "https://sports.khan.co.kr/article/202612301447033?pt=nv",
 "d": "2026-12-30",
-"q": "스타필드 전시"
+"q": "스타필드 팝업"
 },
 {
-"t": "KG모빌리티, 수도권·부산서 '렉스턴 PHEV' 체험공간 운영...고객 접점 확...",
-"u": "http://www.paxetv.com/news/articleView.html?idxno=290603",
+"t": "KGM, '렉스턴 PHEV' 고객 접점 확대…수도권·부산 팝업스토어 운영",
+"u": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591595026738",
 "d": "2026-12-30",
-"q": "스타필드 전시"
+"q": "스타필드 팝업"
 },
 {
-"t": "'한국적 크리스마스'에 440만명 몰려…스타필드, 연말 명소로",
-"u": "https://www.newsis.com/view/NISX20261230_0003928699",
+"t": "KGM, '렉스턴 PHEV' 체험 마케팅 강화… 내수시장 공략",
+"u": "https://www.s-journal.co.kr/news/articleView.html?idxno=46907",
 "d": "2026-12-30",
-"q": "스타필드 전시"
+"q": "스타필드 팝업"
 },
 {
-"t": "유통업계, 새해 첫 할인전…백화점 최대 70% 할인·대형마트 한우 반값",
-"u": "https://biz.heraldcorp.com/article/10983670?ref=naver",
+"t": "[모빌리티 ON] KGM, '렉스턴 PHEV' 팝업스토어 운영 外",
+"u": "https://dealsite.co.kr/articles/175584",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM, 렉스턴 PHEV 체험 행사…\"상품성 경험 기회 마련\"",
+"u": "http://www.newscape.co.kr/news/articleView.html?idxno=126854",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 운영…수도권·부산 4곳 순차 오픈",
+"u": "https://www.cstimes.com/news/articleView.html?idxno=733826",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM, 새해 ‘렉스턴 PHEV’ 마케팅 본격화…대형 쇼핑몰서 팝업 운영",
+"u": "https://www.etoday.co.kr/news/view/2666873",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM '렉스턴 PHEV' 팝업 스토어 수도권·부산 대형 쇼핑몰 순회",
+"u": "https://www.news1.kr/industry/auto-industry/6402877",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM '렉스턴 PHEV', 새해 첫날 쇼핑몰서 만난다…팝업스토어 운영",
+"u": "https://www.dizzotv.com/site/data/html_dir/2026/12/30/2026123080051.html",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM, ‘렉스턴 PHEV’ 팝업스토어 운영 … 고객 접점 확대",
+"u": "https://biz.newdaily.co.kr/site/data/html/2026/12/30/2026123050097.html",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KG모빌리티, 렉스턴 PHEV 팝업스토어 운영",
+"u": "http://autotimes.co.kr/detail.php?number=690545&thread=27",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM, 렉스턴 PHEV 팝업스토어 운영…스타필드 하남서 첫선",
+"u": "https://www.gpkorea.com/news/articleView.html?idxno=150093",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 4곳 운영",
+"u": "https://www.asiaa.co.kr/news/articleView.html?idxno=278207",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "KGM, '렉스턴 PHEV' 팝업스토어 연다…새해 첫날 스타필드 하남부터",
+"u": "http://www.inews24.com/view/9993415",
+"d": "2026-12-30",
+"q": "스타필드 팝업"
+},
+{
+"t": "미케네, 롯데백화점 잠실점 연말 팝업 성황리 종료…오프라인 고객 접점...",
+"u": "http://www.sisunnews.co.kr/news/articleView.html?idxno=252615",
+"d": "2026-12-30",
+"q": "롯데월드몰 팝업"
+},
+{
+"t": "미케네, 파리의 겨울 감성 담은 롯데백화점 잠실점 팝업 성료",
+"u": "https://www.fashionbiz.co.kr/article/232219",
+"d": "2026-12-30",
+"q": "롯데월드몰 팝업"
+},
+{
+"t": "제이에스티나, 전국 릴레이 팝업 'KEEP SHINING' 성료",
+"u": "http://www.ktnews.com/news/articleView.html?idxno=151235",
+"d": "2026-12-30",
+"q": "롯데월드몰 팝업"
+},
+{
+"t": "제이에스티나, 'KEEP SHINING' 전국 팝업스토어 운영 마무리...팬 참여 기...",
+"u": "https://www.thepublic.kr/news/articleView.html?idxno=333797",
+"d": "2026-12-30",
+"q": "롯데월드몰 팝업"
+},
+{
+"t": "제이에스티나, ‘KEEP SHINING’ 전국 릴레이 팝업스토어 성료",
+"u": "https://view.asiae.co.kr/article/2026123010534836308",
+"d": "2026-12-30",
+"q": "롯데월드몰 팝업"
+},
+{
+"t": "제이에스티나, ‘KEEP SHINING’ 전국 릴레이 팝업스토어 성황리 마무리",
+"u": "https://www.fashionbiz.co.kr/article/232201",
+"d": "2026-12-30",
+"q": "롯데월드몰 팝업"
+},
+{
+"t": "제이에스티나, 'KEEP SHINING' 전국 팝업스토어 투어 마무리…시그니처 ...",
+"u": "http://www.sisunnews.co.kr/news/articleView.html?idxno=252553",
+"d": "2026-12-30",
+"q": "롯데월드몰 팝업"
+},
+{
+"t": "신세계백화점, 신년 세일 '패션 팝업·문화 전시' 더해",
+"u": "http://www.finomy.com/news/articleView.html?idxno=271514",
 "d": "2026-12-30",
 "q": "신세계 팝업 전시"
 },
 {
-"t": "정미년 첫 정기세일 포문…신세계百, 체험·특가 승부",
-"u": "https://www.newstopkorea.com/ko-kr/articles/50047",
+"t": "새해 할인전…백화점 최대 70%·대형마트 한우 반값",
+"u": "http://www.seouleconews.com/news/articleView.html?idxno=95961",
 "d": "2026-12-30",
 "q": "신세계 팝업 전시"
 },
 {
-"t": "신세계百, 새해 첫 정기세일...바이어 특가부터 팝업·전시까지",
-"u": "http://www.popcornnews.net/news/articleView.html?idxno=145831",
+"t": "유통업계, 새해 '할인전' 돌입…의류 70%·한우 반값 선보여",
+"u": "https://www.asiatime.co.kr/article/20261230500154",
 "d": "2026-12-30",
 "q": "신세계 팝업 전시"
 },
 {
-"t": "신세계百, 새해 첫 정기세일에 팝업·전시까지…쇼핑 수요 공략",
-"u": "https://sports.hankooki.com/news/articleView.html?idxno=6946057",
+"t": "한국 관문서 만나는 메르세데스-벤츠 스튜디오… 출국 전 프리미엄 휴식...",
+"u": "https://www.hankookilbo.com/news/article/A2026121621170002300?did=NA",
 "d": "2026-12-30",
-"q": "신세계 팝업 전시"
+"q": "쇼룸 오픈 전시"
 },
 {
-"t": "유통업계, 새해 할인전…백화점 최대 70%·대형마트 한우 반값",
-"u": "https://www.yna.co.kr/view/AKR20261229156800030?input=1195m",
+"t": "수지·김선호 ‘현혹’ 특별전, 송정화 초상화 실물 공개",
+"u": "https://www.tvreport.co.kr/2309365",
 "d": "2026-12-30",
-"q": "신세계 팝업 전시"
+"q": "미디어아트 전시 개막"
+},
+{
+"t": "얼굴로 읽는 세계 민속…국립민속박물관, 첫 ‘세계의 민속’ 상설전 오...",
+"u": "https://www.edaily.co.kr/News/Read?newsId=05097126645683768&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+"d": "2026-12-30",
+"q": "미디어아트 전시 개막"
+},
+{
+"t": "디즈니+ ‘현혹’ 1월 6일부터 퐁피두센터 한화서 특별전 개최",
+"u": "https://sports.donga.com/ent/article/all/20261230/135290437/1",
+"d": "2026-12-30",
+"q": "미디어아트 전시 개막"
+},
+{
+"t": "22년 묵은 고성공룡박물관 확 바꼈다… ‘체험형 스마트 공간’ 탈바꿈",
+"u": "https://www.busan.com/view/busan/view.php?code=2026122910474005070",
+"d": "2026-12-30",
+"q": "전망대 새단장"
+},
+{
+"t": "용산 연병장에서 시작해 과천까지… ‘도시 대중 오락’ 경마의 발전[염...",
+"u": "https://www.donga.com/news/Opinion/article/all/20261230/135294423/2",
+"d": "2026-12-30",
+"q": "한강 새 명소"
+},
+{
+"t": "대구간송미술관 2026년 전시·보존 사업 성과",
+"u": "https://www.idaegu.co.kr/news/articleView.html?idxno=569981",
+"d": "2026-12-30",
+"q": "무료 전시 서울 12월"
+},
+{
+"t": "LG전자·국민대, AI 가전과 미래 생활 주제로 공동 전시...\"AI 가전이 만...",
+"u": "http://www.econonews.co.kr/news/articleView.html?idxno=449496",
+"d": "2026-12-30",
+"q": "무료 전시 서울 12월"
+},
+{
+"t": "LG전자, 대학생과 AI 아트 전시···Z세대 소통 확대",
+"u": "http://www.finomy.com/news/articleView.html?idxno=271472",
+"d": "2026-12-30",
+"q": "무료 전시 서울 12월"
+},
+{
+"t": "웰컴저축은행, 백권도 작가 개인전 개최",
+"u": "https://www.etnews.com/20261230000141",
+"d": "2026-12-30",
+"q": "무료 전시 서울 12월"
+},
+{
+"t": "LG전자, 금성전파사서 AI 아트 전시…Z세대와 소통 확대",
+"u": "https://www.fnnews.com/news/202612300910304518",
+"d": "2026-12-30",
+"q": "무료 전시 서울 12월"
+},
+{
+"t": "[Tech뷰] LG전자, Z세대와 AI 가전 미래 일상 선보인다",
+"u": "https://theviewers.co.kr/View.aspx?No=4380540",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "'현혹' 세계관, 미디어아트 전시로 확장⋯'남문호텔로의 초대'",
+"u": "http://www.joynews24.com/view/9993721",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "'로스콘 코리아 2027' 내년 2월 개최…휴머노이드 모방학습 직접 체험한...",
+"u": "https://www.irobotnews.com/news/articleView.html?idxno=50358",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "해치와 쥬만지의 만남…새해 도심 속 미디어아트",
+"u": "https://www.newswhoplus.com/news/articleView.html?idxno=78466",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "'BTS 진 와인' 지니스램프, 한남동에 '온더램프 지니' 팝업스토어 오픈...",
+"u": "https://news.tf.co.kr/read/photomovie/2407185.htm",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "모나코 주얼리 APM Monaco, 쿠알라룸푸르 신규 부티크 오픈... 저우이란·...",
+"u": "https://www.fnnews.com/news/202612301142028773",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "[전자 레이더] LG전자·삼성전자, 소비자 접점 확대…AI 아트 전시·게이...",
+"u": "http://www.thevaluenews.co.kr/news/view.php?idx=204894",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "APM Monaco, 쿠알라룸푸르 부티크 오픈 행사",
+"u": "https://view.asiae.co.kr/article/2026123013150935847",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "엑스와이지, 로스콘 코리아 2027 공동 주최… 모방학습 체험",
+"u": "http://www.hansbiz.co.kr/news/articleView.html?idxno=899758",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "제논, '24시간 개인 비서' 퍼스널 에이전트 베타 오픈",
+"u": "https://www.dizzotv.com/site/data/html_dir/2026/12/30/2026123080050.html",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "부티크 오픈부터 서킷까지… APM Monaco 쿠알라룸푸르 시티 투어 성료",
+"u": "https://www.apnews.kr/news/articleView.html?idxno=3054743",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "제논, 제나 연계 ‘퍼스널 에이전트’ 베타 오픈…매주 100명 모집",
+"u": "https://www.metroseoul.co.kr/article/20261230500118",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "제논, 제나 연계 '퍼스널 에이전트' 베타 오픈…'24시간 일하는 개인 비...",
+"u": "http://www.newsprime.co.kr/news/article.html?no=761237",
+"d": "2026-12-30",
+"q": "체험 전시 오픈"
+},
+{
+"t": "국립부산과학관, 야외전시장 새 단장…놀이로 배우는 과학 공간 확대",
+"u": "https://www.greened.kr/news/articleView.html?idxno=359078",
+"d": "2026-12-30",
+"q": "그라운드시소 전시"
+},
+{
+"t": "국립부산과학관, 야외전시장 10년 만에 전면 개편…사계절 과학놀이터 ...",
+"u": "https://www.g-enews.com/view.php?ud=20261230142614384137f21df127_1",
+"d": "2026-12-30",
+"q": "그라운드시소 전시"
+},
+{
+"t": "수지·김선호 ‘현혹’, 남문호텔 현실로 옮긴 특별전 1월 개최",
+"u": "https://www.sportsworldi.com/newsView/20261230515752",
+"d": "2026-12-30",
+"q": "퐁피두센터 한화 전시"
+},
+{
+"t": "‘현혹’ 특별전, 1월 6일 퐁피두센터 한화서 개최..수지 초상화 직접 본...",
+"u": "http://www.breaknews.com/1265553",
+"d": "2026-12-30",
+"q": "퐁피두센터 한화 전시"
+},
+{
+"t": "디즈니+, '현혹' 특별전 '남문호텔로의 초대' 6일 개최",
+"u": "http://www.hansbiz.co.kr/news/articleView.html?idxno=899902",
+"d": "2026-12-30",
+"q": "퐁피두센터 한화 전시"
+},
+{
+"t": "[방송소식] 디즈니+ '현혹' 특별전…'남문호텔로의 초대'",
+"u": "https://www.yna.co.kr/view/AKR20261230097200005?input=1195m",
+"d": "2026-12-30",
+"q": "퐁피두센터 한화 전시"
+},
+{
+"t": "디즈니+ '현혹', 내년 1월 6~17일 ‘<현혹> 특별展: 남문호텔로의 초대’...",
+"u": "https://swtvnews.com/news/newsview.php?ncode=1065584754535646",
+"d": "2026-12-30",
+"q": "퐁피두센터 한화 전시"
+},
+{
+"t": "수지·김선호 '현혹', 남문호텔 현실로…퐁피두센터 한화 특별전",
+"u": "https://www.slist.kr/news/articleView.html?idxno=793630",
+"d": "2026-12-30",
+"q": "퐁피두센터 한화 전시"
+},
+{
+"t": "500년 전 눈동자가 말을 걸었다… 도쿄 미술관 순례",
+"u": "https://www.hankyung.com/article/202612240828i",
+"d": "2026-12-30",
+"q": "세종미술관 전시"
 },
 {
 "t": "여주세종문화관광재단 예산 11억8천만원 삭감⋯ 여주시 대표 축제 운영...",
@@ -1957,17 +2498,132 @@
 "q": "국립현대미술관 전시 개막"
 },
 {
-"t": "고대 문명의 특별한 경험… ‘로스트월드XR’ 몰입형 체험 콘텐츠 선보...",
-"u": "https://www.dt.co.kr/article/12103039?ref=naver",
+"t": "전시·행사 홈페이지 구축 22년...웹비스타, ‘콘텐츠IP 마켓 2026’으로...",
+"u": "https://www.thepowernews.co.kr/view.php?ud=2026123016324692956cf2d78c68_7",
 "d": "2026-12-30",
-"q": "전시 개막",
+"q": "애니메이션 전시 서울"
+},
+{
+"t": "37회 한국 야외수채화가회전 …자연과 사생의 열정을 화폭에 담아",
+"u": "https://www.gukjenews.com/news/articleView.html?idxno=3796992",
+"d": "2026-12-30",
+"q": "특별전 개막 서울"
+},
+{
+"t": "국립한글박물관 기증 특별전 ‘이어진 보람’ 개막",
+"u": "https://www.news1.kr/photos/8287567",
+"d": "2026-12-30",
+"q": "특별전 개막 서울"
+},
+{
+"t": "국립한글박물관, 첫 기증 특별전 개막",
+"u": "https://www.news1.kr/photos/8287565",
+"d": "2026-12-30",
+"q": "특별전 개막 서울"
+},
+{
+"t": "LG전자, 금성전파사서 대학생 AI 아트전 진행…국민대 학생과 협업",
+"u": "http://www.ftoday.co.kr/news/articleView.html?idxno=373235",
+"d": "2026-12-30",
+"q": "팝업 전시",
 "g": 1
 },
 {
-"t": "LG전자, 경동시장서 AI 아트 전시 '우리를 위한 시간'",
-"u": "https://www.cstimes.com/news/articleView.html?idxno=733784",
+"t": "LG전자, AI와 예술로 Z세대와 소통…금성전파사서 미래 일상 전시",
+"u": "https://www.pointdaily.co.kr/news/articleView.html?idxno=331841",
 "d": "2026-12-30",
 "q": "팝업 전시",
+"g": 1
+},
+{
+"t": "LG전자, 국민대 AI디자인학과와 아트 전시 ‘우리를 위한 시간’ 개최",
+"u": "https://www.donga.com/news/Economy/article/all/20261230/135291717/1",
+"d": "2026-12-30",
+"q": "팝업 전시",
+"g": 1
+},
+{
+"t": "LG전자, 금성전파사서 대학생 AI 아트전…국민대와 협업 전시",
+"u": "https://www.econovill.com/news/articleView.html?idxno=762846",
+"d": "2026-12-30",
+"q": "팝업 전시",
+"g": 1
+},
+{
+"t": "LG전자, 국민대와 AI 아트 전시 개최...내년 5월까지 운영",
+"u": "http://www.newslock.co.kr/news/articleView.html?idxno=143678",
+"d": "2026-12-30",
+"q": "팝업 전시",
+"g": 1
+},
+{
+"t": "LG전자, 경동시장 금성전파사서 산학협력 AI 아트 전시",
+"u": "https://www.1conomynews.co.kr/news/articleView.html?idxno=52446",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "글로벌 무대 경쟁부터 Z세대 전시까지… 삼성·LG가 그리는 미래 일상",
+"u": "https://www.newscj.com/news/articleView.html?idxno=3461959",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "LG전자, 대학생과 AI 미래 일상 그린다…금성전파사서 AI 아트 전시",
+"u": "http://www.efnews.co.kr/news/articleView.html?idxno=135183",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "LG전자, Z세대와 'AI 홈' 미래 알린다…대학생 협업 전시 개최",
+"u": "https://www.dizzotv.com/site/data/html_dir/2026/12/30/2026123080044.html",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "LG전자, 대학생과 AI 아트전 '우리를 위한 시간(TIME FOR US)' 전시...'AI가...",
+"u": "https://www.nextdaily.co.kr/news/articleView.html?idxno=256464",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "LG전자, 국민대 학생들과 AI 아트 전시 '우리를 위한 시간' 선봬",
+"u": "https://www.seoultimes.news/news/article.html?no=2000104174",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "LG전자, 대학생과 AI 아트 전시…내년 5월 말까지 무료 운영",
+"u": "https://www.newsquest.co.kr/news/articleView.html?idxno=307967",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "LG전자, 금성전파사서 ‘대학생 AI 아트’ 전시…미래 일상 선봬",
+"u": "https://www.viva100.com/article/20261230500104",
+"d": "2026-12-30",
+"q": "팝업 전시 성수",
+"g": 1
+},
+{
+"t": "고대 문명의 특별한 경험… ‘로스트월드XR’ 몰입형 체험 콘텐츠 선보...",
+"u": "https://www.dt.co.kr/article/12103039?ref=naver",
+"d": "2026-12-30",
+"q": "체험형 전시 개막",
+"g": 1
+},
+{
+"t": "경기 작가 뉴욕서 2인전…해외 진출 기반 넓힌다",
+"u": "https://www.viva100.com/article/20261230500360",
+"d": "2026-12-30",
+"q": "전시 개막 경기",
 "g": 1
 },
 {
@@ -1995,18 +2651,6 @@
 "q": "팝업스토어 오픈 성수"
 },
 {
-"t": "딘토, 디즈니코리아와 협업한 '겨울왕국·곰돌이 푸' 팝업스토어 운영",
-"u": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605662",
-"d": "2026-12-29",
-"q": "팝업스토어 더현대 서울"
-},
-{
-"t": "젠틀몬스터, 더현대 서울 ‘인텔리전트 아이웨어’ 팝업 오픈",
-"u": "http://www.apparelnews.co.kr/news/news_view/?idx=229915",
-"d": "2026-12-29",
-"q": "스타필드 전시"
-},
-{
 "t": "[포토] 듀오링고 팝업스토어 '듀오마트'",
 "u": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2509583",
 "d": "2026-12-29",
@@ -2017,18 +2661,6 @@
 "u": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2509574",
 "d": "2026-12-29",
 "q": "롯데월드몰 팝업"
-},
-{
-"t": "'쿠키런' 세계유산 전시 900만 회 이상 조회…데브시스터즈 대통령표창",
-"u": "https://www.thisisgame.com/articles/434833",
-"d": "2026-12-29",
-"q": "신세계 팝업 전시"
-},
-{
-"t": "부산 거쳐 다시 서울로... 불가리 ‘비제로원 익스피리언스 팝업’ 신세...",
-"u": "https://magazine.hankyung.com/money/article/202612298547c",
-"d": "2026-12-29",
-"q": "신세계 팝업 전시"
 },
 {
 "t": "더디자인웨어앤파트너스(TDP), 성수동에 웰니스 롱제비티 쇼룸 개설",
@@ -2141,6 +2773,12 @@
 {
 "t": "APM Monaco 쿠알라룸푸르 시티 투어…신규 부티크 오픈부터 세팡 12시간...",
 "u": "https://www.gokorea.kr/news/articleView.html?idxno=890873",
+"d": "2026-12-29",
+"q": "체험 전시 오픈"
+},
+{
+"t": "젠틀몬스터, 더현대 서울 ‘인텔리전트 아이웨어’ 팝업 오픈",
+"u": "http://www.apparelnews.co.kr/news/news_view/?idx=229915",
 "d": "2026-12-29",
 "q": "체험 전시 오픈"
 },
@@ -2259,54 +2897,6 @@
 "q": "팝업스토어 오픈 성수"
 },
 {
-"t": "[체험기] \"헤이 제미나이\" 부르니 안경이 답했다…삼성전자 첫 AI 안경 ...",
-"u": "http://www.opinionnews.co.kr/news/articleView.html?idxno=148968",
-"d": "2026-12-28",
-"q": "팝업스토어 더현대 서울"
-},
-{
-"t": "젠틀몬스터, 더현대 서울서 인텔리전스 아이웨어 체험 팝업 진행",
-"u": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5100084",
-"d": "2026-12-28",
-"q": "팝업스토어 더현대 서울"
-},
-{
-"t": "젠틀몬스터, 더현대 서울에 AI 안경 체험 공간 추가",
-"u": "https://www.lawissue.co.kr/view.php?ud=202612281752082007204ead0791_12",
-"d": "2026-12-28",
-"q": "스타필드 전시"
-},
-{
-"t": "젠틀몬스터, 더현대 서울에 '인텔리전트 아이웨어' 체험 팝업 오픈",
-"u": "http://www.breaknews.com/1264561",
-"d": "2026-12-28",
-"q": "스타필드 전시"
-},
-{
-"t": "젠틀몬스터, 더현대 서울에 AI 아이웨어 체험 팝업 오픈",
-"u": "http://www.hansbiz.co.kr/news/articleView.html?idxno=898999",
-"d": "2026-12-28",
-"q": "스타필드 전시"
-},
-{
-"t": "젠틀몬스터, 더현대 서울에 '인텔리전트 아이웨어' 체험 팝업 열었다",
-"u": "https://www.wikitree.co.kr/articles/1187003",
-"d": "2026-12-28",
-"q": "스타필드 팝업"
-},
-{
-"t": "인하대, 인천 내항을 시민 캠퍼스로… '제물포 팝업 캠퍼스' 성료",
-"u": "https://www.cstimes.com/news/articleView.html?idxno=733559",
-"d": "2026-12-28",
-"q": "신세계 팝업 전시"
-},
-{
-"t": "인천 내항에 펼쳐진 6개 대학 캠퍼스…인하대 '2026 제물포 팝업 캠퍼스...",
-"u": "https://www.joongdo.co.kr/web/view.php?key=20261228010009476",
-"d": "2026-12-28",
-"q": "신세계 팝업 전시"
-},
-{
 "t": "성탄절 하루에만 2만3000명 방문…함평 겨울빛축제 역대 최다 기록",
 "u": "https://www.betanews.net/article/view/beta202612280086",
 "d": "2026-12-28",
@@ -2355,78 +2945,6 @@
 "q": "체험 전시 오픈"
 },
 {
-"t": "아이파크몰, 캡콤 공식 팝업스토어 오픈...MZ 게임 팬 공략",
-"u": "https://www.job-post.co.kr/news/articleView.html?idxno=248220",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "[현장] 후지필름코리아, 카메라 침체 속 '체험' 승부…무료 대여 3.3만건",
-"u": "http://www.ftoday.co.kr/news/articleView.html?idxno=373029",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "인하대 등 지역 6개 대학, 인천 내항서 '2026 제물포 팝업 캠퍼스' 열어",
-"u": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2509166",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "아이파크몰, ‘캡콤 스토어 서울’ 공식 팝업 선봬",
-"u": "http://www.apparelnews.co.kr/news/news_view/?idx=229889",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "하나금융, 자폐성 장애인 사회참여 확대...'사랑하나 Gallery Cafe' 오픈",
-"u": "https://www.job-post.co.kr/news/articleView.html?idxno=247917",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "‘게임 팬덤 공략’ 아이파크몰, 용산에 캡콤 스토어 서울 오픈",
-"u": "https://www.fashionbiz.co.kr/article/232146",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "에버랜드 겨울축제에 '오픈런'…먼작귀 협업에 방문객 20%↑",
-"u": "https://view.asiae.co.kr/article/2026122809281942851",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "인하대 인천 내항에 6개 대학 강의실/도서관 연 '2026 제물포 팝업 캠퍼...",
-"u": "https://www.veritas-a.com/news/articleView.html?idxno=645109",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "발달장애인 일자리 창출·휠체어농구 체험교실 진행·안부 돌봄·물품후...",
-"u": "https://www.wsobi.com/news/articleView.html?idxno=400895",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "아이파크몰, 캡콤 공식 팝업스토어 오픈…게임 IP 콘텐츠 강화",
-"u": "https://www.news1.kr/industry/distribution/6399821",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "LG전자 베스트샵 롯데 동탄점, 시그니처 키친 스위트 팝업스토어 GRAND O...",
-"u": "http://www.newsroad.co.kr/news/articleView.html?idxno=70327",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
-"t": "인하대, 인천 내항서 '제물포 팝업 캠퍼스'…6개 대학 참여",
-"u": "https://www.gukjenews.com/news/articleView.html?idxno=3793944",
-"d": "2026-12-28",
-"q": "체험 전시 오픈"
-},
-{
 "t": "[2027 미술계] 칸딘스키부터 곰리 초대형 설치작까지…전시열기 잇는다",
 "u": "https://www.yna.co.kr/view/AKR20261224108900005?input=1195m",
 "d": "2026-12-28",
@@ -2449,6 +2967,18 @@
 "u": "https://biz.heraldcorp.com/article/10981852?ref=naver",
 "d": "2026-12-28",
 "q": "DDP 전시 개막"
+},
+{
+"t": "아이파크몰, 캡콤 공식 팝업스토어 오픈...MZ 게임 팬 공략",
+"u": "https://www.job-post.co.kr/news/articleView.html?idxno=248220",
+"d": "2026-12-28",
+"q": "애니메이션 전시 서울"
+},
+{
+"t": "[현장] 후지필름코리아, 카메라 침체 속 '체험' 승부…무료 대여 3.3만건",
+"u": "http://www.ftoday.co.kr/news/articleView.html?idxno=373029",
+"d": "2026-12-28",
+"q": "애니메이션 전시 서울"
 },
 {
 "t": "후지필름, 스마트폰 세대 공략 먹혔다…'카메라 체험'으로 고객 접점 확...",
@@ -2597,8 +3127,8 @@
 "q": "팝업스토어 오픈 성수"
 },
 {
-"t": "새해 영어 공부 결심했다면…백화점 3사 이색 팝업 가볼까[위클리 쇼핑...",
-"u": "https://www.newsis.com/view/NISX20261224_0003923241",
+"t": "[이번주뭘살까] 올해 마지막 주말…연말 홈파티·팝업스토어 풍성",
+"u": "https://www.yna.co.kr/view/AKR20261224127800030?input=1195m",
 "d": "2026-12-26",
 "q": "롯데월드몰 팝업"
 },
@@ -2609,8 +3139,8 @@
 "q": "롯데월드몰 팝업"
 },
 {
-"t": "[이번주뭘살까] 올해 마지막 주말…연말 홈파티·팝업스토어 풍성",
-"u": "https://www.yna.co.kr/view/AKR20261224127800030?input=1195m",
+"t": "새해 영어 공부 결심했다면…백화점 3사 이색 팝업 가볼까[위클리 쇼핑...",
+"u": "https://www.newsis.com/view/NISX20261224_0003923241",
 "d": "2026-12-26",
 "q": "롯데월드몰 팝업"
 },
@@ -2649,56 +3179,6 @@
 "u": "https://www.gosiweek.com/article/1065602626131063",
 "d": "2026-12-26",
 "q": "리움미술관 전시"
-},
-{
-"t": "예술의전당서 발달장애 미술가 특별전 31일까지 무료 관람",
-"u": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3088540",
-"d": "2026-12-26",
-"q": "특별전 개막 서울"
-},
-{
-"t": "발달장애 미술가 꿈 키우는 우리금융, 예술의전당 특별전 개최",
-"u": "https://www.economytalk.kr/news/articleView.html?idxno=426110",
-"d": "2026-12-26",
-"q": "특별전 개막 서울"
-},
-{
-"t": "우리금융, 발달장애 미술가 육성…예술의전당서 특별전 개최",
-"u": "https://www.lcnews.co.kr/news/articleView.html?idxno=213663",
-"d": "2026-12-26",
-"q": "특별전 개막 서울"
-},
-{
-"t": "발달장애 예술가 12인의 '도전', 예술의전당에서 꽃피우다",
-"u": "https://www.ngonews.kr/news/articleView.html?idxno=247132",
-"d": "2026-12-26",
-"q": "특별전 개막 서울"
-},
-{
-"t": "우리금융, 예술의전당서 발달장애 미술가 특별전 열어...11월 '예술' 관심...",
-"u": "https://www.thebigdata.co.kr/view.php?ud=202612260835194505d0a8833aad_23",
-"d": "2026-12-26",
-"q": "특별전 개막 서울"
-},
-{
-"t": "우리금융미래재단, 예술의전당서 발달장애 미술가 특별전…작품 60점 공...",
-"u": "http://www.ftoday.co.kr/news/articleView.html?idxno=372904",
-"d": "2026-12-26",
-"q": "특별전 개막 서울"
-},
-{
-"t": "개막 전부터 빛나는 성남시 기업들…CES 2027 '혁신상' 21건",
-"u": "https://www.etnews.com/20261226000075",
-"d": "2026-12-26",
-"q": "전시 개막 경기",
-"g": 1
-},
-{
-"t": "'비템포 코리아 2026' 개막…러닝과 요가, 명상이 만나다",
-"u": "https://www.mhj21.com/news/articleView.html?idxno=255526",
-"d": "2026-12-26",
-"q": "전시 개막 경기",
-"g": 1
 },
 {
 "t": "인천 한국화의 뿌리, 일수회 49회 정기전 26일 개막",
@@ -2816,26 +3296,8 @@
 "q": "팝업스토어 오픈 성수"
 },
 {
-"t": "성탄절 가볼만한 곳, 서울·경기 크리스마스 축제 7선",
-"u": "https://www.bntnews.co.kr/article/view/bnt202612250038",
-"d": "2026-12-25",
-"q": "스타필드 전시"
-},
-{
-"t": "\"예약 놓쳤어도\"…크리스마스 연휴 가볼 만한 유통가 명소 [정지은의 유...",
-"u": "https://www.hankyung.com/article/202612249563i",
-"d": "2026-12-25",
-"q": "스타필드 팝업"
-},
-{
 "t": "\"신나는 크리스마스\"…놀이공원 오픈런·쇼핑몰에도 나들이 인파",
 "u": "https://www.gokorea.kr/news/articleView.html?idxno=890575",
-"d": "2026-12-25",
-"q": "롯데월드몰 팝업"
-},
-{
-"t": "\"신나는 크리스마스\" 놀이공원 오픈런, 쇼핑몰도 나들이 인파",
-"u": "https://www.yna.co.kr/view/AKR20261225025700004?input=1195m",
 "d": "2026-12-25",
 "q": "롯데월드몰 팝업"
 },
@@ -2930,42 +3392,6 @@
 "q": "팝업스토어 오픈 성수"
 },
 {
-"t": "'직접 보면 생각 달라질걸?'…BYD·지커, 팝업스토어 46번 열었다",
-"u": "https://www.edaily.co.kr/News/Read?newsId=03883526645681800&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
-"d": "2026-12-24",
-"q": "스타필드 전시"
-},
-{
-"t": "[위클리오늘] KGM, '렉스턴 PHEV' 사전 계약 시작···가격 4390만부터",
-"u": "http://www.weeklytoday.com/news/articleView.html?idxno=806822",
-"d": "2026-12-24",
-"q": "스타필드 전시"
-},
-{
-"t": "디어테일, 스타필드 수원서 연말 팝업스토어 개최… 온·오프라인 고객...",
-"u": "http://www.e2news.com/news/articleView.html?idxno=337501",
-"d": "2026-12-24",
-"q": "스타필드 팝업"
-},
-{
-"t": "디어테일, 스타필드 수원서 연말 팝업스토어 운영… 오프라인 고객 접점...",
-"u": "https://www.fashionbiz.co.kr/article/232136",
-"d": "2026-12-24",
-"q": "스타필드 팝업"
-},
-{
-"t": "[현장] 잠실에 모인 이색 팝업스토어… 체험 마케팅으로 소비자 공략",
-"u": "https://www.mediawatch.kr/news/article.html?no=262255",
-"d": "2026-12-24",
-"q": "롯데월드몰 팝업"
-},
-{
-"t": "끌라베, 롯데월드몰 크리스마스 팝업스토어 운영…인기 가방 10종 선봬",
-"u": "http://www.apparelnews.co.kr/news/news_view/?idx=229884",
-"d": "2026-12-24",
-"q": "롯데월드몰 팝업"
-},
-{
 "t": "사상아트갤러리 개관 기념 국제기획전 '사상' 개막",
 "u": "https://news.skbroadband.com/news/articleView.html?idxno=246978",
 "d": "2026-12-24",
@@ -2976,18 +3402,6 @@
 "u": "https://www.newstnt.com/news/articleView.html?idxno=735795",
 "d": "2026-12-24",
 "q": "미디어아트 전시 개막"
-},
-{
-"t": "마포문화재단, 마포아트센터 팝업 전시 'SPACE M'의 네 번째 전시 '우리...",
-"u": "https://www.cnbizm.com/news/articleView.html?idxno=326047",
-"d": "2026-12-24",
-"q": "무료 전시 서울 12월"
-},
-{
-"t": "[유통소식] 신세계백화점, 부산서 첫 '신인감독 김연경2' 팝업",
-"u": "http://www.4th.kr/news/articleView.html?idxno=2124796",
-"d": "2026-12-24",
-"q": "무료 전시 서울 12월"
 },
 {
 "t": "폴햄, 더현대 서울 '조르조 모란디' 전시 협업…티켓 증정 이벤트",
@@ -3079,36 +3493,6 @@
 "u": "https://www.donga.com/news/Economy/article/all/20261222/135248242/2",
 "d": "2026-12-23",
 "q": "브랜드 전시 개막 서울"
-},
-{
-"t": "한 번 충전·주유로 1191㎞ 달린다…KGM, '렉스턴 PHEV' 공개",
-"u": "https://www.thepublic.kr/news/articleView.html?idxno=332995",
-"d": "2026-12-23",
-"q": "스타필드 전시"
-},
-{
-"t": "KGM, 충전·주유로 1191㎞ 달리는 ‘렉스턴 PHEV’ 공개",
-"u": "https://www.seoultimes.news/news/article.html?no=2000103952",
-"d": "2026-12-23",
-"q": "스타필드 전시"
-},
-{
-"t": "KGM, 렉스턴 PHEV 연간 8만대 목표... 사전 계약 시작 4390만원부터",
-"u": "https://www.meconomynews.com/news/articleView.html?idxno=205182",
-"d": "2026-12-23",
-"q": "스타필드 전시"
-},
-{
-"t": "KGM, '렉스턴 PHEV' 최초 공개…사전 계약 돌입",
-"u": "http://www.newsdream.kr/news/articleView.html?idxno=125114",
-"d": "2026-12-23",
-"q": "스타필드 전시"
-},
-{
-"t": "KGM, '렉스턴 PHEV' 첫 공개…4390만원부터 사전 계약",
-"u": "https://www.cnbizm.com/news/articleView.html?idxno=325889",
-"d": "2026-12-23",
-"q": "스타필드 전시"
 },
 {
 "t": "플러프, 양재천에 첫 브랜드 쇼룸 '플러프하우스' 오픈",
@@ -3237,13 +3621,6 @@
 "q": "국립중앙박물관 특별전"
 },
 {
-"t": "프랑스 홀린 VR전시, 서울에 오다…속초 소년들도 '엄지 척'",
-"u": "https://www.mt.co.kr/culture/2026/12/23/2026122115292799598",
-"d": "2026-12-23",
-"q": "몰입형 전시",
-"g": 1
-},
-{
 "t": "중기부, 소공인 축제의 장 열었다…\"판로 확대 지원\"",
 "u": "https://www.ddaily.co.kr/page/view/2026122218092292912",
 "d": "2026-12-22",
@@ -3304,18 +3681,6 @@
 "q": "쇼룸 오픈 전시"
 },
 {
-"t": "용인문화재단, 포은아트홀 광장축제에 시민 1만명 찾았다",
-"u": "https://www.viva100.com/article/20261222500414",
-"d": "2026-12-22",
-"q": "미디어아트 전시 개막"
-},
-{
-"t": "[오늘의 주요일정·22일] AI 안전주간 개막식",
-"u": "https://www.safetimes.co.kr/news/articleView.html?idxno=248786",
-"d": "2026-12-22",
-"q": "미디어아트 전시 개막"
-},
-{
 "t": "봉화 분천산타마을 개장···사계절 테마파크로 새 단장",
 "u": "https://tk.newdaily.co.kr/site/data/html/2026/12/22/2026122250370.html",
 "d": "2026-12-22",
@@ -3338,6 +3703,12 @@
 "u": "https://www.segye.com/newsView/20261221517010?OutUrl=naver",
 "d": "2026-12-22",
 "q": "퐁피두센터 한화 전시"
+},
+{
+"t": "[오늘의 주요일정·22일] AI 안전주간 개막식",
+"u": "https://www.safetimes.co.kr/news/articleView.html?idxno=248786",
+"d": "2026-12-22",
+"q": "세종미술관 전시"
 },
 {
 "t": "나라지식정보, 국립현대미술관 전시에 AI 영상 4편 상영",
@@ -3379,24 +3750,6 @@
 {
 "t": "[가전 트렌드] 독감 유행에 겨울철 건강 관리 관심…건강한 하루 여는 ...",
 "u": "https://www.ibabynews.com/news/articleView.html?idxno=158635",
-"d": "2026-12-21",
-"q": "브랜드 전시 개막 서울"
-},
-{
-"t": "광화문 마켓에 ‘남대문시장’ 열린다… ‘축제 주인공’ 된 시장",
-"u": "https://biz.chosun.com/topics/topics_social/2026/12/21/Z3WM5Y2FEBFTVB3KBF7FUPOO4M/?utm_source=naver&utm_medium=original&utm_campaign=biz",
-"d": "2026-12-21",
-"q": "브랜드 전시 개막 서울"
-},
-{
-"t": "서울경제진흥원, '2026 서울콘' 29일 개막…문화∙산업 함께하는 K-컬처...",
-"u": "https://www.it-b.co.kr/news/articleView.html?idxno=91211",
-"d": "2026-12-21",
-"q": "브랜드 전시 개막 서울"
-},
-{
-"t": "'2026 서울콘' 29일 개막…DDP서 펼쳐지는 글로벌 K-컬처 축제",
-"u": "https://www.delighti.co.kr/news/articleView.html?idxno=127131",
 "d": "2026-12-21",
 "q": "브랜드 전시 개막 서울"
 },
@@ -3495,6 +3848,18 @@
 "u": "https://weekly.hankooki.com/news/articleView.html?idxno=7199876",
 "d": "2026-12-21",
 "q": "국립현대미술관 전시 개막"
+},
+{
+"t": "서울경제진흥원, '2026 서울콘' 29일 개막…문화∙산업 함께하는 K-컬처...",
+"u": "https://www.it-b.co.kr/news/articleView.html?idxno=91211",
+"d": "2026-12-21",
+"q": "DDP 전시 개막"
+},
+{
+"t": "'2026 서울콘' 29일 개막…DDP서 펼쳐지는 글로벌 K-컬처 축제",
+"u": "https://www.delighti.co.kr/news/articleView.html?idxno=127131",
+"d": "2026-12-21",
+"q": "DDP 전시 개막"
 },
 {
 "t": "글로벌 크리에이터 참여하는 '2026 서울콘' 29일 개막… DDP서 K-컬처 축...",
@@ -3610,42 +3975,6 @@
 "q": "뮤지엄한미 전시"
 },
 {
-"t": "삼성 TV, 퐁피두센터 한화 '기계 기억: 우주' 전시에 활용...AI 아트 구현",
-"u": "https://www.koreareport.co.kr/news/articleView.html?idxno=56180",
-"d": "2026-12-18",
-"q": "퐁피두센터 한화 전시"
-},
-{
-"t": "삼성전자, 레픽 아나돌 AI 예술 전시에 TV 공급…디지털 아트로 활용 영...",
-"u": "https://www.e-science.co.kr/news/articleView.html?idxno=142599",
-"d": "2026-12-18",
-"q": "퐁피두센터 한화 전시"
-},
-{
-"t": "삼성 TV, 레픽 아나돌 개인전서 AI 기반 디지털 아트 구현",
-"u": "https://news.bbsi.co.kr/news/articleView.html?idxno=4125775",
-"d": "2026-12-18",
-"q": "퐁피두센터 한화 전시"
-},
-{
-"t": "[어린이뉴스] 사이에이전시, 생명의숲에 아동 도서 100권 기부 外",
-"u": "https://www.ibabynews.com/news/articleView.html?idxno=158412",
-"d": "2026-12-18",
-"q": "퐁피두센터 한화 전시"
-},
-{
-"t": "\"크리스마스엔 발레 한 편, 미술관 나들이도\"…이번 주말 공연·전시 6선",
-"u": "https://www.gpkorea.com/news/articleView.html?idxno=149789",
-"d": "2026-12-18",
-"q": "세종미술관 전시"
-},
-{
-"t": "남한강의 수변 풍경과 역사를 체험할 여주, 가볼 만한 곳",
-"u": "https://www.joongangenews.com/news/articleView.html?idxno=570727",
-"d": "2026-12-18",
-"q": "세종미술관 전시"
-},
-{
 "t": "아모레퍼시픽미술관, 2027년 조선 화원부터 제니 홀저까지 전시 공개",
 "u": "http://www.hansbiz.co.kr/news/articleView.html?idxno=896117",
 "d": "2026-12-18",
@@ -3748,13 +4077,6 @@
 "q": "전시 얼리버드 티켓"
 },
 {
-"t": "CJ제일제당, 마곡서 ‘햇반 30번째 생일파티’ 연다…체험형 부스 운영",
-"u": "https://www.sentv.co.kr/article/view/sentv202612180030",
-"d": "2026-12-18",
-"q": "체험형 전시 개막",
-"g": 1
-},
-{
 "t": "여섯 청년 작가의 상상력을 잇다…경기대 애니메이션학과 졸업전 ‘PATC...",
 "u": "https://www.cfnews.kr/news/article.html?no=114385",
 "d": "2026-12-18",
@@ -3802,12 +4124,6 @@
 {
 "t": "컬리, 연말 미식 축제 개막…184개 식품 브랜드 한자리에",
 "u": "https://www.industrynews.co.kr/news/articleView.html?idxno=91709",
-"d": "2026-12-17",
-"q": "코엑스 전시 개막"
-},
-{
-"t": "[ER현장] 더 알차고 다채로워진 미식 축제 '컬리스마스'",
-"u": "https://www.econovill.com/news/articleView.html?idxno=761241",
 "d": "2026-12-17",
 "q": "코엑스 전시 개막"
 },
@@ -4266,14 +4582,14 @@
 "q": "자동차 전시 무료 관람"
 },
 {
-"t": "현대차·기아, 루크 동커볼케 COO 디자인 전시 기간 연장",
-"u": "https://www.hg-times.com/news/articleView.html?idxno=307805",
+"t": "[Car 리포트] 현대차·기아, 루크 동커볼케 디자인 전시 연장 등",
+"u": "https://daily.hankooki.com/news/articleView.html?idxno=1434372",
 "d": "2026-12-10",
 "q": "자동차 전시 무료 관람"
 },
 {
-"t": "[Car 리포트] 현대차·기아, 루크 동커볼케 디자인 전시 연장 등",
-"u": "https://daily.hankooki.com/news/articleView.html?idxno=1434372",
+"t": "현대차·기아, 루크 동커볼케 COO 디자인 전시 기간 연장",
+"u": "https://www.hg-times.com/news/articleView.html?idxno=307805",
 "d": "2026-12-10",
 "q": "자동차 전시 무료 관람"
 },
@@ -4350,12 +4666,6 @@
 "q": "자동차 전시 무료 관람"
 },
 {
-"t": "현대차·기아, 루크 동커볼케 CCO 디자인 전시 '멈추지 않는 꿈' 2027년 1...",
-"u": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512848",
-"d": "2026-12-10",
-"q": "자동차 전시 무료 관람"
-},
-{
 "t": "KCC모빌리티, 지커 원주 하우스 오픈…\"강원권 프리미엄 전기차 거점\"",
 "u": "https://www.apnews.kr/news/articleView.html?idxno=3054011",
 "d": "2026-12-10",
@@ -4379,1111 +4689,1088 @@
 "d": "2026-12-10",
 "q": "일러스트 전시 개막",
 "g": 1
-},
-{
-"t": "박승진 서울시의원, 중랑천 장미축제길 ‘데크로드 확장’… 2027년 11월...",
-"u": "https://www.seoul.co.kr/news/publicnews/local_govern/smc_movement/2026/12/09/20261209500085?wlog_tag3=naver",
-"d": "2026-12-09",
-"q": "한강 새 명소"
-},
-{
-"t": "독일 1세대 팝아티스트 짐 아비뇽, 성남을 그리다…큐브미술관 ‘특별전...",
-"u": "https://www.nspna.com/news/?mode=view&newsid=839902",
-"d": "2026-12-09",
-"q": "전시 얼리버드 티켓"
-},
-{
-"t": "체험형 엔터테인먼트 ‘운코 뮤지엄 SEOUL’, 2027년 1월 서울 인사동 오...",
-"u": "https://ch.yes24.com/Article/View/83434",
-"d": "2026-12-09",
-"q": "전시 얼리버드 티켓"
-},
-{
-"t": "[이집트 미라전] 2천600년전 나무관 드러나자 '우와∼' 탄성",
-"u": "https://www.yna.co.kr/view/AKR20261209071300005?input=1195m",
-"d": "2026-12-09",
-"q": "전시 얼리버드 티켓"
-},
-{
-"t": "성남큐브미술관, 짐 아비뇽 특별전…원화 120여 점 공개",
-"u": "https://www.m-i.kr/news/articleView.html?idxno=2028839",
-"d": "2026-12-09",
-"q": "전시 얼리버드 티켓"
 }
 ],
 "discover": [
 {
-"t": "[대전] 대전근현대사전시관 / 시간 여행 떠나는 대전 문화 명소 핫플",
-"u": "https://blog.naver.com/sobi-nara/224536314767",
-"d": "2026-12-30",
+"t": "잠실새내 술집 연화리해녀촌 잠실본점, 해산물포차 오징어미나리전....",
+"u": "https://blog.naver.com/drhl_/224537445440",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "경기 광주 카페 제주베어하우스친구랑 가기 좋은 예쁜 대형 베이커....",
-"u": "https://blog.naver.com/kks231007/224536313305",
-"d": "2026-12-30",
+"t": "[서울/을지로] 인천집 | 매년 겨울 찾아가는 성시경 먹을텐데 굴보쌈....",
+"u": "https://blog.naver.com/okay3635/224537443981",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[성수 팝업] 성수에서 향기로운 연말 데이트! 러퓸 더 기프트 호텔 ....",
-"u": "https://blog.naver.com/flash_lifelog/224536312688",
-"d": "2026-12-30",
+"t": "2026 돌아보기",
+"u": "https://blog.naver.com/yhperfect/224537444090",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "여의도 브라이튼 도서관 후기｜LP 청음실부터 영어 원서, 무료 짐 보....",
-"u": "https://blog.naver.com/leeleeleeleeee/224535710516",
-"d": "2026-12-30",
+"t": "2026_냐호ヽ(*´∀｀)",
+"u": "https://blog.naver.com/minjoo7035/224537436745",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "손님많은 연말모임 핫플 한식주점 을지로3가 맛집 주도락",
-"u": "https://blog.naver.com/wldlsqo/224536299661",
-"d": "2026-12-30",
+"t": "[성수 맛집추천/아구(AGU)]신메뉴 옛날통닭 아구찜 먹고 온 솔직후기!....",
+"u": "https://blog.naver.com/bitpass_gaeul/224537436508",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[서울/신용산] ✨오르노 신용산점 / 신용산 맛집 / 용리단길 맛집 / ....",
-"u": "https://blog.naver.com/lovelyctr2022/224536300444",
-"d": "2026-12-30",
+"t": "소공바 소개",
+"u": "https://blog.naver.com/gopassionfruit/224537433987",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "명동성당 바로 앞 '서울호랭이 명동점' 방문 후기 (전 메뉴 품절 실....",
-"u": "https://blog.naver.com/monkey10223/224536295262",
-"d": "2026-12-30",
+"t": "여의도 더현대 서울 맛집 핑크스 핫도그 베즐리 베이커리 가격 주차....",
+"u": "https://blog.naver.com/biiniru/224537426222",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "명동 간식 VS 남대문 간식, 겨울 먹거리 대결!",
-"u": "https://blog.naver.com/nara_jewelry/224536295278",
-"d": "2026-12-30",
+"t": "26살의 마지막 두달",
+"u": "https://blog.naver.com/cherrythelight/224537425911",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "서울 강남역 주변 맛집 TOP 20",
-"u": "https://blog.naver.com/carbonosori/224533778173",
-"d": "2026-12-30",
+"t": "군자 혼술바 제비ㅣ혼자왔어요 둘이왔어요 혼자왔다 둘이 될까요",
+"u": "https://blog.naver.com/balance_919/224537423447",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[명동역 점심 추천] 두껍삼 명동직영점ㅣ명동 원탑 고기집ㅣ단체회....",
-"u": "https://blog.naver.com/yondee_/224536292387",
-"d": "2026-12-30",
+"t": "김포 캠핑장  | 캠프그레잇 석모리 서울근교 당일치기 캠핑 바비큐....",
+"u": "https://blog.naver.com/rerehiling/224537415344",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "목동 맛집 오르노 목동점 | 현대 41타워 크리스마스 트리가 너무 예....",
-"u": "https://blog.naver.com/usainansoo1/224536280868",
-"d": "2026-12-30",
+"t": "내돈내산 성수핫플 프랑스루브르바게트 성수점 겹겹이쫀득초콜릿 ....",
+"u": "https://blog.naver.com/jinnee09/224537414411",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[새해맞이] 보신각 타종행사 완벽 가이드! 제야의 종 위치·교통·현....",
-"u": "https://blog.naver.com/todaily13/224536281463",
-"d": "2026-12-30",
+"t": "방이동 잠실 석촌 송파 데이트 코스 놀거리 잼컨 추천 ㅣ 러너펍 방....",
+"u": "https://blog.naver.com/economazing/224537411455",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[종로 맛집]아이소 | 고기 본연의 풍미가 매력적인 숯불 한우 함바그",
-"u": "https://blog.naver.com/clairesinfo/224536262527",
-"d": "2026-12-30",
+"t": "공덕이자카야 오마카세 6코스 & 무알콜 매실 하이볼",
+"u": "https://blog.naver.com/tndud929/224537405318",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "서울 강서 바이웨이 베이커스 강서 맛집 휘낭시에",
-"u": "https://blog.naver.com/milkleo23/224536260500",
-"d": "2026-12-30",
+"t": "[금주의 띵킹] 연말 회고록 (feat.2026)",
+"u": "https://blog.naver.com/ka28/224537400840",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[서울/망원동] 브런치 카페 도피(DOPY)｜우연히 발견한 바게트와 커피....",
-"u": "https://blog.naver.com/eunjixia/224536255225",
-"d": "2026-12-30",
+"t": "[서울/용산] 러부집 프렌치토스트 내돈내산후기|차차 2호점",
+"u": "https://blog.naver.com/qkrwndud1998/224537399587",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "성수동 핫플 카페 추천 노아베이커리｜서울 성수동 베이커리 카페, ....",
-"u": "https://blog.naver.com/wsa453/224536250055",
-"d": "2026-12-30",
+"t": "군자 맛집 깔끔한 한식주점 군자 새참집",
+"u": "https://blog.naver.com/balance_919/224537396451",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "경복궁 돌담길 서촌 나무 뜨개옷 얀바밍위치·주차·웨이팅",
-"u": "https://blog.naver.com/cosmoskite/224536243012",
-"d": "2026-12-30",
+"t": "강남카페 정월, 강남 한복판에서 만나는 작은 교토 감성 디저트 카....",
+"u": "https://blog.naver.com/barbieyuna/224537392711",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[성수/칵테일바] 성수 분위기 좋은 Bar! 직장인 로망 실현한 '아웃오....",
-"u": "https://blog.naver.com/ggam2vly/224536229985",
-"d": "2026-12-30",
+"t": "2026",
+"u": "https://blog.naver.com/sikhye1977/224537390985",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "서울 을지로 명동 잡내 없는 숯불 소막창 맛집, 다동황소막창",
-"u": "https://blog.naver.com/92998901/224513927355",
-"d": "2026-12-30",
+"t": "용산 곱창 맛집 용산 소인수서울 분위기 좋은 용산 데이트 맛집 추....",
+"u": "https://blog.naver.com/the_lamo26/224537383857",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "해리포터 덕후들 지금 화성 가야 해요｜위자드몰 1호점 동탄 오픈",
-"u": "https://blog.naver.com/orange993455/224535844268",
-"d": "2026-12-30",
+"t": "성수 맛집 웨이팅 후 근처 카페까지 코스",
+"u": "https://blog.naver.com/u3u_0309/224527916066",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "강남역 맛집 분위기 좋은 강남 데이트 핫플 술집 가볼만한곳",
-"u": "https://blog.naver.com/osi0320/224536226729",
-"d": "2026-12-30",
+"t": "잠실 맛집 쇼미더크랩 잠실점, 미국 감성 가득한 보일링크랩 이색 ....",
+"u": "https://blog.naver.com/lovemini21-/224537371826",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "을지로 고기집 삼겹살 맛집 ㅣ 잠수교집 을지로",
-"u": "https://blog.naver.com/shonegg/224536225948",
-"d": "2026-12-30",
+"t": "압구정맛집 찾다가 발견한 딤섬 맛집, 압구정로데오에서 즐긴 홍콩....",
+"u": "https://blog.naver.com/natto_sheep/224537366811",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "여의도 인근 주차지원 카페 ‘볼스’ 내 돈 내산 방문 후기",
-"u": "https://blog.naver.com/0623dlalswn/224536223172",
-"d": "2026-12-30",
+"t": "서울 용산구 | 용산곱창맛집 소인수서울 방문 후기, 용산 데이트 맛....",
+"u": "https://blog.naver.com/seyoung7078/224537367153",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "[성수 팝업] 버츠비 윈터 팝업스토어 오픈! 무신사 뷰티스페이스1 일....",
-"u": "https://blog.naver.com/trip_route26/224535635390",
-"d": "2026-12-30",
+"t": "한남동 고기 맛집 머릿집｜머릿고기 대패부터 라면국밥까지 솔직 ....",
+"u": "https://blog.naver.com/bingbbing33/224537364751",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "사당 분좋카 추천 '스핀오프커피' 내돈내산 찐후기",
-"u": "https://blog.naver.com/hyewonlog/224536220564",
-"d": "2026-12-30",
+"t": "[서울 서초] 초코초코초코 눈꽃빙수를 먹으러 재방문한 신논현역 카....",
+"u": "https://blog.naver.com/mamyab/224537364487",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "송리단길 핫플 젠젠 잠실점 웨이팅 30분 허니크림 수플레팬케이크 17....",
-"u": "https://blog.naver.com/hsvom/224536214270",
-"d": "2026-12-30",
+"t": "성수샤브샤브 사우나미 성수밥집 돌솥 해물 솥면 한 끼",
+"u": "https://blog.naver.com/bobo9937/224537173719",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "여의도 더현대 서울 지하 1층, 상큼한 공탕 비빔국수 먹고 한정선 모....",
-"u": "https://blog.naver.com/merchant_ven/224531375619",
-"d": "2026-12-30",
+"t": "서순라길카페 데이지익선 딸기티라미수 이탈리안햄치즈 샌드위치 ....",
+"u": "https://blog.naver.com/ywldbsy/224537361105",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "서울 중앙대학교 주변 맛집 TOP 20",
-"u": "https://blog.naver.com/carbonosori/224533756611",
-"d": "2026-12-30",
+"t": "[맛집] 한남동 술집 오거리 오뎅, 대방어와 모듬오뎅 맛있었던 한남....",
+"u": "https://blog.naver.com/1996_122/224537360511",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "코엑스 별마당도서관 후기, 크리스마스가 아직 끝나지 않은 듯한 예....",
-"u": "https://blog.naver.com/nancy7132/224536209126",
-"d": "2026-12-30",
+"t": "[속초여행 당일치기] 황금연휴를 맞아 강원도로 먹방여행 다녀온 당....",
+"u": "https://blog.naver.com/gl_carlife/224535816724",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "방이동 삼겹살 송돝 잠실 회식 고기집 맛집 단체 모임 장소",
-"u": "https://blog.naver.com/jxl271/224535618738",
-"d": "2026-12-30",
+"t": "더현대 대구 12월 연말 팝업스토어 후기♥엽서 이벤트 /인생샷 포토....",
+"u": "https://blog.naver.com/maliell33/224532036130",
+"d": "2026-12-31",
 "q": "서울 데이트 핫플"
 },
 {
-"t": "커피 호불호도 단번에 반한 서초구 카페 카페제이 방문 기록",
-"u": "https://blog.naver.com/kjhkbr10/224536044952",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "11월에는 뭐했냐면요",
-"u": "https://blog.naver.com/gjdmswls23/224536203114",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "이태원 단골집 | 이태원역 안주 전부 개쳐존맛 터줏대감 술집 추천",
-"u": "https://blog.naver.com/11stylee/224536201219",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "성수 디저트 카페 LOOOP 루프베이커리카페, 라떼가 이렇게 맛있다고?",
-"u": "https://blog.naver.com/s1tym1/224536195792",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "[이태원 재즈바] 부기우기 | 라이브 재즈 공연과 함께하는 특별한 데....",
-"u": "https://blog.naver.com/yumyum456/224536194114",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "서울성수 | 린온 베이크하우스_디저트·베이커리 카페 솔직후기",
-"u": "https://blog.naver.com/yeowonnn9/224536193616",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "성수 팝업 12월 31일, 해리포터·청월당·버츠비",
-"u": "https://blog.naver.com/holymory_/224535840149",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "구로디지털단지역술집 깨복이 구로디지털점 떡볶이와 튀김 분식에 ....",
-"u": "https://blog.naver.com/apricot_foto/224536178485",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "내가 너무 좋아하는 송도 주민 맛집 [카레즈] 또 다녀온 후기 (메뉴 ....",
-"u": "https://blog.naver.com/jaedorihouse/224536175875",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "[서촌 카페] 여기가 싱가포르 , 눈 오는날이 더 이쁜 주택 개조 감성....",
-"u": "https://blog.naver.com/xxooonn/224536170345",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "[서울/홍대] 홍대 가성비 술집 춘장포차 홍대입구역점 | 모든 안주가....",
-"u": "https://blog.naver.com/cherry__27/224536168606",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "성수카페 토키노, 성수에 조용히 수다 떨 곳이 있을까? 골목 2층 홀....",
-"u": "https://blog.naver.com/private_jh/224535459543",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "❄️ 12월 30일 서울 오늘 날씨 · 맑음 뒤 흐려짐 | 최저 -4도 겨울 여....",
-"u": "https://blog.naver.com/skdisk201/224536167043",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "카페 에이라운드｜스페셜티 커피와 디저트가 있는 대학로카페, 혜....",
-"u": "https://blog.naver.com/meeyammm/224536164160",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "성수역 데이트하기 좋은 양식 레스토랑! 크림뇨끼와 빠에야가 맛있....",
-"u": "https://blog.naver.com/loooovelys/224536160582",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "성수 부대찌개 맛집 진대광부대찌개 성수점 직장인 점심 추천",
-"u": "https://blog.naver.com/joohr1838/224536155221",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "[서울/용산] 데이릿 에서 한 마지막 청모 | 웨이팅 맛집 내돈내산 후....",
-"u": "https://blog.naver.com/qkrwndud1998/224536151313",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "신용산역맛집 용리단길맛집, 뉴욕까지 갈 필요 없는 한국의 치폴레 ....",
-"u": "https://blog.naver.com/iylzz/224536145959",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "홍대 올리브영 컬러그라운드 후기, 층별 구경템 정리 (입점 브랜드, ....",
-"u": "https://blog.naver.com/lolrabbit/224536122113",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "12월~1월 서울 I 잠실 팝업스토어 I 일정 총정리 가볼만한 팝업 BEST",
-"u": "https://blog.naver.com/full_boreum/224536119283",
-"d": "2026-12-30",
-"q": "서울 데이트 핫플"
-},
-{
-"t": "[성수 팝업] 성수에서 향기로운 연말 데이트! 러퓸 더 기프트 호텔 ....",
-"u": "https://blog.naver.com/flash_lifelog/224536312688",
-"d": "2026-12-30",
+"t": "성수향수공방 레트르 연무장길 | 뇌측정 향수만들기 데이트, 성수역....",
+"u": "https://blog.naver.com/ryeonjin_/224537443686",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "낮에는 갤러리, 밤에는 미식 바! 공간과 콘텐츠가 결합된 2027 '디스....",
-"u": "https://blog.naver.com/smartlife365_/224535704616",
-"d": "2026-12-30",
+"t": "2026 돌아보기",
+"u": "https://blog.naver.com/yhperfect/224537444090",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "해외웨딩팝업 소개해요! 예비부부 주목 [2월 14일 성수동 오키나와 ....",
-"u": "https://blog.naver.com/kek2938/224535390722",
-"d": "2026-12-30",
+"t": "9월, 10월, 그리고 11월",
+"u": "https://blog.naver.com/wonjik02/224537443548",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "안녕~ 진주누나야~ 2026년 리뷰해볼게~",
-"u": "https://blog.naver.com/redpearls2/224536244135",
-"d": "2026-12-30",
+"t": "2026 요약 (-12월)",
+"u": "https://blog.naver.com/rnnnnny/224537440362",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "성수 무료 핀란드 사우나 팝업 제철문화클럽 겨울편 1월 일정 불멍 ....",
-"u": "https://blog.naver.com/ferrarin_/224536237931",
-"d": "2026-12-30",
+"t": "1월 서울 성수 가볼만한 곳 추천 | 러퓸 팝업 최대 77% 할인, 소중한 ....",
+"u": "https://blog.naver.com/myeiday/224537437231",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "성수 해리포터 전시 예매, 호그와트 특별전 체험과 랜덤 키링 가격",
-"u": "https://blog.naver.com/ddabong_today/224535941067",
-"d": "2026-12-30",
+"t": "박잰디12월 월말정산",
+"u": "https://blog.naver.com/tonguemoney/224537432094",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "성수역에서 서울숲 가는 법｜성수역·뚝섬역·서울숲역 출구 및 도....",
-"u": "https://blog.naver.com/hey_moa/224529109237",
-"d": "2026-12-30",
+"t": "잃어버린쥐를찾은기분..",
+"u": "https://blog.naver.com/ratmesee/224537429357",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "캠핑과 차박 필수템 대용량 배터리 체험부터 타포린백·키링 이벤트....",
-"u": "https://blog.naver.com/kkk6907qqq/224536220882",
-"d": "2026-12-30",
+"t": "성격이 곧 팔자",
+"u": "https://blog.naver.com/eterna1ya/224537408333",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "[성수 팝업] 버츠비 윈터 팝업스토어 오픈! 무신사 뷰티스페이스1 일....",
-"u": "https://blog.naver.com/trip_route26/224535635390",
-"d": "2026-12-30",
+"t": "성수 맛집 웨이팅 후 근처 카페까지 코스",
+"u": "https://blog.naver.com/u3u_0309/224527916066",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "서울 전시회 1월 추천 2027 무료 전시 예매 할인 종료일 11곳 서도호 ....",
-"u": "https://blog.naver.com/yhc9355/224527653464",
-"d": "2026-12-30",
+"t": "올리브영 해리포터 팝업 성수 2곳 총정리｜매지컬 랠리·바이오던스....",
+"u": "https://blog.naver.com/phdoffday/224537379723",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "성수동 놀거리 무료 코스 BEST 3 (돈 안 들이고 반나절 알차게 노는 법",
-"u": "https://blog.naver.com/nikr1222/224536193830",
-"d": "2026-12-30",
+"t": "12/31 성수 팝업 추천 해리포터 × 올리브영 바이오던스 팝업 총정리 (....",
+"u": "https://blog.naver.com/hi_nrae/224537370167",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "성수 팝업 12월 31일, 해리포터·청월당·버츠비",
-"u": "https://blog.naver.com/holymory_/224535840149",
-"d": "2026-12-30",
+"t": "12월 recap :",
+"u": "https://blog.naver.com/brightstar0330/224537368568",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "[성수동 카페 추천]오래된 섬유공장을 개조한 뚝섬역 감성 카페: 레....",
-"u": "https://blog.naver.com/lovelyeon-/224536181332",
-"d": "2026-12-30",
+"t": "202612",
+"u": "https://blog.naver.com/gnuykuy/224537366352",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "성수 T팩토리, 통신사 상관없이 기억 키링 공짜로 만들어줘요",
-"u": "https://blog.naver.com/lifeforecast/224535830157",
-"d": "2026-12-30",
+"t": "성수 몬치치 팝업 해피윈터 방문 후기 웨이팅 한정판 굿즈 가격 포....",
+"u": "https://blog.naver.com/lullulallanolja/224537354231",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "[성수] 넷플릭스 기묘한 이야기 10주년 팝업 렉트 커먼즈 예약·굿즈 ....",
-"u": "https://blog.naver.com/choux_089/224536027583",
-"d": "2026-12-30",
+"t": "26 下",
+"u": "https://blog.naver.com/jhimms/224537353294",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "[성수 팝업] 기묘한 이야기 10주년 팝업 후기｜무료 입장·예약 방법....",
-"u": "https://blog.naver.com/ssyyam/224536007160",
-"d": "2026-12-30",
+"t": "이 마을에선 이장님이 씹덕임",
+"u": "https://blog.naver.com/snonxi/224537354261",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "성수카페 토키노, 성수에 조용히 수다 떨 곳이 있을까? 골목 2층 홀....",
-"u": "https://blog.naver.com/private_jh/224535459543",
-"d": "2026-12-30",
+"t": "zoz6",
+"u": "https://blog.naver.com/yeniiiiiii/224537353538",
+"d": "2026-12-31",
 "q": "성수 팝업 데이트"
 },
 {
-"t": "서울 팝업·빛축제 6곳 총정리! 올리브영X해리포터 성수부터 광화문....",
-"u": "https://blog.naver.com/eunbiddong01/224536094595",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "+82, Dezember 2026",
-"u": "https://blog.naver.com/qkrwjddbsdl/224536083732",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "성수 올리브영N X 해리포터 신년 팝업 총정리, 12월 31일 오픈 무료 입....",
-"u": "https://blog.naver.com/rkwmdk123-/224535929026",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "성수 팝업 몬치치 해피 윈터 페스티벌 한정판 굿즈 성수동 데이트 ....",
-"u": "https://blog.naver.com/ssp04038/224536045282",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "12月",
-"u": "https://blog.naver.com/jejj1255/224536020797",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "연말정산중 1편",
-"u": "https://blog.naver.com/ghdrbs741/224536017501",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "끼야아아아아아아아아아아아악",
-"u": "https://blog.naver.com/hyeon_zee/224536000908",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "성수 팝업스토어 노화전당포, 무료 입장에 매일 300명 선물까지",
-"u": "https://blog.naver.com/zoomnjh/224535102314",
-"d": "2026-12-30",
-"q": "성수 팝업 데이트"
-},
-{
-"t": "자기가 최고야잠실 에비뉴엘 맛집 라콘차 | 스페인 음식 먹물 빠에....",
-"u": "https://blog.naver.com/play_comcom/224536317894",
-"d": "2026-12-30",
+"t": "2027년 하루 남았는데 어쩌고 블로그 222",
+"u": "https://blog.naver.com/btsjk1052/224537450539",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "공감컴샘의 AI 생활 꿀팁-AI로 나만의 맞춤형 여행 일정 만들기",
-"u": "https://blog.naver.com/comsam0802/224536318117",
-"d": "2026-12-30",
+"t": "겨울방학 국립중앙박물관 초등 도슨트, 사다리한국사 28,900원 시간....",
+"u": "https://blog.naver.com/kikirecord/224537450927",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "서울 야경 드라이브 코스 | 크리스마스 밤 10시 광화문 드라이브",
-"u": "https://blog.naver.com/y8n_s/224536314903",
-"d": "2026-12-30",
+"t": "한드 《월간남친》 지수·서인국 로맨틱 코미디",
+"u": "https://blog.naver.com/marie1004i/224537447838",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "안산 카페 추천｜식물원 감성 가득한 유니스의정원 보타닉하우스",
-"u": "https://blog.naver.com/zz917zz/224536314635",
-"d": "2026-12-30",
+"t": "8월 셋,마지막 주, 9월 첫째 주 / 소소한 일상 보내기 (폴리합정, 매버....",
+"u": "https://blog.naver.com/howtofindtrue/224537447604",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "서울 스시 오마카세 텐주, 기념일에 가기 좋은 맛집 내돈내산 후기",
-"u": "https://blog.naver.com/jinmii0202/224536314446",
-"d": "2026-12-30",
+"t": "신용산역 카페 바게티 평일 웨이팅 애플 브리 하몽 후기",
+"u": "https://blog.naver.com/lifeforus-/224537447298",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "DDP 기안84 제3회 개인전 기원 총정리, 8,400원 KREAM 예매 일정과 관람 ....",
-"u": "https://blog.naver.com/rkwmdk123-/224536315146",
-"d": "2026-12-30",
+"t": "12월 생일은 눈 내리는 서촌에서 (서촌 보안스테이 내돈내산, 마사마....",
+"u": "https://blog.naver.com/rim2942/224537446948",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "구의역 맛집 하푸(HAPU) 솔직후기 | 연말·크리스마스 분위기 자양동 ....",
-"u": "https://blog.naver.com/haebin5262/224536315272",
-"d": "2026-12-30",
+"t": "경기 수원 파티움하우스 더 그레이 축하화환 가격 후회를 안하려면",
+"u": "https://bulgogibros.tistory.com/182",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[대전] 대전근현대사전시관 / 시간 여행 떠나는 대전 문화 명소 핫플",
-"u": "https://blog.naver.com/sobi-nara/224536314767",
-"d": "2026-12-30",
+"t": "2027 롯데월드타워 새해 카운트다운 총정리/불꽃놀이 2만 8천 발·무....",
+"u": "https://blog.naver.com/jung11ji14/224537409466",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "목동역 맛집 7곳 — 목살·막국수·수타짜장·돈까스·파스타·굴림만....",
-"u": "https://blog.naver.com/kgismile/224536314090",
-"d": "2026-12-30",
+"t": "영등포구청맛집 옥소반 영등포구청점 후기｜스키야키·샤브샤브 야....",
+"u": "https://blog.naver.com/chulri17/224535879449",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[성수동] 눈 내리는 날 분위기 깡패 성수 오뎅바 & 성수 이자카야, 성....",
-"u": "https://blog.naver.com/bbattatto/224536313385",
-"d": "2026-12-30",
+"t": "연남동 카페 홉하우스 내돈내산 후기｜홍대입구역 4층 복층 카페, ....",
+"u": "https://blog.naver.com/istp-entj/224537445723",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "서울역 맛집 정희 서울역점, 직장인도 줄 서서 먹는 퓨전 한식 맛집",
-"u": "https://blog.naver.com/hi_horang/224536313290",
-"d": "2026-12-30",
+"t": "서면방탈출 서울이스케이프룸 부산서면점 후기",
+"u": "https://blog.naver.com/grinuna1/224537445180",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "경기 광주 카페 제주베어하우스친구랑 가기 좋은 예쁜 대형 베이커....",
-"u": "https://blog.naver.com/kks231007/224536313305",
-"d": "2026-12-30",
+"t": "잠실새내 술집 연화리해녀촌 잠실본점, 해산물포차 오징어미나리전....",
+"u": "https://blog.naver.com/drhl_/224537445440",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "역삼역한우 데이트코스 추천 솔직한우 역삼점 투뿔한우 후기",
-"u": "https://blog.naver.com/kissme2000s/224529551185",
-"d": "2026-12-30",
+"t": "국립중앙박물관 스타일 전시 후기, 아이와 가기 전 알아 둘 것",
+"u": "https://blog.naver.com/u720626/224537443887",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "부산 센텀시티몰 미니소 치이카와 품절 옆집 엑스스퀘어에서 우사....",
-"u": "https://blog.naver.com/chltndus613/224536312684",
-"d": "2026-12-30",
+"t": "성수향수공방 레트르 연무장길 | 뇌측정 향수만들기 데이트, 성수역....",
+"u": "https://blog.naver.com/ryeonjin_/224537443686",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "연남동 대형카페 | 카페 공명 연남점 - 필름출판사 북카페 감성! 시....",
-"u": "https://blog.naver.com/emojeomo49/224536312674",
-"d": "2026-12-30",
+"t": "[서울/을지로] 인천집 | 매년 겨울 찾아가는 성시경 먹을텐데 굴보쌈....",
+"u": "https://blog.naver.com/okay3635/224537443981",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[야키토리로만 논현점] 신논현역 맛집ㅣ분위기 좋은 강남 이자카야 ....",
-"u": "https://blog.naver.com/yumyum246/224536311233",
-"d": "2026-12-30",
+"t": "순천 호수공원 카페 차백도 메뉴 후기-타로볼 밀크티 수제 흑당 버....",
+"u": "https://blog.naver.com/bbangsunnam/224537443977",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "영종도 24시 찜질방 블루오션 웰니스 스파 솔직 후기, 핀란드 사우나....",
-"u": "https://blog.naver.com/2ssoy_/224536310730",
-"d": "2026-12-30",
+"t": "2026 돌아보기",
+"u": "https://blog.naver.com/yhperfect/224537444090",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "서울 안 가고 경기도에서! 2026→2027 새해 카운트다운·타종·불꽃놀....",
-"u": "https://blog.naver.com/geurim_s/224536310456",
-"d": "2026-12-30",
+"t": "9월, 10월, 그리고 11월",
+"u": "https://blog.naver.com/wonjik02/224537443548",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[서울 연남동] 홍대입구역 수제 버거 여기로 종결, 연남동 맛집 <니....",
-"u": "https://blog.naver.com/glows-/224536310331",
-"d": "2026-12-30",
+"t": "진리~ 철학!!",
+"u": "https://blog.naver.com/yeseo9335/224537443919",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "김포 캠핑식당 캠픽, 텐트 숯불 바베큐 후기(애견동반·유아시설 놀....",
-"u": "https://blog.naver.com/weweourus/224536310398",
-"d": "2026-12-30",
+"t": "[종로 | 새서울] 서순라길 데이트 술집 새서울, 익선동 한옥뷰가 예....",
+"u": "https://blog.naver.com/newtrylog/224537443268",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "서울 근교 가볼만한 곳 파주 뮌스테담 동백축제 데이트 추천",
-"u": "https://blog.naver.com/rabong25/224535950601",
-"d": "2026-12-30",
+"t": "LP바 바운스 음악과 와인이 있는 수원 LP바 인계동 데이트술집",
+"u": "https://blog.naver.com/suwon_azit/224537442910",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "일상 정원",
-"u": "https://blog.naver.com/apt3013/224536309302",
-"d": "2026-12-30",
+"t": "선정릉 카페 추천 소보심베이커리카페 선정릉점, 갤러리와 강남 소....",
+"u": "https://blog.naver.com/hananotable_official/224537442528",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "2026년의 마지막 데이트, 남대문에서 시작해 명동에서 끝내기",
-"u": "https://blog.naver.com/nara_jewelry/224536309998",
-"d": "2026-12-30",
+"t": "언주역 회식 맛집 추천 민성옥 어복쟁반 솔직 후기",
+"u": "https://blog.naver.com/loelcoco/224537441440",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "웃소곱창 태릉입구 한우 곱창 맛집 | 얼마나 맛있길래? 웨이팅 끝에 ....",
-"u": "https://blog.naver.com/potato_pewpew/224536308628",
-"d": "2026-12-30",
+"t": "그래도 좋은 날이 앞으로 많기를",
+"u": "https://blog.naver.com/anruxdl/224537440342",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "합정술집 뭉포차, 쫀득함이 남다른 대구 뭉티기와 차돌된장술밥 맛....",
-"u": "https://blog.naver.com/mindun_/224536307940",
-"d": "2026-12-30",
+"t": "2026 요약 (-12월)",
+"u": "https://blog.naver.com/rnnnnny/224537440362",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "연극, 처음 간다면 어디서부터 둘러보는 게 좋을까?",
-"u": "https://blog.naver.com/screenpick/224536308869",
-"d": "2026-12-30",
+"t": "압구정 맛집 회식 장소 추천, 삼겹살 목살 고기 구워주는 옹기집 본....",
+"u": "https://blog.naver.com/bon_etoile/224537439794",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "여의도 브라이튼 도서관 후기｜LP 청음실부터 영어 원서, 무료 짐 보....",
-"u": "https://blog.naver.com/leeleeleeleeee/224535710516",
-"d": "2026-12-30",
+"t": "건대 옷가게 펄스 건대점, 남자 코디 상담과 착장 후기",
+"u": "https://blog.naver.com/bamsbams_/224537440041",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "동묘·신당 맛집 운치 동묘점 Wnch｜크리스마스 저녁 와인 데이트, 본....",
-"u": "https://blog.naver.com/dobbyisnotfreeyet/224534133464",
-"d": "2026-12-30",
+"t": "2027 어서와",
+"u": "https://blog.naver.com/caatkittycatt/224537440044",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[잠실 팝업] 일본 수첩 NOLTY 한국 첫 팝업! 152종 라인업·롯데월드몰 ....",
-"u": "https://blog.naver.com/trip_route26/224536307274",
-"d": "2026-12-30",
+"t": "주말에가볼만한곳 2026년 필수 체크리스트 5가지",
+"u": "https://dwqn.tistory.com/353",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "2학기 종강했다고? 난 아직 1학기 방학인데?",
-"u": "https://blog.naver.com/seoyuny7/224536306974",
-"d": "2026-12-30",
+"t": "[서울] 신용산역 술집 용산제철, 용리단길 골목에서 만난 겨울 굴보....",
+"u": "https://blog.naver.com/ssamw/224537439008",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "2026년 7~9월 회고｜바쁜 일상 속 소소한 행복들",
-"u": "https://blog.naver.com/somiviewlog/224536229041",
-"d": "2026-12-30",
+"t": "[서울전시] 뉴욕아파트 후기 ‘서도호’ 국현미 주말 현장예매 웨이....",
+"u": "https://blog.naver.com/jenny2383/224537438988",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "2027년 1월 1일 신정 문 여는 곳·쉬는 곳 총정리 | 궁궐 5곳·스케이트....",
-"u": "https://blog.naver.com/plus0-/224536306815",
-"d": "2026-12-30",
+"t": "상암 사보이시티 맛집, 크레이지버거 마포 상암점에서 수제버거 뿌....",
+"u": "https://blog.naver.com/kamchoya/224537437963",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "노원 롯데백화점 맛집 죠죠｜지하 푸드코트 야끼소바세트 먹어본 ....",
-"u": "https://blog.naver.com/pakjooyeon95/224536307427",
-"d": "2026-12-30",
+"t": "1월 서울 성수 가볼만한 곳 추천 | 러퓸 팝업 최대 77% 할인, 소중한 ....",
+"u": "https://blog.naver.com/myeiday/224537437231",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "【성신여대술집】 스패로우, 성신여대 수제맥주 생맥주 피자 맛집 ....",
-"u": "https://blog.naver.com/mybabytyrant/224536306702",
-"d": "2026-12-30",
+"t": "26년도야 byeeee",
+"u": "https://blog.naver.com/hyeon-28/224537437698",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "“카톡에서 KTX 예매에 등본 발급까지?” 카카오톡 무료 AI 톡톡박사",
-"u": "https://blog.naver.com/chris_k_chung/224529166885",
-"d": "2026-12-30",
+"t": "서울 아이랑 가볼 만한 곳 63빌딩 63스카이 피크닉",
+"u": "https://blog.naver.com/heammin89/224537437631",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "여수가볼만한곳 추천, 녹테마레 미디어아트 트램폴린 볼풀장 아이....",
-"u": "https://blog.naver.com/skfmfqhk77/224535707145",
-"d": "2026-12-30",
+"t": "2026_냐호ヽ(*´∀｀)",
+"u": "https://blog.naver.com/minjoo7035/224537436745",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "도자기 액자 만들기, 각자의 개성을 담아 완성한 특별한 디자인 | 강....",
-"u": "https://blog.naver.com/minekk/224504962835",
-"d": "2026-12-30",
+"t": "[성수 맛집추천/아구(AGU)]신메뉴 옛날통닭 아구찜 먹고 온 솔직후기!....",
+"u": "https://blog.naver.com/bitpass_gaeul/224537436508",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "2027년 새해맞이 서울 가볼만한곳 총정리 (서울 해맞이 명소 15곳·서....",
-"u": "https://blog.naver.com/lybomm/224535784070",
-"d": "2026-12-30",
+"t": "2027년 경주·포항 겨울 여행지 추천! 추운 날 가기 좋은 실내 가볼 만....",
+"u": "https://blog.naver.com/eonsoo0903/224537434990",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "신용산·이태원·신사 모임과 데이트하기 좋은 맛집 4곳 : 막썰이회, ....",
-"u": "https://blog.naver.com/bobzura99/224536307595",
-"d": "2026-12-30",
+"t": "서울 경기 인천 겨울방학 아이랑 실내 가볼만한곳 7곳 입장료 비교",
+"u": "https://blog.naver.com/dbadba0528/224537435371",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "연신내 데이트 코스, 역에서 2분 만화카페 놀숲 반나절 동선",
-"u": "https://blog.naver.com/nolsoop418/224526267375",
-"d": "2026-12-30",
+"t": "서울광장 스케이트장 예약 현장예매 요금 시간표 총정리",
+"u": "https://blog.naver.com/cshyun0042/224537352158",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "놉스 사당점 | 티본 스테이크 맛집, 모임장소 청모 추천",
-"u": "https://blog.naver.com/jeuunny_/224536306226",
-"d": "2026-12-30",
+"t": "과천 서울랜드 맛집 찾는다면! 오리차돌구이부터 주물럭까지 즐긴 ....",
+"u": "https://blog.naver.com/h_hee77/224537434146",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "서울 종로3가 맛집 최가네황소곱창ㅣ종로 맛집 30년 노포 소곱창 솔....",
-"u": "https://blog.naver.com/hajieee/224536305350",
-"d": "2026-12-30",
+"t": "연말정산중 2편",
+"u": "https://blog.naver.com/ghdrbs741/224537434067",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "서울 딸기 뷔페 2027 신정·1월까지 가는 호텔 5곳 기간·가격 총정리",
-"u": "https://blog.naver.com/dnjs870/224536305055",
-"d": "2026-12-30",
+"t": "성수 셀프사진관 [커스텀필름 성수점] 내돈내산 촬영 후기",
+"u": "https://blog.naver.com/jghb25/224537434079",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "삼각지맛집 에프더블유브이, 용리단길야장맛집 분위기 좋은 용산화....",
-"u": "https://blog.naver.com/yoonah-0-/224536305659",
-"d": "2026-12-30",
+"t": "소공바 소개",
+"u": "https://blog.naver.com/gopassionfruit/224537433987",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "애슐리퀸즈 잠실점 줄 서는 이유는 따로 있다｜ 가격19,900원 뷔페의 ....",
-"u": "https://blog.naver.com/gametv2022/224536304451",
-"d": "2026-12-30",
+"t": "2026년 12월 31일 롯데월드타워 불꽃놀이 시간 명당 2027 새해 카운트다....",
+"u": "https://blog.naver.com/aaaaa_aing/224537433412",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "슈가슈가룬 팝업스토어 ㅣ예약방법",
-"u": "https://blog.naver.com/iamsoproudofyou/224536304537",
-"d": "2026-12-30",
+"t": "2026. 12. 04.",
+"u": "https://blog.naver.com/ihatepooding/224537433648",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "안국역카페 콘웨이커피 추천메뉴",
-"u": "https://blog.naver.com/benben2020/224536303904",
-"d": "2026-12-30",
+"t": "사당역 뷔페 바르미 심비디움2 사당점 내돈내산 | 가격·웨이팅·주....",
+"u": "https://blog.naver.com/sktjsgidv/224537433124",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[잠실] 롯데타운 크리스마스마켓 내돈내산 후기",
-"u": "https://blog.naver.com/lovingcoconut/224536304884",
-"d": "2026-12-30",
+"t": "2027년 2월 서울 어린이 뮤지컬 추천 4선｜공연 일정·티켓 가격·예매....",
+"u": "https://blog.naver.com/mirelly-/224537432340",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "연남동 신상 카페 Ruf Ruf, 요즘 감성 제대로 담은 카페 발견!",
-"u": "https://blog.naver.com/bhh210/224536302618",
-"d": "2026-12-30",
+"t": "[11월의 조각] 언제나 최선을 다 한 11월이였어! (리락쿠마 쿠키, 히비....",
+"u": "https://blog.naver.com/alsrkdbs3220/224537430612",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[해방촌/신흥시장] 껍항정살 명란계란찜이 미친 숙성돼지 맛집 훈육",
-"u": "https://blog.naver.com/eunseo25899/224536302801",
-"d": "2026-12-30",
+"t": "서울 웨딩드레스 웨딩박람회 후기 및 1월 소식이 있어요",
+"u": "https://blog.naver.com/hasooaaa/224537431095",
+"d": "2026-12-31",
 "q": "서울 전시 데이트 추천"
 },
 {
-"t": "[성수혼밥맛집] 무한리필1만원대 : 기린1인용회전훠궈 성수점",
-"u": "https://blog.naver.com/akitty2/224536318752",
-"d": "2026-12-30",
+"t": "진해 자은동 고기집 꼬목살, 무생채 세 그릇 비우게 한 숙성 목살 맛....",
+"u": "https://blog.naver.com/wkdwof/224537445801",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "사당역·이수역 점심 6,000원부터? 가성비 직장인 혼밥과 겨울방학 학....",
-"u": "https://blog.naver.com/nanbaudonburi/224536316769",
-"d": "2026-12-30",
+"t": "북성수 중식 맛집 꺼거 성수 후기,  깨장 치킨 미엔과 오이무침 추천",
+"u": "https://blog.naver.com/apex_24/224537441219",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "전주 물짜장 맛집 진미반점 된장해물짜장 원조의 맛",
-"u": "https://blog.naver.com/hyoring99/224536315862",
-"d": "2026-12-30",
+"t": "진짜 20대 마지막 연말이다 ..",
+"u": "https://blog.naver.com/surin_n-/224537440363",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "목동역 맛집 7곳 — 목살·막국수·수타짜장·돈까스·파스타·굴림만....",
-"u": "https://blog.naver.com/kgismile/224536314090",
-"d": "2026-12-30",
+"t": "10월 일상 그냥 생각 없이 살기",
+"u": "https://blog.naver.com/gpal810/224537439682",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "[상하이] 점도덕 환위후이점 딤섬 메뉴 웨이팅 가격 후기, 그리고 비....",
-"u": "https://blog.naver.com/hansua99/224536314080",
-"d": "2026-12-30",
+"t": "상해 인민광장 맛집 '东北人家(동베이런지아)'에서 인생 가지튀김을....",
+"u": "https://blog.naver.com/jijiyou_/224537438545",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "인천 옥련동 케이크 맛집 인스타 밀우 오픈런 웨이팅 2시간 후기 연....",
-"u": "https://blog.naver.com/n4m6u/224536313381",
-"d": "2026-12-30",
+"t": "오랜만에 일상으로 -",
+"u": "https://blog.naver.com/malgum6236/224537437365",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "안양중앙시장 맛집 신화수산 | 겨울 제철 방어·광어 내돈내산 존맛 ....",
-"u": "https://blog.naver.com/seokh001/224536310791",
-"d": "2026-12-30",
+"t": "삿포로 비에이투어 내돈내산 후기 꿀팁 준페이 웨이팅 없는 삿포로....",
+"u": "https://blog.naver.com/ahj2004/224537436784",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "늘봄육개장 후기 | 웨이팅 맛집 백화점 팝업 구매, 겨울방학 냉동실 ....",
-"u": "https://blog.naver.com/prettywoman430/224536311175",
-"d": "2026-12-30",
+"t": "(맛집)인천 계양구 맛집 유메소바 돈카츠! 겨울 빙벽 뷰에 배말 온소....",
+"u": "https://blog.naver.com/dmsp282/224537436360",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "[부산 해운대] 해운대 어가횟집ㅣ해운대 모듬회 방어 맛집 추천ㅣ가....",
-"u": "https://blog.naver.com/yeonniyam_/224536308667",
-"d": "2026-12-30",
+"t": "겨울 대련을 조심하세요",
+"u": "https://blog.naver.com/eunoiawaves_/224537431906",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "미금역 맛집 7곳 — 장작 통닭·화덕피자·초밥·무한리필 훠궈·김밥....",
-"u": "https://blog.naver.com/kgismile/224536306577",
-"d": "2026-12-30",
+"t": "조개껍데기는 녹슬지 않는다",
+"u": "https://blog.naver.com/onyxni9ht/224537430141",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "대구 / 중구 북성로 써니씨드업",
-"u": "https://blog.naver.com/oojgnuoy_nha/224533428407",
-"d": "2026-12-30",
+"t": "261230",
+"u": "https://blog.naver.com/szzsj/224537429334",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "삼각지맛집 에프더블유브이, 용리단길야장맛집 분위기 좋은 용산화....",
-"u": "https://blog.naver.com/yoonah-0-/224536305659",
-"d": "2026-12-30",
+"t": "눈도 보고, 바다도 보고 (feat. 핑키)",
+"u": "https://blog.naver.com/gkswn0762/224537428569",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "기호카츠가 여의도 돈까왕이 될 상인가... 여의도 일식돈까스 공동 1....",
-"u": "https://blog.naver.com/dearoddments/224536303376",
-"d": "2026-12-30",
+"t": "제주 고결 식당  제주 바다를 바라보며 즐기는 맛있는 한 끼",
+"u": "https://blog.naver.com/dlqmsrladud/224537422159",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "손님많은 연말모임 핫플 한식주점 을지로3가 맛집 주도락",
-"u": "https://blog.naver.com/wldlsqo/224536299661",
-"d": "2026-12-30",
+"t": "아산 코다리 맛집 코다리덕장 아산 배방점, 겨울이면 생각나는 코다....",
+"u": "https://blog.naver.com/bborimarket/224537421931",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "[경기도_안양카페] 평촌 과일찹쌀떡 맛집, 생과룸",
-"u": "https://blog.naver.com/yooyum/224536298531",
-"d": "2026-12-30",
+"t": "[후쿠오카] 자유여행 4일차(하루요시라멘쿄야, 라라포트, 빵스톡텐....",
+"u": "https://blog.naver.com/aldvhfal123/224537420807",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "바이 마이 2026",
-"u": "https://blog.naver.com/potatokim030/224536299533",
-"d": "2026-12-30",
+"t": "2025하반기",
+"u": "https://blog.naver.com/ha__eunyyy/224537419772",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "[연산동 맛집] 참뽀뽀쪽갈비 푸짐한 기본찬과 부드러운 쪽갈비",
-"u": "https://blog.naver.com/dkny2104/224536299311",
-"d": "2026-12-30",
+"t": "연말 일상 : 신용산, 크리스마스 데이트, 동탄으로 이사",
+"u": "https://blog.naver.com/da_yeoi/224537418043",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "[대전] 솔밭샤브 - 둔산동 혼밥, 모임 맛집 추천, 1인샤브샤브, 튀김....",
-"u": "https://blog.naver.com/mallorcaa/224536297289",
-"d": "2026-12-30",
+"t": "서도호 개인전",
+"u": "https://blog.naver.com/tea_delphine/224537417211",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "화성 비봉 맛집 손수만두, 아이랑 가족 모임하기 좋은 만두전골",
-"u": "https://blog.naver.com/sincsj/224536296201",
-"d": "2026-12-30",
+"t": "수원 한정식 맛집 보리옥 집밥보다 맛있는 망포역 한식 성지",
+"u": "https://blog.naver.com/min_bbome/224537415318",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "망원시장 맛집 홍두깨 손칼국수 아마도 서울에서 가장 가성비 좋은 ....",
-"u": "https://blog.naver.com/asphinxx/224536295134",
-"d": "2026-12-30",
+"t": "나고야 3박 4일 여행 | DAY3 시라카와고·다카야마 버스투어 후기 (다....",
+"u": "https://blog.naver.com/nanni_day/224537413957",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "겨울 1박2일대전여행 2일차ㅣ성심당DCC웨이팅 꿀팁, 태화장웨이팅, ....",
-"u": "https://blog.naver.com/cosliiig_/224523488955",
-"d": "2026-12-30",
+"t": "합정 담택 미쉐린 라멘 맛집, 캐치테이블 웨이팅 시오라멘 능이덮밥....",
+"u": "https://blog.naver.com/borigoolbie/224537414040",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "홋카이도 4박 5일 일정 | 삿포로 오타루 노보리베츠, 먹다가 끝난 여....",
-"u": "https://blog.naver.com/mono-zi-day/224532690583",
-"d": "2026-12-30",
+"t": "계절이 흘러 되돌아오면 더 나은 내가 되어있을테니  (12월 일상기록....",
+"u": "https://blog.naver.com/gardennie_/224537411996",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "공덕역 맛집 7곳 — 보쌈·한우 오마카세·화덕피자·라멘·중식 덮밥....",
-"u": "https://blog.naver.com/kgismile/224536292825",
-"d": "2026-12-30",
+"t": "서촌",
+"u": "https://blog.naver.com/pyjlove67/224537411905",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "동탄 옥이떡볶이 후기, 4,000원 떡볶이에 줄 서는 이유",
-"u": "https://blog.naver.com/demijamong/224535493254",
-"d": "2026-12-30",
+"t": "꺄륵쿠스투스를 아세요?",
+"u": "https://blog.naver.com/fncldk285/224537408263",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
 },
 {
-"t": "광주 수완지구 회전초밥집 우니 안키모 연어초밥이 맛있는 스시토....",
-"u": "https://blog.naver.com/eoqkqkr2/224535851486",
-"d": "2026-12-30",
+"t": "전주 브런치 맛집 레이지크해비탯 신시가지점",
+"u": "https://blog.naver.com/la1111/224537408255",
+"d": "2026-12-31",
 "q": "웨이팅 맛집 오픈"
+},
+{
+"t": "10",
+"u": "https://blog.naver.com/fiverosyves/224537408306",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "성신여대역 쌀국수 맛집 동방 | 베트남에 와졌어..",
+"u": "https://blog.naver.com/yelloung/224537407644",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "종로3가 맛집 모헤지 몬자야끼 | 원격 웨이팅 42팀, 몬자는 또 먹고 ....",
+"u": "https://blog.naver.com/yujin_lover-/224537407121",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "2026년 하반기 결산",
+"u": "https://blog.naver.com/smile-smile_/224537405345",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "경주 한정식 맛집 산해 전현무계획 석쇠구이 주말 웨이팅",
+"u": "https://blog.naver.com/dare_ing/224537401992",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "[금주의 띵킹] 연말 회고록 (feat.2026)",
+"u": "https://blog.naver.com/ka28/224537400840",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "한남동 쌀국수 맛집 벱 한남점 저녁 오픈런 후기",
+"u": "https://blog.naver.com/edu_lesson/224537400498",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "대구 범어동 이자카야 쿠로다시 일본 감성 심야 오뎅바",
+"u": "https://blog.naver.com/hakkyk/224537399300",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "군자 맛집 깔끔한 한식주점 군자 새참집",
+"u": "https://blog.naver.com/balance_919/224537396451",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "대전 선화동 맛집 캘리캘리 I 치즈버거·쉬림프 오일 파스타 후기",
+"u": "https://blog.naver.com/binntt/224537392686",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "울산성남동맛집 식전 스프가 나오는 맛있는 은화수식당",
+"u": "https://blog.naver.com/lovekdh8019/224537392151",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "프라하 맛집 나세마소 메뉴 추천/ 오픈런 후기 치즈버거 개강추",
+"u": "https://blog.naver.com/hi_skywalk/224536805661",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "잘 가..26",
+"u": "https://blog.naver.com/rkbs01223/224537391553",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "Sydney",
+"u": "https://blog.naver.com/a808802/224537391169",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "판교 아브뉴프랑 맛집 미가훠궈 판교점 캐치테이블 평일 웨이팅 후....",
+"u": "https://blog.naver.com/dusenking/224537391364",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "[송파구 송리단길] 르브리에 :: 송리단길 브런치 맛집",
+"u": "https://blog.naver.com/mauneko_/224537389447",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "유자씨!정신차렷!",
+"u": "https://blog.naver.com/jungyu-/224537388952",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "가을에 태어난 너와",
+"u": "https://blog.naver.com/8178a/224537388580",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "오키나와 북부 츄라우미수족관 근처 나키진 소바/나고21세기스타벅....",
+"u": "https://blog.naver.com/peterabit/224537388455",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "홍대 맛집 사토규카츠 홍대직영점 미니 화로로 굽는 데이트 코스 후....",
+"u": "https://blog.naver.com/min_woa/224537387935",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "부산 송도 맛집 송단떡갈비한정식 가족외식 단체모임하기 좋은 송....",
+"u": "https://blog.naver.com/suhyun5618/224537386989",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "2026년 결산",
+"u": "https://blog.naver.com/dayeon_e9/224537385213",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "제주 공항근처 고사리육개장 맛집 우진해장국 주말 오픈런 웨이팅",
+"u": "https://blog.naver.com/starandyoung/224514669751",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "[남양주 마석 맛집] 서울칼국수 - 40년 전통 사골 손칼국수 & 낙지볶....",
+"u": "https://blog.naver.com/ksa3221/224537381849",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "수원 아주대 돈까스 맛집 한조카츠(HANZO KATSU) 히레카츠 후기 [웨이팅....",
+"u": "https://blog.naver.com/mangosundae/224537381785",
+"d": "2026-12-31",
+"q": "웨이팅 맛집 오픈"
+},
+{
+"t": "마카오에서 뭐하지? 마카오 여행 할것들 정리 및 예약링크",
+"u": "https://blog.naver.com/ellasnote/224537449374",
+"d": "2026-12-31",
+"q": "1호점 오픈런 후기"
+},
+{
+"t": "진해 자은동 고기집 꼬목살, 무생채 세 그릇 비우게 한 숙성 목살 맛....",
+"u": "https://blog.naver.com/wkdwof/224537445801",
+"d": "2026-12-31",
+"q": "1호점 오픈런 후기"
+},
+{
+"t": "반포 웨딩관리 결이고은 트리니원 반포점 | 디테일이 남다른 작은얼....",
+"u": "https://blog.naver.com/lilytinny/224537208470",
+"d": "2026-12-31",
+"q": "1호점 오픈런 후기"
 }
 ],
 "watch": {
-"안덕": {
-"n14": 99,
+"츠지한 압구정": {
+"n14": 98,
 "n30": 99,
-"total": 448105,
+"total": 1254,
 "latest": "20261230"
 },
 "오니기리 고리짱": {
-"n14": 99,
-"n30": 99,
-"total": 2894,
-"latest": "20261230"
-},
-"치폴레": {
 "n14": 98,
 "n30": 98,
-"total": 288406,
-"latest": "20261230"
+"total": 2910,
+"latest": "20261231"
 },
-"모헤지": {
-"n14": 96,
-"n30": 96,
-"total": 15766,
-"latest": "20261230"
-},
-"폴": {
-"n14": 95,
-"n30": 95,
-"total": 2942709,
-"latest": "20261230"
-},
-"츠지한 압구정": {
-"n14": 94,
-"n30": 99,
-"total": 1244,
-"latest": "20261230"
-},
-"팀홀튼 밴프 타운": {
-"n14": 93,
-"n30": 93,
-"total": 2712,
-"latest": "20261230"
+"안덕": {
+"n14": 97,
+"n30": 97,
+"total": 448248,
+"latest": "20261231"
 },
 "탕화쿵푸 마라탕": {
-"n14": 90,
-"n30": 90,
-"total": 76398,
+"n14": 96,
+"n30": 96,
+"total": 76454,
+"latest": "20261231"
+},
+"치폴레": {
+"n14": 96,
+"n30": 96,
+"total": 288693,
+"latest": "20261231"
+},
+"모헤지": {
+"n14": 94,
+"n30": 94,
+"total": 15783,
+"latest": "20261231"
+},
+"팀홀튼 밴프 타운": {
+"n14": 92,
+"n30": 92,
+"total": 2717,
 "latest": "20261230"
 },
 "하이디라오": {
 "n14": 89,
 "n30": 89,
-"total": 332956,
-"latest": "20261230"
+"total": 333301,
+"latest": "20261231"
+},
+"폴": {
+"n14": 88,
+"n30": 88,
+"total": 2943588,
+"latest": "20261231"
 },
 "운멜로": {
-"n14": 88,
+"n14": 83,
 "n30": 95,
-"total": 15315,
+"total": 15314,
 "latest": "20261230"
 },
 "치히로 과자점": {
-"n14": 82,
-"n30": 82,
-"total": 11897,
+"n14": 81,
+"n30": 81,
+"total": 11901,
 "latest": "20261230"
 },
 "무구옥": {
-"n14": 79,
+"n14": 74,
 "n30": 98,
-"total": 3085,
-"latest": "20261229"
+"total": 3088,
+"latest": "20261230"
 },
 "고사리 익스프레스": {
-"n14": 69,
-"n30": 92,
-"total": 3968,
+"n14": 66,
+"n30": 91,
+"total": 3970,
 "latest": "20261230"
 },
 "포타마": {
 "n14": 66,
 "n30": 97,
-"total": 2062,
+"total": 2067,
 "latest": "20261230"
 },
 "용가회전훠궈": {
-"n14": 63,
-"n30": 63,
-"total": 17585,
-"latest": "20261230"
+"n14": 62,
+"n30": 62,
+"total": 17644,
+"latest": "20261231"
 },
 "이모야킨지로": {
-"n14": 58,
-"n30": 58,
-"total": 19099,
+"n14": 57,
+"n30": 57,
+"total": 19130,
 "latest": "20261230"
 },
 "핑크스 핫도그": {
-"n14": 41,
-"n30": 87,
-"total": 4601,
-"latest": "20261230"
+"n14": 44,
+"n30": 88,
+"total": 4603,
+"latest": "20261231"
+},
+"폴앤밀도 동부이촌동점": {
+"n14": 43,
+"n30": 43,
+"total": 702,
+"latest": "20261231"
 },
 "커먼이츠": {
-"n14": 40,
+"n14": 36,
 "n30": 93,
 "total": 181,
 "latest": "20261229"
 },
 "서울호랭이": {
-"n14": 34,
-"n30": 34,
-"total": 32081,
+"n14": 30,
+"n30": 30,
+"total": 32101,
 "latest": "20261230"
 },
 "치보 신사": {
-"n14": 23,
+"n14": 24,
 "n30": 92,
 "total": 3471,
-"latest": "20261229"
+"latest": "20261230"
 },
 "3대삼계장인": {
 "n14": 18,
 "n30": 28,
-"total": 6779,
-"latest": "20261229"
+"total": 6777,
+"latest": "20261230"
 },
 "강가옥 잠실": {
 "n14": 12,
-"n30": 54,
-"total": 573,
-"latest": "20261220"
+"n30": 55,
+"total": 574,
+"latest": "20261230"
 },
 "소바키리 스즈": {
-"n14": 9,
+"n14": 8,
 "n30": 18,
 "total": 230,
 "latest": "20261229"
 },
 "기린지 합정": {
-"n14": 7,
-"n30": 8,
-"total": 2107,
-"latest": "20261228"
+"n14": 8,
+"n30": 9,
+"total": 2108,
+"latest": "20261230"
+},
+"하이하이숯불꼬치": {
+"n14": 6,
+"n30": 6,
+"total": 10100,
+"latest": "20261230"
 },
 "도쿄 멘친테이 혼포": {
-"n14": 6,
+"n14": 5,
 "n30": 9,
 "total": 162,
 "latest": "20261229"
 },
 "고고카레": {
-"n14": 6,
-"n30": 6,
-"total": 183873,
-"latest": "20261229"
-},
-"하이하이숯불꼬치": {
-"n14": 6,
-"n30": 6,
-"total": 10091,
-"latest": "20261229"
+"n14": 3,
+"n30": 3,
+"total": 183889,
+"latest": "20261230"
 },
 "오일제": {
 "n14": 0,
 "n30": 0,
-"total": 7831864,
+"total": 7832478,
 "latest": ""
 }
 },
 "trend": {
+"폴앤밀도 동부이촌동점": [],
 "팀홀튼 밴프 타운": [
 5.4,
 2.7,
@@ -5530,14 +5817,14 @@
 ],
 "커먼이츠": [
 2.7,
-9.6,
-8.4,
-13.5,
-94.9,
-40.3,
-26.2,
-17.6,
-6.5
+9.3,
+8.2,
+13.1,
+92.4,
+39.2,
+25.5,
+17.1,
+6.3
 ],
 "무구옥": [
 100,
@@ -5584,15 +5871,15 @@
 2.0
 ],
 "안덕": [
-24.5,
-22.2,
-17.2,
-21.1,
-19.6,
-18.3,
-20.4,
-20.2,
-4.7
+6.8,
+6.2,
+4.8,
+5.9,
+5.4,
+5.1,
+5.7,
+5.6,
+1.3
 ],
 "오일제": [
 2.2,
@@ -5639,14 +5926,14 @@
 0.9
 ],
 "포타마": [
-0.7,
-0.7,
-0.3,
+0.2,
 0.2,
 0.1,
-0.3,
-0.2,
-0.3,
+0.0,
+0.0,
+0.1,
+0.0,
+0.1,
 0.0
 ],
 "치폴레": [
@@ -5694,15 +5981,15 @@
 0.2
 ],
 "모헤지": [
-3.3,
-3.0,
-2.7,
-2.6,
-2.3,
-3.0,
-3.7,
-3.5,
-1.0
+16.9,
+15.2,
+13.7,
+13.3,
+11.8,
+15.4,
+19.2,
+17.7,
+4.9
 ],
 "폴": [
 33.0,
@@ -5739,15 +6026,15 @@
 2.7
 ],
 "치히로 과자점": [
-0.3,
+0.2,
 0.1,
-0.6,
-1.9,
-5.1,
-1.2,
-4.4,
-6.3,
-0.8
+0.5,
+1.6,
+4.3,
+1.0,
+3.7,
+5.3,
+0.7
 ],
 "치보 신사": [
 4.4,
