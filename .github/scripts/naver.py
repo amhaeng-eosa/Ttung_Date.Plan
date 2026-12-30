@@ -1,5 +1,5 @@
 """네이버 검색(NAVER API HUB)으로 화제 후보를 모아 data/naver.json 에 저장.
-- news: 외식 1호점·국내 첫 매장 기사 (원문 주소 포함)
+- news: 외식 1호점·국내 첫 매장·새 매장 기사와, naver_watch.json 에서 지켜보는 가게 이름이 나온 기사(w:1) (원문 주소 포함)
 - discover: 최근 블로그에 많이 나오는 서울 데이트·맛집 글 제목
 - watch: 앱의 '요즘 핫한 곳'(HOT) + data/naver_watch.json 이름별 최근 14·30일 블로그 글 수
 - trend: 같은 이름들의 최근 8주 검색량 추이(데이터랩, 최대값=100 기준 상대값)
@@ -36,18 +36,27 @@ clean = lambda s: re.sub(r"<[^>]+>", "", s or "").replace("&quot;", '"').replace
 NEWS_Q = ['한국 1호점 오픈', '국내 1호점 오픈', '국내 첫 매장 오픈', '국내 상륙 1호점', '오픈런 맛집', '팝업 레스토랑 성수',
           '강남역 1호점', '신논현 1호점', '성수 1호점', '더현대 서울 1호점', '신세계 강남 1호점', '미쉐린 셰프 레스토랑 오픈',
           '수원 1호점 오픈', '동탄 맛집 오픈', '천안 맛집 오픈', '평택 맛집 오픈']
+# 12/30: '1호점' 기사만으로는 새 가게가 거의 안 잡혀서 더함 (플래그십·새 브랜드·셰프 식당·맛집 소개 기사, 집 근처)
+NEWS_Q += ['플래그십 매장 오픈 카페', '베이커리 카페 오픈', '새 외식 브랜드 론칭 매장', '흑백요리사 셰프 레스토랑 오픈', '흑백요리사 식당', '미쉐린 가이드 서울 새 레스토랑',
+           '요즘 디저트 맛집', '성수 레스토랑 오픈', '한남동 레스토랑 오픈', '용산 맛집 오픈', '백화점 맛집 입점', '타임빌라스 수원 맛집', '스타필드 수원 맛집',
+           '광교 맛집 오픈', '판교 1호점 오픈', '분당 1호점 오픈', '오산 맛집 오픈']
+# 블로그 글만 있어서 보류 중인 가게는 이름으로 직접 기사를 찾음 (기사가 나와야 앱에 넣을 수 있음)
+try: WATCH = [n.strip() for n in json.load(open("data/naver_watch.json", encoding="utf-8")).get("names", []) if n.strip()]
+except Exception: WATCH = []
 FOOD = re.compile(r'버거|피자|카페|커피|레스토랑|식당|맛집|디저트|베이커리|도넛|치킨|라멘|스시|타코|브런치|외식|다이닝|셰프|베이글|훠궈|마라|오니기리|국밥|냉면|빵|아이스크림|푸드|라이트밀|샐러드')
 news = {}
-for q in NEWS_Q:
+for q in NEWS_Q + WATCH:
     j = call("/search/v1/news", {"query": q, "display": 100, "sort": "date"})
     for it in (j or {}).get("items", []):
         t = clean(it.get("title"))
         try: d = parsedate_to_datetime(it["pubDate"]).astimezone(KST)
         except Exception: continue
-        if d < now - timedelta(days=30) or not FOOD.search(t): continue
+        named = q in WATCH and all(w in t + clean(it.get("description")) for w in q.split()[:1])
+        if d < now - timedelta(days=30) or not (named or (q not in WATCH and FOOD.search(t))): continue
         k = re.sub(r"\W", "", t)[:40]
         if k not in news:
             news[k] = {"t": t, "u": it.get("originallink") or it.get("link"), "d": d.strftime("%Y-%m-%d"), "q": q}
+        if named: news[k]["w"] = 1
     time.sleep(0.2)
 
 # 1b) 데이트 코스 후보 뉴스: 브랜드·기업 전시, 쇼핑몰 전시, 새 명소(맛집 외)
@@ -122,7 +131,7 @@ for i in range(0, len(names), 5):
     time.sleep(0.2)
 
 out = {"source": "NAVER API HUB (검색·데이터랩)", "fetched": now.strftime("%Y-%m-%d %H:%M KST"), "calls": calls,
-       "news": sorted(news.values(), key=lambda x: x["d"], reverse=True)[:150],
+       "news": sorted(news.values(), key=lambda x: x["d"], reverse=True)[:300],
        "spots": sorted(spots.values(), key=lambda x: x["d"], reverse=True)[:800],  # 12/22: 150개 제한 때문에 21일 중 최근 3일치만 남던 것 고침
        "discover": sorted(disc, key=lambda x: x["d"], reverse=True)[:150],
        "watch": dict(sorted(watch.items(), key=lambda kv: -kv[1]["n14"])), "trend": trend}
